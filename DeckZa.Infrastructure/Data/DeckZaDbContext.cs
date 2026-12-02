@@ -80,6 +80,7 @@ public class DeckZaDbContext : DbContext
     public DbSet<tb_payment_request> tb_payment_request => Set<tb_payment_request>();
     public DbSet<tb_payment_invoice> tb_payment_invoice => Set<tb_payment_invoice>();
     public DbSet<tb_export_job> tb_export_job => Set<tb_export_job>();
+    public DbSet<tb_user_entitlement> tb_user_entitlement => Set<tb_user_entitlement>();
 
     public override int SaveChanges()
     {
@@ -248,7 +249,7 @@ public class DeckZaDbContext : DbContext
         ConfigureEmailAndReset(modelBuilder);
         ConfigureDeckZaTasks(modelBuilder);
         ConfigureGuestPlanAndBilling(modelBuilder);
-
+        ConfigureUserEntitlement(modelBuilder);
         modelBuilder.Entity<proc_seq>().HasKey(e => e.id);
     }
 
@@ -554,6 +555,23 @@ public class DeckZaDbContext : DbContext
             .HasOne<tb_payment_request>()
             .WithMany()
             .HasForeignKey(e => e.payment_request_id)
+            .OnDelete(DeleteBehavior.Restrict);
+    }
+
+    private static void ConfigureUserEntitlement(ModelBuilder modelBuilder)
+    {
+        ConfigureDeckZaAuditColumns<tb_user_entitlement>(modelBuilder);
+
+        modelBuilder.Entity<tb_user_entitlement>().HasKey(e => e.id);
+        modelBuilder.Entity<tb_user_entitlement>().Property(e => e.is_revoked).HasDefaultValue(false);
+
+        modelBuilder.Entity<tb_user_entitlement>().HasIndex(e => new { e.user_id, e.plan_id, e.isDeleted });
+        modelBuilder.Entity<tb_user_entitlement>().HasIndex(e => e.expires_at);
+
+        modelBuilder.Entity<tb_user_entitlement>()
+            .HasOne<rf_plan>()
+            .WithMany()
+            .HasForeignKey(e => e.plan_id)
             .OnDelete(DeleteBehavior.Restrict);
     }
 

@@ -2776,6 +2776,126 @@ namespace DeckZa.Infrastructure.Migrations.Main
                     b.ToTable("tb_task_history");
                 });
 
+            modelBuilder.Entity("DeckZa.Domain.Entities.tb_user_entitlement", b =>
+                {
+                    b.Property<long>("id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("id"));
+
+                    b.Property<string>("approvalTypeId")
+                        .HasMaxLength(2)
+                        .HasColumnType("varchar(2)")
+                        .HasColumnName("approval_type_id");
+
+                    b.Property<string>("approvedBy")
+                        .HasMaxLength(50)
+                        .HasColumnType("varchar(50)")
+                        .HasColumnName("approved_by");
+
+                    b.Property<DateTime?>("approvedDate")
+                        .HasColumnType("datetime")
+                        .HasColumnName("approved_date");
+
+                    b.Property<string>("createdBy")
+                        .HasMaxLength(50)
+                        .HasColumnType("varchar(50)")
+                        .HasColumnName("created_by");
+
+                    b.Property<DateTime?>("createdDate")
+                        .HasColumnType("datetime")
+                        .HasColumnName("created_date");
+
+                    b.Property<string>("deletedBy")
+                        .HasMaxLength(50)
+                        .HasColumnType("varchar(50)")
+                        .HasColumnName("deleted_by");
+
+                    b.Property<DateTime?>("deletedDate")
+                        .HasColumnType("datetime")
+                        .HasColumnName("deleted_date");
+
+                    b.Property<DateTime?>("expires_at")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool?>("isActive")
+                        .HasColumnType("bit")
+                        .HasColumnName("is_active");
+
+                    b.Property<bool?>("isDefault")
+                        .HasColumnType("bit")
+                        .HasColumnName("is_default");
+
+                    b.Property<bool?>("isDeleted")
+                        .HasColumnType("bit")
+                        .HasColumnName("is_deleted");
+
+                    b.Property<bool?>("isLocked")
+                        .HasColumnType("bit")
+                        .HasColumnName("is_locked");
+
+                    b.Property<bool>("is_revoked")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(false);
+
+                    b.Property<string>("modifiedBy")
+                        .HasMaxLength(50)
+                        .HasColumnType("varchar(50)")
+                        .HasColumnName("modified_by");
+
+                    b.Property<DateTime?>("modifiedDate")
+                        .HasColumnType("datetime")
+                        .HasColumnName("modified_date");
+
+                    b.Property<long?>("payment_request_id")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("plan_id")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("varchar(20)");
+
+                    b.Property<string>("revoke_reason")
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)");
+
+                    b.Property<string>("revoked_by")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<DateTime?>("revoked_date")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("source")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("varchar(20)");
+
+                    b.Property<DateTime>("starts_at")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int?>("statusApproval")
+                        .HasColumnType("int")
+                        .HasColumnName("status_approval");
+
+                    b.Property<string>("user_id")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.HasKey("id");
+
+                    b.HasIndex("expires_at");
+
+                    b.HasIndex("plan_id");
+
+                    b.HasIndex("user_id", "plan_id", "isDeleted");
+
+                    b.ToTable("tb_user_entitlement");
+                });
+
             modelBuilder.Entity("DeckZa.Domain.Entities.temp_group_app_pending", b =>
                 {
                     b.Property<long>("id")
@@ -3733,6 +3853,15 @@ namespace DeckZa.Infrastructure.Migrations.Main
                         .WithMany()
                         .HasForeignKey("to_status_id")
                         .OnDelete(DeleteBehavior.Restrict);
+                });
+
+            modelBuilder.Entity("DeckZa.Domain.Entities.tb_user_entitlement", b =>
+                {
+                    b.HasOne("DeckZa.Domain.Entities.rf_plan", null)
+                        .WithMany()
+                        .HasForeignKey("plan_id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("DeckZa.Domain.Entities.um_group_menu", b =>
