@@ -14,6 +14,18 @@ public static class ApiResponseFactory
             Data = data,
         };
 
+    // TASK3-004: envelope sukses dengan pesan ber-key dari hasil use-case service.
+    public static ApiResponse<T> Success<T>(T data, BaseGeneralResponse result)
+        => new()
+        {
+            Success = true,
+            Message = result.Message ?? string.Empty,
+            Code = result.Code ?? Const.SUCCESS_CODE,
+            MessageKey = result.MessageKey,
+            MessageArgs = result.MessageArgs,
+            Data = data,
+        };
+
     public static ApiResponse<string> Success(string message = "", string? data = null, string code = Const.SUCCESS_CODE)
         => new()
         {
@@ -64,6 +76,8 @@ public static class ApiResponseFactory
             Message = result.Message ?? string.Empty,
             Code = result.Code ?? (result.Success ? Const.SUCCESS_CODE : Const.ERROR_CODE),
             Data = data,
+            MessageKey = result.MessageKey,
+            MessageArgs = result.MessageArgs,
             Errors = result.Success
                 ? null
                 : new List<ApiError> { new() { Field = string.Empty, Message = result.Message } },

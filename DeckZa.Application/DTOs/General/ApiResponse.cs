@@ -10,6 +10,12 @@ public class ApiResponse<T>
     public T? Data { get; set; }
     public List<ApiError>? Errors { get; set; }
     public DateTime Timestamp { get; set; } = DateTime.UtcNow;
+
+    /// <summary>Kunci terjemahan pesan UI (TASK3-004); null bila pesan tidak ber-key.</summary>
+    public string? MessageKey { get; set; }
+
+    /// <summary>Argumen untuk <see cref="MessageKey"/>.</summary>
+    public string[]? MessageArgs { get; set; }
 }
 
 public class PaginatedResponse<T> : ApiResponse<List<T>>
