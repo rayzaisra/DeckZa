@@ -2889,6 +2889,10 @@ namespace DeckZa.Infrastructure.Migrations.Main
 
                     b.HasIndex("expires_at");
 
+                    b.HasIndex("payment_request_id")
+                        .IsUnique()
+                        .HasFilter("[payment_request_id] IS NOT NULL");
+
                     b.HasIndex("plan_id");
 
                     b.HasIndex("user_id", "plan_id", "isDeleted");

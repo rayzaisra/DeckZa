@@ -3,6 +3,7 @@ using Microsoft.Extensions.Hosting;
 
 using DeckZa.Application.DTOs.General;
 using DeckZa.Application.DTOs.Payments;
+using DeckZa.Application.DTOs.Plans;
 using DeckZa.Application.Interfaces;
 using DeckZa.Domain.Entities;
 using DeckZa.Domain.Enums;
@@ -27,8 +28,9 @@ public class PaymentService : IPaymentService
     private readonly ICurrentUserService _currentUser;
     private readonly IInvoiceService _invoiceService;
     private readonly IUserSessionNotifier _sessionNotifier;
+    private readonly IPlanService _planService;
+    private readonly IBillingSettingsService _billingSettings;
     private readonly IErrorLogService _errorLog;
-
     public PaymentService(
         DeckZaDbContext context,
         IUnitOfWork unitOfWork,
@@ -38,7 +40,9 @@ public class PaymentService : IPaymentService
         ICurrentUserService currentUser,
         IInvoiceService invoiceService,
         IUserSessionNotifier sessionNotifier,
-        IErrorLogService errorLog)
+        IErrorLogService errorLog,
+        IPlanService planService,
+        IBillingSettingsService billingSettings)
     {
         _context = context;
         _unitOfWork = unitOfWork;
@@ -48,6 +52,8 @@ public class PaymentService : IPaymentService
         _currentUser = currentUser;
         _invoiceService = invoiceService;
         _sessionNotifier = sessionNotifier;
+        _planService = planService;
+        _billingSettings = billingSettings;
         _errorLog = errorLog;
     }
 
@@ -135,24 +141,17 @@ public class PaymentService : IPaymentService
             return Fail("Plan not found or inactive.");
         }
 
+        var mode = await _billingSettings.GetBillingModeAsync(cancellationToken);
         var currentPlan = await GetCurrentPlanAsync(userId, cancellationToken);
-        if (currentPlan != null)
+        var selectionFailure = await ValidatePlanSelectionAsync(userId, plan, currentPlan, mode, cancellationToken);
+        if (selectionFailure != null)
         {
-            if (string.Equals(currentPlan.id, plan.id, StringComparison.OrdinalIgnoreCase))
-            {
-                return FailKey("PaymentAlreadyOnPlan", "You are already on this plan.");
-            }
-
-            if (plan.order_seq < currentPlan.order_seq)
-            {
-                return FailKey("PaymentDowngradeNotAllowed", "Plan downgrade cannot be requested from this page. Contact an administrator if it is really required.");
-            }
-
-            if (plan.order_seq == currentPlan.order_seq)
-            {
-                return FailKey("PaymentChangeNotAllowed", "This plan change cannot be requested from the billing page.");
-            }
+            return selectionFailure;
         }
+
+        var isRenewal = mode == Const.BillingMode.SUBSCRIPTION
+                        && currentPlan != null
+                        && string.Equals(currentPlan.Id, plan.id, StringComparison.OrdinalIgnoreCase);
 
         if (plan.price_amount <= 0)
         {
@@ -210,12 +209,14 @@ public class PaymentService : IPaymentService
         await NotifyAdministratorsAsync(entity, plan.plan_name, cancellationToken);
         await QueueApplicantEmailAsync(userId, entity, plan.plan_name, cancellationToken);
 
-        return new BaseGeneralResponse
-        {
-            Success = true,
-            Code = Const.SUCCESS_CODE,
-            Message = $"Payment request {entity.request_no} submitted.",
-        };
+        return isRenewal
+            ? SuccessKey("PaymentRenewalSubmitted", Array.Empty<string>(), "Renewal request received.")
+            : new BaseGeneralResponse
+            {
+                Success = true,
+                Code = Const.SUCCESS_CODE,
+                Message = $"Payment request {entity.request_no} submitted.",
+            };
     }
 
     public async Task<GeneralListResponseDto<PaymentApprovalListItemDto>> GetAdminListAsync(
@@ -366,22 +367,12 @@ public class PaymentService : IPaymentService
         }
 
         var currentPlan = await GetCurrentPlanAsync(request.user_id, cancellationToken);
-        if (currentPlan != null)
+        var mode = await _billingSettings.GetBillingModeAsync(cancellationToken);
+        var selectionFailure = await ValidatePlanSelectionAsync(
+            request.user_id, plan, currentPlan, mode, cancellationToken);
+        if (selectionFailure != null)
         {
-            if (string.Equals(currentPlan.id, plan.id, StringComparison.OrdinalIgnoreCase))
-            {
-                return Fail("User is already on this plan.");
-            }
-
-            if (plan.order_seq < currentPlan.order_seq)
-            {
-                return Fail("Plan downgrade cannot be approved through this flow. Contact an administrator if it is truly required.");
-            }
-
-            if (plan.order_seq == currentPlan.order_seq)
-            {
-                return Fail("This plan cannot be approved as an upgrade.");
-            }
+            return selectionFailure;
         }
 
         if (plan.price_amount <= 0)
@@ -430,6 +421,71 @@ public class PaymentService : IPaymentService
             user.modifiedBy = actor;
             user.modifiedDate = now;
             await _unitOfWork.UmUserApp.UpdateAsync(user);
+        }
+
+        // TASK3-003: penerbitan entitlement - satu-satunya titik penerbitan hak akses.
+        // request.activated_to di atas hanya jejak historis invoice; akses ditegakkan
+        // dari tb_user_entitlement (TASK3-002). Bila penerbitan gagal, transaksi
+        // membatalkan perubahan role/plan juga.
+        var entitlement = await GetLatestEntitlementAsync(
+            request.user_id, plan.id, permanentOnly: false, now, cancellationToken);
+
+        if (mode == Const.BillingMode.ONE_TIME)
+        {
+            if (entitlement is { expires_at: null })
+            {
+                return FailKey("PaymentAlreadyOwnsPlan", "The user already owns this plan.");
+            }
+
+            // ONE_TIME: permanen (expires_at NULL), mengabaikan billing_period plan.
+            await _context.tb_user_entitlement.AddAsync(new tb_user_entitlement
+            {
+                user_id = request.user_id,
+                plan_id = plan.id,
+                payment_request_id = request.id,
+                source = Const.EntitlementSource.PURCHASE,
+                starts_at = now,
+                expires_at = null,
+                is_revoked = false,
+                statusApproval = Const.StatusApproval.PERPETUAL,
+                isActive = true,
+                isDeleted = false,
+                createdBy = actor,
+                createdDate = now,
+            }, cancellationToken);
+        }
+        else if (entitlement != null)
+        {
+            // Perpanjangan: geser dari max(now, expires_at) agar telat bayar tidak
+            // mendapat masa aktif yang sudah hangus.
+            var renewalBase = entitlement.expires_at.HasValue && entitlement.expires_at.Value > now
+                ? entitlement.expires_at.Value
+                : now;
+
+            entitlement.expires_at = CalculateActivatedTo(plan, renewalBase);
+            entitlement.source = Const.EntitlementSource.RENEWAL;
+            entitlement.payment_request_id = request.id;
+            entitlement.statusApproval = Const.StatusApproval.ACTIVE;
+            entitlement.modifiedBy = actor;
+            entitlement.modifiedDate = now;
+        }
+        else
+        {
+            await _context.tb_user_entitlement.AddAsync(new tb_user_entitlement
+            {
+                user_id = request.user_id,
+                plan_id = plan.id,
+                payment_request_id = request.id,
+                source = Const.EntitlementSource.PURCHASE,
+                starts_at = now,
+                expires_at = CalculateActivatedTo(plan, now),
+                is_revoked = false,
+                statusApproval = Const.StatusApproval.ACTIVE,
+                isActive = true,
+                isDeleted = false,
+                createdBy = actor,
+                createdDate = now,
+            }, cancellationToken);
         }
 
         await _unitOfWork.SaveChangesAsync(cancellationToken);
@@ -580,6 +636,75 @@ public class PaymentService : IPaymentService
         }
 
         return null;
+    }
+
+    // TASK3-003 §2 (D4): SUBSCRIPTION hanya mendukung plan berperiode berulang.
+    // Nilai billing_period tak dikenal ikut ditolak agar CalculateActivatedTo tidak
+    // mengembalikan NULL = entitlement permanen tak disengaja.
+    private static bool IsSubscriptionPeriod(rf_plan plan)
+        => string.Equals(plan.billing_period, Const.BillingPeriod.MONTHLY, StringComparison.OrdinalIgnoreCase)
+           || string.Equals(plan.billing_period, Const.BillingPeriod.YEARLY, StringComparison.OrdinalIgnoreCase);
+
+    // TASK3-003 §2: validasi pilihan plan berbasis mode - dipakai SubmitAsync DAN
+    // ApproveAsync (helper sama; billing_period bisa berubah antara submit dan approve,
+    // nilai selalu dibaca ulang dari DB).
+    private async Task<BaseGeneralResponse?> ValidatePlanSelectionAsync(
+        string userId,
+        rf_plan plan,
+        EffectivePlanDto? currentPlan,
+        string mode,
+        CancellationToken cancellationToken)
+    {
+        if (mode == Const.BillingMode.SUBSCRIPTION)
+        {
+            if (!IsSubscriptionPeriod(plan))
+            {
+                return FailKey("PaymentPlanNotSubscribable", "This plan does not support subscriptions.");
+            }
+
+            // SUBSCRIPTION: semua plan boleh, termasuk lebih rendah dan perpanjangan.
+            return null;
+        }
+
+        if (currentPlan != null)
+        {
+            if (string.Equals(currentPlan.Id, plan.id, StringComparison.OrdinalIgnoreCase))
+            {
+                return FailKey("PaymentAlreadyOnPlan", "You are already on this plan.");
+            }
+
+            // ONE_TIME: boleh ke plan lebih tinggi atau plan lain yang sudah dimiliki;
+            // selain itu ditolak ("belum pernah dibayar") - termasuk plan gratis.
+            var owned = await GetLatestEntitlementAsync(
+                userId, plan.id, permanentOnly: true, DateTime.Now, cancellationToken) != null;
+
+            if (!owned && plan.order_seq <= currentPlan.OrderSeq)
+            {
+                return FailKey("PaymentPlanNotOwned", "You have never purchased this plan.");
+            }
+        }
+
+        return null;
+    }
+
+    // Entitlement terbaru untuk (user, plan); tracked agar bisa diperbarui saat renewal.
+    private async Task<tb_user_entitlement?> GetLatestEntitlementAsync(
+        string userId,
+        string planId,
+        bool permanentOnly,
+        DateTime now,
+        CancellationToken cancellationToken)
+    {
+        return await _context.tb_user_entitlement
+            .Where(e => e.user_id == userId
+                        && e.plan_id == planId
+                        && e.is_revoked == false
+                        && e.isActive == true
+                        && e.isDeleted != true
+                        && e.starts_at <= now
+                        && (!permanentOnly || e.expires_at == null))
+            .OrderByDescending(e => e.starts_at)
+            .FirstOrDefaultAsync(cancellationToken);
     }
 
     private async Task NotifyUserAsync(
@@ -862,36 +987,11 @@ public class PaymentService : IPaymentService
         public string Link { get; init; } = string.Empty;
     }
 
-    private async Task<rf_plan?> GetCurrentPlanAsync(string userId, CancellationToken cancellationToken)
-    {
-        var groupId = await _context.um_user_group
-            .AsNoTracking()
-            .Where(e => e.user_id == userId
-                        && e.isActive == true
-                        && e.isDeleted == false)
-            .Select(e => e.group_id)
-            .FirstOrDefaultAsync(cancellationToken);
-
-        rf_plan? plan = null;
-        if (!string.IsNullOrWhiteSpace(groupId))
-        {
-            plan = await _context.rf_plan
-                .AsNoTracking()
-                .FirstOrDefaultAsync(
-                    e => e.upgrade_group_id == groupId
-                         && e.isActive == true
-                         && e.isDeleted == false,
-                    cancellationToken);
-        }
-
-        return plan ?? await _context.rf_plan
-            .AsNoTracking()
-            .FirstOrDefaultAsync(
-                e => e.isDefault == true
-                     && e.isActive == true
-                     && e.isDeleted == false,
-                cancellationToken);
-    }
+    // TASK3-002: penentuan plan efektif hanya lewat satu gerbang - IPlanService.
+    // Duplikat lama (grup -> upgrade_group_id -> is_default) mengulang kebocoran
+    // fallback Member-gratis dan kini dialihkan ke gerbang entitlement.
+    private async Task<EffectivePlanDto?> GetCurrentPlanAsync(string userId, CancellationToken cancellationToken)
+        => await _planService.GetEffectivePlanAsync(userId, cancellationToken);
 
     private static BaseGeneralResponse Success(string message) => new()
     {

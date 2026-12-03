@@ -568,6 +568,13 @@ public class DeckZaDbContext : DbContext
         modelBuilder.Entity<tb_user_entitlement>().HasIndex(e => new { e.user_id, e.plan_id, e.isDeleted });
         modelBuilder.Entity<tb_user_entitlement>().HasIndex(e => e.expires_at);
 
+        // TASK3-003 (D1): guard approve ganda - satu payment_request_id hanya boleh
+        // menerbitkan satu entitlement. Filtered agar baris ADMIN_GRANT/MIGRATION
+        // dengan payment_request_id NULL tidak saling tabrak.
+        modelBuilder.Entity<tb_user_entitlement>()
+            .HasIndex(e => e.payment_request_id)
+            .IsUnique()
+            .HasFilter("[payment_request_id] IS NOT NULL");
         modelBuilder.Entity<tb_user_entitlement>()
             .HasOne<rf_plan>()
             .WithMany()
