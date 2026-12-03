@@ -143,7 +143,12 @@ public class MasterDataService : IMasterDataService
         var now = DateTime.Now;
 
         var plan = await _planService.GetEffectivePlanAsync(userId, cancellationToken);
-        var maxRows = plan?.MaxMasterRowsPerTable;
+        if (plan == null)
+        {
+            return FailKey("PlanUnavailable", "No active plan is available for your account.");
+        }
+
+        var maxRows = plan.MaxMasterRowsPerTable;
 
         try
         {

@@ -31,17 +31,20 @@ public class TaskImportService : ITaskImportService
     };
 
     private readonly IUnitOfWork _unitOfWork;
+    private readonly IPlanService _planService;
     private readonly ICurrentUserService _currentUser;
     private readonly IErrorLogService _errorLog;
     private readonly IWebHostEnvironment _environment;
 
     public TaskImportService(
         IUnitOfWork unitOfWork,
+        IPlanService planService,
         ICurrentUserService currentUser,
         IErrorLogService errorLog,
         IWebHostEnvironment environment)
     {
         _unitOfWork = unitOfWork;
+        _planService = planService;
         _currentUser = currentUser;
         _errorLog = errorLog;
         _environment = environment;
@@ -144,6 +147,12 @@ public class TaskImportService : ITaskImportService
         if (string.IsNullOrWhiteSpace(userId))
         {
             return Fail("User session is not valid.");
+        }
+
+        var plan = await _planService.GetEffectivePlanAsync(userId, cancellationToken);
+        if (plan is not { AllowsExcelImport: true })
+        {
+            return FailForbidden("Excel import is not available on your plan.");
         }
 
         if (!fileName.EndsWith(".xlsx", StringComparison.OrdinalIgnoreCase))
@@ -572,6 +581,13 @@ public class TaskImportService : ITaskImportService
     private static TaskImportOutcomeDto Fail(string message) => new()
     {
         Success = false,
+        Message = message,
+    };
+
+    private static TaskImportOutcomeDto FailForbidden(string message) => new()
+    {
+        Success = false,
+        IsForbidden = true,
         Message = message,
     };
 }

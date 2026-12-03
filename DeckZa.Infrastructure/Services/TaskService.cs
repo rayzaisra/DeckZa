@@ -1,5 +1,6 @@
 using DeckZa.Application.DTOs.General;
 using DeckZa.Application.DTOs.Tasks;
+using DeckZa.Application.Exceptions;
 using DeckZa.Application.Interfaces;
 using DeckZa.Application.Interfaces.Queries;
 using DeckZa.Domain.Entities;
@@ -70,6 +71,12 @@ public class TaskService : ITaskService
             return new List<TaskListItemDto>();
         }
 
+        var plan = await _planService.GetEffectivePlanAsync(userId, cancellationToken);
+        if (plan is not { AllowsCalendar: true })
+        {
+            throw new PlanFeatureDeniedException("Calendar is not available on your plan.");
+        }
+
         return await _queryService.GetCalendarAsync(userId, request, cancellationToken);
     }
 
@@ -104,9 +111,13 @@ public class TaskService : ITaskService
             {
                 return Fail("User session is not valid.");
             }
-
             var plan = await _planService.GetEffectivePlanAsync(userId, cancellationToken);
-            if (plan?.MaxActiveTasks is int limit)
+            if (plan == null)
+            {
+                return Fail("No active plan is available for your account.");
+            }
+
+            if (plan.MaxActiveTasks is int limit)
             {
                 var active = await _unitOfWork.Tasks.CountActiveByUserAsync(userId, cancellationToken);
                 if (active >= limit)

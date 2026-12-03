@@ -132,7 +132,9 @@ public class TaskController : ControllerBase
 
         return outcome.Success
             ? Ok(ApiResponseFactory.Success(outcome.Result, outcome.Message))
-            : BadRequest(ApiResponseFactory.Error<TaskImportResultDto>(outcome.Message));
+            : outcome.IsForbidden
+                ? StatusCode(403, ApiResponseFactory.Error<TaskImportResultDto>(outcome.Message))
+                : BadRequest(ApiResponseFactory.Error<TaskImportResultDto>(outcome.Message));
     }
 
     private IActionResult ToActionResult(BaseGeneralResponse result)

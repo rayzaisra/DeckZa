@@ -1,6 +1,7 @@
 using System.Text.Json;
 
 using DeckZa.Application.DTOs.General;
+using DeckZa.Application.Exceptions;
 using DeckZa.Application.Interfaces;
 using DeckZa.Domain.Enums;
 
@@ -22,6 +23,34 @@ public class ApiExceptionMiddleware
         try
         {
             await _next(context);
+        }
+        catch (PlanFeatureDeniedException ex)
+        {
+            // Penolakan fitur plan bukan error operasional: respons 403 sudah
+            // tercatat otomatis di tb_log_activity oleh ApiActivityMiddleware.
+            if (context.Response.HasStarted)
+            {
+                throw;
+            }
+
+            context.Response.Clear();
+            context.Response.StatusCode = StatusCodes.Status403Forbidden;
+            context.Response.ContentType = "application/json";
+
+            var response = new ApiResponse<string>
+            {
+                Success = false,
+                Message = ex.Message,
+                Code = Const.ERROR_CODE,
+                Errors = new List<ApiError>
+                {
+                    new() { Field = string.Empty, Message = ex.Message },
+                },
+            };
+
+            await context.Response.WriteAsync(JsonSerializer.Serialize(
+                response,
+                new JsonSerializerOptions(JsonSerializerDefaults.Web)));
         }
         catch (Exception ex)
         {

@@ -206,7 +206,14 @@ public class ReportQueryService : IReportQueryService
         DateTime start;
         DateTime endExclusive;
 
-        if (plan?.ReportPeriodMonths is int months && months > 0)
+        // plan == null berarti "tanpa fitur" (TASK3-002): paksa jendela 1 bulan
+        // dan abaikan filter rentang dari klien.
+        if (plan == null)
+        {
+            start = new DateTime(today.Year, today.Month, 1);
+            endExclusive = start.AddMonths(1);
+        }
+        else if (plan.ReportPeriodMonths is int months && months > 0)
         {
             start = new DateTime(today.Year, today.Month, 1);
             endExclusive = start.AddMonths(months);
