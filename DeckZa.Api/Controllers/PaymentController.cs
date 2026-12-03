@@ -18,15 +18,17 @@ public class PaymentController : ControllerBase
 {
     private readonly IPaymentService _paymentService;
     private readonly ICurrentUserService _currentUser;
+    private readonly IEntitlementEnforcementService _enforcementService;
     private readonly IInvoiceService _invoiceService;
-
     public PaymentController(
         IPaymentService paymentService,
         ICurrentUserService currentUser,
+        IEntitlementEnforcementService entitlementEnforcementService,
         IInvoiceService invoiceService)
     {
         _paymentService = paymentService;
         _currentUser = currentUser;
+        _enforcementService = entitlementEnforcementService;
         _invoiceService = invoiceService;
     }
 
@@ -136,6 +138,23 @@ public class PaymentController : ControllerBase
         }
 
         return Ok(ApiResponseFactory.Success(result, result.Message ?? "Payment request rejected."));
+    }
+
+    // TASK3-005 §3: admin mencabut entitlement - akses user diturunkan langsung.
+    [HttpPost("{id:long}/revoke-entitlement")]
+    [RequireMenuAccess(PermissionAction.Approve, "MNT-PAY-APR")]
+    public async Task<IActionResult> RevokeEntitlement(
+        long id,
+        [FromBody] PaymentReviewForm? form,
+        CancellationToken cancellationToken)
+    {
+        var result = await _enforcementService.RevokeEntitlementAsync(id, form?.Note, cancellationToken);
+        if (!result.Success)
+        {
+            return BadRequest(ApiResponseFactory.FromResult(result));
+        }
+
+        return Ok(ApiResponseFactory.Success(result, result.Message ?? "Entitlement revoked."));
     }
 
     /// <summary>

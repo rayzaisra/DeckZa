@@ -39,4 +39,8 @@ public partial class tb_user_entitlement : BaseEntity
     [Column(TypeName = "varchar(500)")]
     [StringLength(500)]
     public string? revoke_reason { get; set; }
+
+    /// <summary>Tanggal terakhir email pengingat perpanjangan dikirim (TASK3-005).</summary>
+    [Column("reminder_sent_date")]
+    public DateTime? reminder_sent_date { get; set; }
 }

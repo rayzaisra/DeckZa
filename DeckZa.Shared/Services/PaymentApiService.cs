@@ -91,6 +91,16 @@ public class PaymentApiService
         return await ReadAsync(response, cancellationToken);
     }
 
+    // TASK3-005 §3: admin mencabut entitlement (akses user diturunkan langsung).
+    public async Task<BaseGeneralResponse> RevokeEntitlementAsync(
+        long id,
+        string? reason,
+        CancellationToken cancellationToken = default)
+    {
+        var response = await _api.PostAsync($"api/payment/{id}/revoke-entitlement", new { reason }, cancellationToken);
+        return await ReadAsync(response, cancellationToken);
+    }
+
     public Task<List<PaymentInvoiceDto>?> GetMyInvoicesAsync(CancellationToken cancellationToken = default)
         => _api.GetFromJsonAsync<List<PaymentInvoiceDto>>("api/payment/invoices", unwrap: true, cancellationToken);
 

@@ -123,7 +123,9 @@ builder.Services.AddScoped<IEmailDispatchService, EmailDispatchService>();
 builder.Services.AddScoped<IExportJobRepository, ExportJobRepository>();
 builder.Services.AddScoped<IExportJobTrackingService, ExportJobTrackingService>();
 builder.Services.AddScoped<ExportCleanupJob>();
-builder.Services.AddScoped<ExcelExportJob>();
+builder.Services.AddScoped<IEntitlementEnforcementService, EntitlementEnforcementService>();
+builder.Services.AddScoped<SubscriptionExpiryJob>();
+builder.Services.AddScoped<SubscriptionReminderJob>();
 builder.Services.AddScoped<PdfExportJob>();
 builder.Services.AddScoped<ManagementExportJob>();
 builder.Services.AddScoped<ReportExportJob>();
@@ -288,8 +290,17 @@ recurringJobs.AddOrUpdate<ExportCleanupJob>(
     "export-cleanup",
     job => job.CleanupExpiredAsync(),
     "0 3 * * *");
-app.Run();
 
+// TASK3-005: penegakan expiry & pengingat perpanjangan (harian).
+recurringJobs.AddOrUpdate<SubscriptionExpiryJob>(
+    "subscription-expiry",
+    job => job.ExpireAsync(),
+    "0 1 * * *");
+recurringJobs.AddOrUpdate<SubscriptionReminderJob>(
+    "subscription-reminder",
+    job => job.RemindAsync(),
+    "0 2 * * *");
+app.Run();
 static void EnsureWritableTempPath(IWebHostEnvironment environment)
 {
     try

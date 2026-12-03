@@ -40,6 +40,19 @@ public class BillingSettingsService : IBillingSettingsService
         return mode;
     }
 
+    public async Task<int> GetRenewalReminderDaysAsync(CancellationToken cancellationToken = default)
+    {
+        var value = await _context.rf_default_value
+            .AsNoTracking()
+            .Where(e => e.def_code == "BILL_RMDAY" && e.isActive == true && e.isDeleted == false)
+            .Select(e => e.def_value)
+            .FirstOrDefaultAsync(cancellationToken);
+
+        // Fail-safe: nilai tidak valid → default 7; nilai ≤ 0 menonaktifkan reminder.
+        return int.TryParse(value?.Trim(), out var days) ? days : 7;
+    }
+
+    // Fail-safe
     // Fail-safe: nilai kosong atau tidak dikenal kembali ke ONE_TIME.
     private static string Normalize(string? value)
     {

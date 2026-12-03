@@ -94,6 +94,12 @@
                 <MudButton Variant="Variant.Text" Color="Color.Primary" Size="Size.Small"
                            StartIcon="@Icons.Material.Filled.Visibility"
                            OnClick="@(() => ShowProofAsync(context))">@L["Proof"]</MudButton>
+                @if (context.Status == PaymentStatusApproved)
+                {
+                    <MudButton Variant="Variant.Text" Color="Color.Error" Size="Size.Small"
+                               StartIcon="@Icons.Material.Filled.Cancel"
+                               OnClick="@(() => RevokeEntitlementAsync(context))">@L["RevokeEntitlement"]</MudButton>
+                }
             </MudTd>
         </RowTemplate>
         <NoRecordsContent>
@@ -202,6 +208,56 @@
         {
             _downloadingInvoiceId = null;
         }
+    }
+
+    private async Task RevokeEntitlementAsync(PaymentApprovalListItemDto item)
+    {
+        var reason = await AskReasonAsync(
+            L["RevokeEntitlement"],
+            L["RevokeEntitlementMessage"],
+            L["Revoke"],
+            Color.Error,
+            L["RevokeReason"]);
+
+        if (reason == null)
+        {
+            return;
+        }
+
+        var response = await PaymentApi.RevokeEntitlementAsync(item.Id, reason);
+        var message = L.Message(new ApiMessageSource(response.MessageKey, response.MessageArgs, response.Message));
+        if (response.Success)
+        {
+            Snackbar.Add(message, Severity.Success);
+            if (_table != null)
+            {
+                await _table.ReloadServerData();
+            }
+        }
+        else
+        {
+            Snackbar.Add(message, Severity.Warning);
+        }
+    }
+
+    /// <summary>
+    /// Dialog konfirmasi berisi kolom alasan. Mengembalikan null bila admin membatalkan.
+    /// </summary>
+    private async Task<string?> AskReasonAsync(string title, string message, string confirmText, Color color, string placeholder)
+    {
+        var parameters = new DialogParameters<PaymentReviewDialog>
+        {
+            { x => x.Title, title },
+            { x => x.Message, message },
+            { x => x.ConfirmText, confirmText },
+            { x => x.ConfirmColor, color },
+            { x => x.Placeholder, placeholder },
+        };
+
+        var dialog = await DialogService.ShowAsync<PaymentReviewDialog>(title, parameters);
+        var result = await dialog.Result;
+
+        return result is { Canceled: false } && result.Data is string reason ? reason : null;
     }
 
     private static string FormatAmount(decimal amount, string currency)

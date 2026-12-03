@@ -2857,6 +2857,10 @@ namespace DeckZa.Infrastructure.Migrations.Main
                         .HasMaxLength(20)
                         .HasColumnType("varchar(20)");
 
+                    b.Property<DateTime?>("reminder_sent_date")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("reminder_sent_date");
+
                     b.Property<string>("revoke_reason")
                         .HasMaxLength(500)
                         .HasColumnType("varchar(500)");
