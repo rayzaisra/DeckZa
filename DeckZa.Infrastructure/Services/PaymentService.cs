@@ -207,7 +207,16 @@ public class PaymentService : IPaymentService
         };
 
         await _context.tb_payment_request.AddAsync(entity, cancellationToken);
-        await _context.SaveChangesAsync(cancellationToken);
+        try
+        {
+            await _context.SaveChangesAsync(cancellationToken);
+        }
+        catch (DbUpdateException)
+        {
+            // TASK3-008 §5: unique index UX_tb_payment_request_pending menolak submit
+            // ganda bersamaan — kembalikan penolakan rapi, bukan 500.
+            return FailKey("PaymentPendingRequestExists", "You still have a payment request waiting for review.");
+        }
 
         await NotifyAdministratorsAsync(entity, plan.plan_name, cancellationToken);
         await QueueApplicantEmailAsync(userId, entity, plan.plan_name, cancellationToken);

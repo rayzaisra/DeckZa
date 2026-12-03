@@ -183,7 +183,10 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 builder.Services.AddAuthorization();
 builder.Services.AddMemoryCache();
 builder.Services.Configure<IpRateLimitOptions>(builder.Configuration.GetSection("IpRateLimiting"));
+builder.Services.Configure<ClientRateLimitOptions>(builder.Configuration.GetSection("ClientRateLimiting"));
 builder.Services.AddInMemoryRateLimiting();
+// TASK3-008 §4b: middleware ClientUserIdMiddleware menimpa X-ClientId dengan user_id
+// sehingga client rate limit berlaku per user, bukan per IP.
 builder.Services.AddSingleton<IRateLimitConfiguration, RateLimitConfiguration>();
 
 builder.Services.AddHangfire(config => config.UseSqlServerStorage(defaultConnection));
@@ -270,7 +273,9 @@ app.UseRouting();
 app.UseCors("AppClient");
 app.UseAuthentication();
 app.UseMiddleware<ApiActivityMiddleware>();
+app.UseMiddleware<ClientUserIdMiddleware>();
 app.UseIpRateLimiting();
+app.UseClientRateLimiting();
 app.UseMiddleware<ActiveSessionMiddleware>();
 app.UseAuthorization();
 app.UseWebSockets();

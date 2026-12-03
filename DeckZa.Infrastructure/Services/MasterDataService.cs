@@ -148,11 +148,19 @@ public class MasterDataService : IMasterDataService
             return FailKey("PlanUnavailable", "No active plan is available for your account.");
         }
 
+        // TASK3-008 §2: kuota master data atomik - lock baris um_user_app per user
+        // (UPDLOCK, ROWLOCK) menserialisasi request paralel untuk user yang sama.
+        await using var transaction = await _context.Database.BeginTransactionAsync(cancellationToken);
+        var lockedUserIds = await _context.Database
+            .SqlQuery<string>(
+                $"SELECT [user_id] FROM [um_user_app] WITH (UPDLOCK, ROWLOCK) WHERE [user_id] = {userId}")
+            .ToListAsync(cancellationToken);
         var maxRows = plan.MaxMasterRowsPerTable;
 
+        BaseGeneralResponse result;
         try
         {
-            return name switch
+            result = name switch
             {
                 "rf_application" => await SaveApplicationAsync(id, isNew, description, item, userId, now, maxRows, cancellationToken),
                 "rf_task_type" => await SaveTaskTypeAsync(id, isNew, description, item, userId, now, maxRows, cancellationToken),
@@ -164,6 +172,9 @@ public class MasterDataService : IMasterDataService
         {
             return FailKey("MasterSaveConflict", "This master data could not be saved. The name may already exist.");
         }
+
+        await transaction.CommitAsync(cancellationToken);
+        return result;
     }
 
     public async Task<BaseGeneralResponse> DeleteAsync(string table, string id, string userId, CancellationToken cancellationToken = default)
