@@ -225,7 +225,7 @@ public class PaymentController : ControllerBase
             return Unauthorized(ApiResponseFactory.Error<BaseGeneralResponse>("User session is not valid."));
         }
 
-        var isAdministrator = User.IsInRole(Const.DEFAULT_GROUP_ID_ADMINISTRATOR_CODE);
+        var isAdministrator = await _currentUser.IsAdministratorAsync(cancellationToken);
         var result = await _invoiceService.GetPdfFileAsync(id, userId, isAdministrator, cancellationToken);
 
         if (result.Forbidden)

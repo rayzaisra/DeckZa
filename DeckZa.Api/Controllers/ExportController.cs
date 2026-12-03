@@ -29,17 +29,20 @@ public class ExportController : ControllerBase
     private readonly IBackgroundJobClient _jobs;
     private readonly IWebHostEnvironment _environment;
     private readonly IPermissionService _permissions;
+    private readonly ICurrentUserService _currentUser;
     private readonly IExportJobTrackingService _trackingService;
 
     public ExportController(
         IBackgroundJobClient jobs,
         IWebHostEnvironment environment,
         IPermissionService permissions,
+        ICurrentUserService currentUser,
         IExportJobTrackingService trackingService)
     {
         _jobs = jobs;
         _environment = environment;
         _permissions = permissions;
+        _currentUser = currentUser;
         _trackingService = trackingService;
     }
 
@@ -317,7 +320,7 @@ public class ExportController : ControllerBase
             return Unauthorized();
         }
 
-        if (!await _trackingService.CanAccessByFileNameAsync(fileName, userId, IsAdministrator()))
+        if (!await _trackingService.CanAccessByFileNameAsync(fileName, userId, await IsAdministratorAsync()))
         {
             return NotFound(ApiResponseFactory.NotFound<string>("Export file not found."));
         }
@@ -336,8 +339,8 @@ public class ExportController : ControllerBase
     private string? CurrentUserId()
         => User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
 
-    private bool IsAdministrator()
-        => User.IsInRole(Const.DEFAULT_GROUP_ID_ADMINISTRATOR_CODE);
+    private Task<bool> IsAdministratorAsync()
+        => _currentUser.IsAdministratorAsync();
 
     private async Task<bool> CanAccessJobAsync(string jobId, string userId)
     {
@@ -346,7 +349,7 @@ public class ExportController : ControllerBase
             return false;
         }
 
-        return await _trackingService.CanAccessAsync(jobId, userId, IsAdministrator());
+        return await _trackingService.CanAccessAsync(jobId, userId, await IsAdministratorAsync());
     }
 
     private async Task<(string JobId, string FileName)> CreateTrackedJobAsync(

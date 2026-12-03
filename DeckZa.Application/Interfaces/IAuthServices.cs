@@ -1,11 +1,11 @@
 using System.Security.Claims;
+using System.Threading;
 
 using DeckZa.Application.DTOs.Auth;
 using DeckZa.Application.DTOs.General;
 using DeckZa.Domain.Entities;
 
 namespace DeckZa.Application.Interfaces;
-
 public interface IAuthService
 {
     Task<LoginResponseDto> LoginAsync(LoginRequestDto request);
@@ -39,4 +39,7 @@ public interface ICurrentUserService
     string? Email { get; }
     string? IpAddress { get; }
     bool IsAuthenticated { get; }
+
+    /// <summary>TASK3-007: hak administrator dibaca dari DB (bukan claim JWT).</summary>
+    Task<bool> IsAdministratorAsync(CancellationToken cancellationToken = default);
 }
