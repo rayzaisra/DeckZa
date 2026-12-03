@@ -30,6 +30,7 @@ public class PaymentService : IPaymentService
     private readonly IUserSessionNotifier _sessionNotifier;
     private readonly IPlanService _planService;
     private readonly IBillingSettingsService _billingSettings;
+    private readonly IEntitlementAuditLogger _entitlementAuditLogger;
     private readonly IErrorLogService _errorLog;
     public PaymentService(
         DeckZaDbContext context,
@@ -42,7 +43,8 @@ public class PaymentService : IPaymentService
         IUserSessionNotifier sessionNotifier,
         IErrorLogService errorLog,
         IPlanService planService,
-        IBillingSettingsService billingSettings)
+        IBillingSettingsService billingSettings,
+        IEntitlementAuditLogger entitlementAuditLogger)
     {
         _context = context;
         _unitOfWork = unitOfWork;
@@ -54,6 +56,7 @@ public class PaymentService : IPaymentService
         _sessionNotifier = sessionNotifier;
         _planService = planService;
         _billingSettings = billingSettings;
+        _entitlementAuditLogger = entitlementAuditLogger;
         _errorLog = errorLog;
     }
 
@@ -403,6 +406,7 @@ public class PaymentService : IPaymentService
             await _unitOfWork.UmUserGroup.AddAsync(role, cancellationToken);
         }
 
+        var previousGroupId = role.group_id;
         role.group_id = plan.upgrade_group_id;
         role.can_add_edit = true;
         role.can_delete = true;
@@ -415,6 +419,7 @@ public class PaymentService : IPaymentService
         await _unitOfWork.UmUserGroup.UpdateAsync(role);
 
         var user = await _unitOfWork.UmUserApp.GetByIdAsync(request.user_id);
+        var previousPlanId = user?.plan_id;
         if (user != null)
         {
             user.plan_id = plan.id;
@@ -427,6 +432,11 @@ public class PaymentService : IPaymentService
         // request.activated_to di atas hanya jejak historis invoice; akses ditegakkan
         // dari tb_user_entitlement (TASK3-002). Bila penerbitan gagal, transaksi
         // membatalkan perubahan role/plan juga.
+        // TASK3-006: jejak audit perubahan entitlement.
+        var issuedNew = false;
+        var renewed = false;
+        DateTime? previousExpiresAt = null;
+        DateTime? newExpiresAt = null;
         var entitlement = await GetLatestEntitlementAsync(
             request.user_id, plan.id, permanentOnly: false, now, cancellationToken);
 
@@ -453,24 +463,29 @@ public class PaymentService : IPaymentService
                 createdBy = actor,
                 createdDate = now,
             }, cancellationToken);
+            issuedNew = true;
         }
         else if (entitlement != null)
         {
             // Perpanjangan: geser dari max(now, expires_at) agar telat bayar tidak
             // mendapat masa aktif yang sudah hangus.
+            previousExpiresAt = entitlement.expires_at;
             var renewalBase = entitlement.expires_at.HasValue && entitlement.expires_at.Value > now
                 ? entitlement.expires_at.Value
                 : now;
 
             entitlement.expires_at = CalculateActivatedTo(plan, renewalBase);
+            newExpiresAt = entitlement.expires_at;
             entitlement.source = Const.EntitlementSource.RENEWAL;
             entitlement.payment_request_id = request.id;
             entitlement.statusApproval = Const.StatusApproval.ACTIVE;
             entitlement.modifiedBy = actor;
             entitlement.modifiedDate = now;
+            renewed = true;
         }
         else
         {
+            newExpiresAt = CalculateActivatedTo(plan, now);
             await _context.tb_user_entitlement.AddAsync(new tb_user_entitlement
             {
                 user_id = request.user_id,
@@ -478,7 +493,7 @@ public class PaymentService : IPaymentService
                 payment_request_id = request.id,
                 source = Const.EntitlementSource.PURCHASE,
                 starts_at = now,
-                expires_at = CalculateActivatedTo(plan, now),
+                expires_at = newExpiresAt,
                 is_revoked = false,
                 statusApproval = Const.StatusApproval.ACTIVE,
                 isActive = true,
@@ -486,6 +501,7 @@ public class PaymentService : IPaymentService
                 createdBy = actor,
                 createdDate = now,
             }, cancellationToken);
+            issuedNew = true;
         }
 
         await _unitOfWork.SaveChangesAsync(cancellationToken);
@@ -502,6 +518,23 @@ public class PaymentService : IPaymentService
 
         var invoice = await IssueInvoiceSafelyAsync(request.id, actor, cancellationToken);
         await QueueOutcomeEmailAsync(request, plan, invoice, approved: true, note, cancellationToken);
+        // TASK3-006: audit perubahan entitlement - setelah commit; gagal tulis → tb_log.
+        await _entitlementAuditLogger.LogAsync(actor, request.user_id, "plan_id",
+            previousPlanId, user?.plan_id ?? plan.id, cancellationToken);
+        await _entitlementAuditLogger.LogAsync(actor, request.user_id, "group_id",
+            previousGroupId, role.group_id, cancellationToken);
+        if (issuedNew)
+        {
+            await _entitlementAuditLogger.LogAsync(actor, request.user_id, "entitlement",
+                null, $"{plan.id} / PURCHASE / {(newExpiresAt == null ? "permanen" : newExpiresAt.Value.ToString("yyyy-MM-dd"))}", cancellationToken);
+        }
+
+        if (renewed)
+        {
+            await _entitlementAuditLogger.LogAsync(actor, request.user_id, "entitlement_expires_at",
+                previousExpiresAt?.ToString("yyyy-MM-dd"), newExpiresAt?.ToString("yyyy-MM-dd"), cancellationToken);
+        }
+
         await RevokeUserSessionAsync(request.user_id, cancellationToken);
 
         return SuccessKey("PaymentApproved", new[] { request.request_no }, $"Payment request {request.request_no} approved.");

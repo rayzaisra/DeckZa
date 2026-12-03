@@ -3518,6 +3518,10 @@ namespace DeckZa.Infrastructure.Migrations.Main
                     b.Property<DateTime?>("created_date")
                         .HasColumnType("datetime2");
 
+                    b.Property<string>("target_user_id")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
                     b.Property<bool?>("type")
                         .HasColumnType("bit");
 

@@ -10,15 +10,19 @@ namespace DeckZa.Infrastructure.Services;
 public class BillingSettingsService : IBillingSettingsService
 {
     private const string CacheKey = "billing-mode";
+    private const string LastSeenModeCacheKey = "billing-mode-last-seen";
     private static readonly TimeSpan CacheDuration = TimeSpan.FromSeconds(60);
+    private static readonly TimeSpan LastSeenDuration = TimeSpan.FromHours(24);
 
     private readonly DeckZaDbContext _context;
     private readonly IMemoryCache _cache;
+    private readonly IEntitlementAuditLogger _entitlementAuditLogger;
 
-    public BillingSettingsService(DeckZaDbContext context, IMemoryCache cache)
+    public BillingSettingsService(DeckZaDbContext context, IMemoryCache cache, IEntitlementAuditLogger entitlementAuditLogger)
     {
         _context = context;
         _cache = cache;
+        _entitlementAuditLogger = entitlementAuditLogger;
     }
 
     public async Task<string> GetBillingModeAsync(CancellationToken cancellationToken = default)
@@ -36,7 +40,15 @@ public class BillingSettingsService : IBillingSettingsService
 
         var mode = Normalize(value);
 
+        // TASK3-006 (G2a): catat perubahan BILL_MODE saat pertama kali terbaca setelah berubah.
+        var lastSeen = _cache.TryGetValue(LastSeenModeCacheKey, out string? seenMode) ? seenMode : null;
+        if (lastSeen != null && !string.Equals(lastSeen, mode, StringComparison.Ordinal))
+        {
+            await _entitlementAuditLogger.LogAsync("system", string.Empty, "billing_mode", lastSeen, mode, cancellationToken);
+        }
+
         _cache.Set(CacheKey, mode, CacheDuration);
+        _cache.Set(LastSeenModeCacheKey, mode, LastSeenDuration);
         return mode;
     }
 

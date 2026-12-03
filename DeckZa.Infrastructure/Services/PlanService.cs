@@ -15,15 +15,18 @@ public class PlanService : IPlanService
     private readonly DeckZaDbContext _context;
     private readonly IUnitOfWork _unitOfWork;
     private readonly IBillingSettingsService _billingSettings;
+    private readonly IEntitlementAuditLogger _entitlementAuditLogger;
 
     public PlanService(
         DeckZaDbContext context,
         IUnitOfWork unitOfWork,
-        IBillingSettingsService billingSettings)
+        IBillingSettingsService billingSettings,
+        IEntitlementAuditLogger entitlementAuditLogger)
     {
         _context = context;
         _unitOfWork = unitOfWork;
         _billingSettings = billingSettings;
+        _entitlementAuditLogger = entitlementAuditLogger;
     }
 
     public async Task<EffectivePlanDto?> GetEffectivePlanAsync(
@@ -164,6 +167,7 @@ public class PlanService : IPlanService
         await using var transaction = await _unitOfWork.BeginTransactionAsync(cancellationToken);
 
         var user = await _unitOfWork.UmUserApp.GetByIdAsync(userId);
+        var previousPlanId = user?.plan_id;
         if (user == null)
         {
             return FailKey("PlanNotAvailable", "Plan is not available.");
@@ -178,14 +182,15 @@ public class PlanService : IPlanService
             await _unitOfWork.UmUserApp.UpdateAsync(user);
         }
 
-        var role = await _unitOfWork.UmUserGroup.GetActiveByIdAsync(userId, cancellationToken);
-        if (role == null)
+        var existingRole = await _unitOfWork.UmUserGroup.GetActiveByIdAsync(userId, cancellationToken);
+        DeckZa.Domain.Entities.um_user_group role;
+        if (existingRole == null)
         {
             role = new DeckZa.Domain.Entities.um_user_group
             {
                 user_id = userId,
                 createdBy = userId,
-                createdDate = changedAt,
+                createdDate = DateTime.Now,
                 isActive = true,
                 isDeleted = false,
                 statusApproval = Const.StatusApproval.APPROVED,
@@ -195,10 +200,17 @@ public class PlanService : IPlanService
             };
             await _unitOfWork.UmUserGroup.AddAsync(role, cancellationToken);
         }
-
-        if (!string.IsNullOrWhiteSpace(plan.upgrade_group_id)
-            && !string.Equals(role.group_id, plan.upgrade_group_id, StringComparison.OrdinalIgnoreCase))
+        else
         {
+            role = existingRole;
+        }
+
+        var previousGroupId = role.group_id;
+        var groupChanged = false;
+        if (!string.IsNullOrWhiteSpace(plan.upgrade_group_id)
+            && !string.Equals(previousGroupId, plan.upgrade_group_id, StringComparison.OrdinalIgnoreCase))
+        {
+            groupChanged = true;
             role.group_id = plan.upgrade_group_id;
             role.modifiedBy = userId;
             role.modifiedDate = changedAt;
@@ -207,6 +219,16 @@ public class PlanService : IPlanService
 
         await _unitOfWork.SaveChangesAsync(cancellationToken);
         await transaction.CommitAsync(cancellationToken);
+
+        // TASK3-006: audit perubahan entitlement (aktor = user itu sendiri).
+        await _entitlementAuditLogger.LogAsync(userId, userId, "plan_id",
+            previousPlanId, plan.id, cancellationToken);
+
+        if (groupChanged)
+        {
+            await _entitlementAuditLogger.LogAsync(userId, userId, "group_id",
+                previousGroupId, plan.upgrade_group_id, cancellationToken);
+        }
 
         return SuccessKey("PlanSelected", "Plan applied successfully.");
     }

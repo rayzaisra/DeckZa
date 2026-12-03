@@ -23,6 +23,7 @@ public class EntitlementEnforcementService : IEntitlementEnforcementService
     private readonly INotificationService _notificationService;
     private readonly IErrorLogService _errorLog;
     private readonly ICurrentUserService _currentUser;
+    private readonly IEntitlementAuditLogger _entitlementAuditLogger;
     public EntitlementEnforcementService(
         DeckZaDbContext context,
         IUnitOfWork unitOfWork,
@@ -30,7 +31,8 @@ public class EntitlementEnforcementService : IEntitlementEnforcementService
         IEmailDispatchService emailDispatch,
         INotificationService notificationService,
         IErrorLogService errorLog,
-        ICurrentUserService currentUser)
+        ICurrentUserService currentUser,
+        IEntitlementAuditLogger entitlementAuditLogger)
     {
         _context = context;
         _unitOfWork = unitOfWork;
@@ -39,6 +41,7 @@ public class EntitlementEnforcementService : IEntitlementEnforcementService
         _notificationService = notificationService;
         _errorLog = errorLog;
         _currentUser = currentUser;
+        _entitlementAuditLogger = entitlementAuditLogger;
     }
 
     /// <inheritdoc />
@@ -109,6 +112,8 @@ public class EntitlementEnforcementService : IEntitlementEnforcementService
 
             await using var transaction = await _unitOfWork.BeginTransactionAsync(cancellationToken);
 
+            var previousGroupId = group.group_id;
+            var previousPlanId = user.plan_id;
             group.group_id = Const.DEFAULT_GROUP_ID_GUEST_CODE;
             group.modifiedBy = "system";
             group.modifiedDate = now;
@@ -140,6 +145,12 @@ public class EntitlementEnforcementService : IEntitlementEnforcementService
 
             await _unitOfWork.SaveChangesAsync(cancellationToken);
             await transaction.CommitAsync(cancellationToken);
+
+            // TASK3-006: audit penurunan akses (aktor system).
+            await _entitlementAuditLogger.LogAsync("system", userId, "group_id",
+                previousGroupId, group.group_id, cancellationToken);
+            await _entitlementAuditLogger.LogAsync("system", userId, "plan_id",
+                previousPlanId, user.plan_id, cancellationToken);
             downgraded++;
 
             // Notifikasi + email di luar transaksi: gagal kirim tidak membatalkan penurunan.
@@ -337,6 +348,10 @@ public class EntitlementEnforcementService : IEntitlementEnforcementService
 
         await _unitOfWork.SaveChangesAsync(cancellationToken);
         await transaction.CommitAsync(cancellationToken);
+
+        // TASK3-006: audit pencabutan entitlement.
+        await _entitlementAuditLogger.LogAsync(actor, entitlement.user_id, "entitlement_revoked",
+            "0", $"1 (alasan: {entitlement.revoke_reason})", cancellationToken);
 
         // F6: web notification saja, tanpa email.
         await _notificationService.CreateAsync(

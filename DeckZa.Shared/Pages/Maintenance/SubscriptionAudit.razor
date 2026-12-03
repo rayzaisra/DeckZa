@@ -1,0 +1,154 @@
+@page "/dashboard/maintenance/subscription-audit"
+@layout AuthenticatedLayout
+@attribute [Authorize]
+@implements IDisposable
+@inject SubscriptionAuditApiService AuditApi
+@using DeckZa.Application.DTOs.Audit
+@inject ISnackbar Snackbar
+@inject LanguageService L
+
+<MudBreadcrumbs Items="_breadcrumbs" Separator=">" Class="mb-3" />
+
+<div class="page-heading">
+    <div>
+        <div class="dashboard-kicker">@L["Payment"]</div>
+        <h1>@L["SubscriptionAuditTitle"]</h1>
+        <p>@L["SubscriptionAuditSubtitle"]</p>
+    </div>
+</div>
+
+<MudPaper Elevation="0" Class="dashboard-card">
+    <MudTable T="UserAuditListItemDto"
+              @ref="_table"
+              ServerData="LoadServerData"
+              Hover="true"
+              Dense="false"
+              Breakpoint="Breakpoint.Sm"
+              Elevation="0"
+              HorizontalScrollbar="true">
+    <ToolBarContent>
+        <MudTextField @bind-Value="_userFilter"
+                      Label="@L["AuditTargetUser"]"
+                      Placeholder="@L["SearchByRequestNoUser"]"
+                      Variant="Variant.Outlined"
+                      Margin="Margin.Dense"
+                      Adornment="Adornment.End"
+                      AdornmentIcon="@Icons.Material.Filled.Search"
+                      Immediate="true"
+                      @bind-Value:after="OnFilterChanged"
+                      Class="mr-2" Style="min-width:200px;" />
+        <MudDatePicker @bind-Date="_dateFrom"
+                       Label="@L["AuditDateFrom"]"
+                       Variant="Variant.Outlined"
+                       Margin="Margin.Dense"
+                       Class="mr-2" Style="min-width:160px;" />
+        <MudDatePicker @bind-Date="_dateTo"
+                       Label="@L["AuditDateTo"]"
+                       Variant="Variant.Outlined"
+                       Margin="Margin.Dense"
+                       Class="mr-2" Style="min-width:160px;" />
+        <MudSelect T="string" @bind-Value="_columnFilter" Label="@L["AuditFilterColumn"]"
+                   Variant="Variant.Outlined" Margin="Margin.Dense" Dense="true"
+                   Style="min-width:200px;" Class="mr-2" SelectedValuesChanged="OnFilterChanged">
+            <MudSelectItem T="string" Value="@string.Empty">@L["All"]</MudSelectItem>
+            <MudSelectItem T="string" Value="@ColumnPlanId">@ColumnPlanId</MudSelectItem>
+            <MudSelectItem T="string" Value="@ColumnGroupId">@ColumnGroupId</MudSelectItem>
+            <MudSelectItem T="string" Value="@ColumnEntitlement">@ColumnEntitlement</MudSelectItem>
+            <MudSelectItem T="string" Value="@ColumnEntitlementExpiresAt">@ColumnEntitlementExpiresAt</MudSelectItem>
+            <MudSelectItem T="string" Value="@ColumnEntitlementRevoked">@ColumnEntitlementRevoked</MudSelectItem>
+            <MudSelectItem T="string" Value="@ColumnBillingMode">@ColumnBillingMode</MudSelectItem>
+        </MudSelect>
+        <MudSpacer />
+        <MudButton Variant="Variant.Outlined" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Search"
+                   OnClick="OnFilterChanged">@L["Search"]</MudButton>
+    </ToolBarContent>
+    <HeaderContent>
+        <MudTh><MudTableSortLabel T="UserAuditListItemDto" SortLabel="createddate">@L["Date"]</MudTableSortLabel></MudTh>
+        <MudTh><MudTableSortLabel T="UserAuditListItemDto" SortLabel="actor">@L["AuditActor"]</MudTableSortLabel></MudTh>
+        <MudTh><MudTableSortLabel T="UserAuditListItemDto" SortLabel="targetuser">@L["AuditTargetUser"]</MudTableSortLabel></MudTh>
+        <MudTh><MudTableSortLabel T="UserAuditListItemDto" SortLabel="column">@L["AuditColumn"]</MudTableSortLabel></MudTh>
+        <MudTh>@L["AuditValueBefore"]</MudTh>
+        <MudTh>@L["AuditValue"]</MudTh>
+    </HeaderContent>
+    <RowTemplate>
+        <MudTd DataLabel="@L["Date"]">@(context.CreatedDate?.ToString("dd MMM yyyy HH:mm") ?? "-")</MudTd>
+        <MudTd DataLabel="@L["AuditActor"]">@(context.Actor ?? "-")</MudTd>
+        <MudTd DataLabel="@L["AuditTargetUser"]">@(context.TargetUserId ?? "-")</MudTd>
+        <MudTd DataLabel="@L["AuditColumn"]">@context.ColumnName</MudTd>
+        <MudTd DataLabel="@L["AuditValueBefore"]">@(context.ValueBefore ?? "-")</MudTd>
+        <MudTd DataLabel="@L["AuditValue"]">@(context.Value ?? "-")</MudTd>
+    </RowTemplate>
+    <NoRecordsContent>
+        <MudText>@L["NoAuditEntries"]</MudText>
+    </NoRecordsContent>
+    <LoadingContent>
+        <MudProgressLinear Indeterminate="true" />
+    </LoadingContent>
+    <PagerContent>
+        <MudTablePager PageSizeOptions="new[] { 10, 25, 50, 100 }" RowsPerPageString="@L["RowsPerPage"]" InfoFormat="@L["PagerInfoFormat"]" AllItemsText="@L["AllItems"]" />
+    </PagerContent>
+    </MudTable>
+</MudPaper>
+
+@code {
+    private const string ColumnPlanId = "plan_id";
+    private const string ColumnGroupId = "group_id";
+    private const string ColumnEntitlement = "entitlement";
+    private const string ColumnEntitlementExpiresAt = "entitlement_expires_at";
+    private const string ColumnEntitlementRevoked = "entitlement_revoked";
+    private const string ColumnBillingMode = "billing_mode";
+
+    private List<BreadcrumbItem> _breadcrumbs => new()
+    {
+        new BreadcrumbItem(L["Dashboard"], "/dashboard"),
+        new BreadcrumbItem(L["Payment"], null, disabled: true),
+        new BreadcrumbItem(L["SubscriptionAuditTitle"], null, disabled: true),
+    };
+
+    private MudTable<UserAuditListItemDto>? _table;
+    private string? _userFilter;
+    private DateTime? _dateFrom;
+    private DateTime? _dateTo;
+    private string _columnFilter = string.Empty;
+
+    protected override void OnInitialized() => L.OnChange += HandleLanguageChanged;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await L.InitializeAsync();
+        if (_table != null)
+        {
+            await _table.ReloadServerData();
+        }
+    }
+
+    private void HandleLanguageChanged() => InvokeAsync(StateHasChanged);
+
+    private async Task OnFilterChanged()
+    {
+        if (_table != null)
+        {
+            await _table.ReloadServerData();
+        }
+    }
+
+    private async Task<TableData<UserAuditListItemDto>> LoadServerData(TableState state, CancellationToken cancellationToken)
+    {
+        var response = await AuditApi.GetListAsync(new DataTableRequestDto
+        {
+            PageNumber = state.Page + 1,
+            PageSize = state.PageSize,
+            SearchTerm = string.Empty,
+            SortColumn = state.SortLabel,
+            SortDirection = state.SortDirection == SortDirection.Descending ? "desc" : "asc",
+        }, _userFilter, _dateFrom, _dateTo, _columnFilter, cancellationToken);
+
+        return new TableData<UserAuditListItemDto>
+        {
+            Items = response.Data ?? new List<UserAuditListItemDto>(),
+            TotalItems = response.TotalCount,
+        };
+    }
+
+    public void Dispose() => L.OnChange -= HandleLanguageChanged;
+}

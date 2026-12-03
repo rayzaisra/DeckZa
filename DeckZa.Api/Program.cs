@@ -122,6 +122,8 @@ builder.Services.AddScoped<INotificationService, NotificationService>();
 builder.Services.AddScoped<IEmailDispatchService, EmailDispatchService>();
 builder.Services.AddScoped<IExportJobRepository, ExportJobRepository>();
 builder.Services.AddScoped<IExportJobTrackingService, ExportJobTrackingService>();
+builder.Services.AddScoped<IEntitlementAuditLogger, EntitlementAuditLogger>();
+builder.Services.AddScoped<IUserAuditQueryService, UserAuditQueryService>();
 builder.Services.AddScoped<ExportCleanupJob>();
 builder.Services.AddScoped<IEntitlementEnforcementService, EntitlementEnforcementService>();
 builder.Services.AddScoped<SubscriptionExpiryJob>();

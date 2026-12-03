@@ -56,6 +56,7 @@ public static class MauiProgram
         builder.Services.AddScoped<SettingApiService>();
         builder.Services.AddScoped<TaskApiService>();
         builder.Services.AddScoped<PlanApiService>();
+        builder.Services.AddScoped<SubscriptionAuditApiService>();
         builder.Services.AddScoped<MasterDataApiService>();
         builder.Services.AddScoped<PaymentApiService>();
         builder.Services.AddScoped<ReportApiService>();
