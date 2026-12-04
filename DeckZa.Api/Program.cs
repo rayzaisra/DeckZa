@@ -311,7 +311,7 @@ recurringJobs.AddOrUpdate<SubscriptionReminderJob>(
     job => job.RemindAsync(),
     "0 2 * * *");
 
-// TASK3-009 §0: retensi tb_log_activity (ABUSE_RETAIN_D hari).
+// TASK3-009 §0: retensi tb_log_activity (ABUSE_RTND hari).
 recurringJobs.AddOrUpdate<ApiActivityCleanupJob>(
     "api-activity-cleanup",
     job => job.CleanupAsync(),

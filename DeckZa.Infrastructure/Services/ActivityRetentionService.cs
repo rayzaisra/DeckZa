@@ -26,7 +26,7 @@ public class ActivityRetentionService : IActivityRetentionService
         var retentionDays = await _billingSettings.GetActivityRetentionDaysAsync(cancellationToken);
         if (retentionDays <= 0)
         {
-            // ABUSE_RETAIN_D ≤ 0: cleanup dinonaktifkan via parameter.
+            // ABUSE_RTND ≤ 0: cleanup dinonaktifkan via parameter.
             return 0;
         }
 

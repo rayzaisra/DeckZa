@@ -20,9 +20,9 @@ namespace DeckZa.Infrastructure.Migrations.Main
                     INSERT INTO rf_default_value (def_code, def_name, def_value, is_active, is_deleted, status_approval, is_locked, created_by, created_date)
                     VALUES ('ABUSE_QTDT', N'Abuse: max quota violations per user per day', N'10', 1, 0, 4, 0, N'system', GETDATE());
 
-                IF NOT EXISTS (SELECT 1 FROM rf_default_value WHERE def_code = 'ABUSE_RETAIN_D')
+                IF NOT EXISTS (SELECT 1 FROM rf_default_value WHERE def_code = 'ABUSE_RTND')
                     INSERT INTO rf_default_value (def_code, def_name, def_value, is_active, is_deleted, status_approval, is_locked, created_by, created_date)
-                    VALUES ('ABUSE_RETAIN_D', N'Abuse: log activity retention days', N'90', 1, 0, 4, 0, N'system', GETDATE());
+                    VALUES ('ABUSE_RTND', N'Abuse: log activity retention days', N'90', 1, 0, 4, 0, N'system', GETDATE());
                 """);
         }
 

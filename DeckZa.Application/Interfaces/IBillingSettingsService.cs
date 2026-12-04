@@ -16,6 +16,6 @@ public interface IBillingSettingsService
     /// <summary>TASK3-009 (ABUSE_QTDT): maksimal pelanggaran kuota per user per hari. Tidak valid → 10.</summary>
     Task<int> GetAbuseQuotaHitsPerDayAsync(CancellationToken cancellationToken = default);
 
-    /// <summary>TASK3-009 (ABUSE_RETAIN_D): retensi tb_log_activity dalam hari. Tidak valid → 90; ≤ 0 → cleanup dilewati.</summary>
+    /// <summary>TASK3-009 (ABUSE_RTND): retensi tb_log_activity dalam hari. Tidak valid → 90; ≤ 0 → cleanup dilewati.</summary>
     Task<int> GetActivityRetentionDaysAsync(CancellationToken cancellationToken = default);
 }

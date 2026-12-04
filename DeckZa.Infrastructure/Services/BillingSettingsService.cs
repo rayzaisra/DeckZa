@@ -71,7 +71,8 @@ public class BillingSettingsService : IBillingSettingsService
         => await GetAbuseIntAsync("ABUSE_QTDT", 10, cancellationToken);
 
     public async Task<int> GetActivityRetentionDaysAsync(CancellationToken cancellationToken = default)
-        => await GetAbuseIntAsync("ABUSE_RETAIN_D", 90, cancellationToken);
+        // def_code maksimal 10 karakter (konstrain rf_default_value): ABUSE_RETAIN_D → ABUSE_RTND.
+        => await GetAbuseIntAsync("ABUSE_RTND", 90, cancellationToken);
 
     // TASK3-009: pembaca parameter ABUSE_* dengan fail-safe ke nilai default.
     private async Task<int> GetAbuseIntAsync(string defCode, int fallback, CancellationToken cancellationToken)

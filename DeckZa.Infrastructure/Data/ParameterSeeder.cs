@@ -357,7 +357,7 @@ public static class ParameterSeeder
             ("BILL_RMDAY", "Renewal reminder days", "7"),
             ("ABUSE_RGIP", "Abuse: max registrations per IP per 24h", "3"),
             ("ABUSE_QTDT", "Abuse: max quota violations per user per day", "10"),
-            ("ABUSE_RETAIN_D", "Abuse: log activity retention days", "90"),
+            ("ABUSE_RTND", "Abuse: log activity retention days", "90"),
         };
 
         foreach (var item in defaults)

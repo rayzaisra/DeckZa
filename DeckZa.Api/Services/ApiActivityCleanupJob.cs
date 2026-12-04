@@ -4,7 +4,7 @@ namespace DeckZa.Api.Services;
 
 /// <summary>
 /// TASK3-009 §0: job harian retensi tb_log_activity — menghapus baris lebih tua
-/// dari ABUSE_RETAIN_D hari (default 90) agar Abuse Watch tidak melakukan full scan
+/// dari ABUSE_RTND hari (default 90) agar Abuse Watch tidak melakukan full scan
 /// pada tabel yang tumbuh tanpa batas.
 /// </summary>
 public class ApiActivityCleanupJob

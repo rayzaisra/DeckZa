@@ -2,7 +2,7 @@ namespace DeckZa.Application.Interfaces;
 
 /// <summary>
 /// TASK3-009 §0: retensi tb_log_activity — menghapus baris lebih tua dari
-/// ABUSE_RETAIN_D hari (default 90) agar tabel tidak tumbuh tanpa batas.
+/// ABUSE_RTND hari (default 90) agar tabel tidak tumbuh tanpa batas.
 /// Retensi wajib ≥ rentang filter maksimum Abuse Watch (30 hari).
 /// </summary>
 public interface IActivityRetentionService
