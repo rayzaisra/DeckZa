@@ -54,14 +54,14 @@ public class TaskService : ITaskService
         return await _queryService.GetListAsync(userId, request, cancellationToken);
     }
 
-    public async Task<List<TaskListItemDto>> GetBoardAsync(
+    public async Task<TaskBoardResponseDto> GetBoardAsync(
         TaskBoardRequestDto request,
         CancellationToken cancellationToken = default)
     {
         var userId = _currentUser.UserId;
         if (string.IsNullOrWhiteSpace(userId))
         {
-            return new List<TaskListItemDto>();
+            return new TaskBoardResponseDto();
         }
 
         return await _queryService.GetBoardAsync(userId, request, cancellationToken);

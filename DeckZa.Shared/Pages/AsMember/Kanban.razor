@@ -202,7 +202,7 @@ else
                 <header class="kanban-column-header">
                     <span class="kanban-dot" aria-hidden="true"></span>
                     <span class="kanban-column-name">@column.Name</span>
-                    <span class="kanban-count">@column.Tasks.Count</span>
+                    <span class="kanban-count">@column.TotalCount</span>
                 </header>
 
                 <div class="kanban-column-body">
@@ -264,6 +264,18 @@ else
                             <span>@L["NewTaskLower"]</span>
                         </button>
                     </PermissionGate>
+
+                    @if (column.HasMore)
+                    {
+                        <button type="button"
+                                class="kanban-load-more"
+                                disabled="@_loadingMoreStatuses.Contains(column.StatusId)"
+                                @onclick="@(_ => LoadMoreAsync(column))">
+                            @(_loadingMoreStatuses.Contains(column.StatusId)
+                                ? L["KanbanLoadingMore"]
+                                : L.Format("KanbanLoadMore", column.TotalCount - column.Tasks.Count))
+                        </button>
+                    }
                 </div>
             </section>
         }
@@ -280,7 +292,9 @@ else
     };
 
     private List<KanbanColumn> _columns = new();
-    private List<TaskListItemDto> _boardTasks = new();
+    private TaskBoardResponseDto? _boardResponse;
+    private TaskBoardRequestDto? _lastBoardRequest;
+    private readonly HashSet<string> _loadingMoreStatuses = new(StringComparer.Ordinal);
     private List<DropdownItemDto> _applications = new();
     private List<DropdownItemDto> _taskTypes = new();
     private List<DropdownItemDto> _taskPriorities = new();
@@ -395,9 +409,12 @@ else
                 TaskTypeId = string.IsNullOrWhiteSpace(_filterTaskTypeId) ? null : _filterTaskTypeId,
                 TaskPriorityId = string.IsNullOrWhiteSpace(_filterTaskPriorityId) ? null : _filterTaskPriorityId,
                 SearchTerm = string.IsNullOrWhiteSpace(_searchTerm) ? null : _searchTerm.Trim(),
+                // TASK3-011: batas kartu per kolom (server clamp 10..200).
+                PerColumnLimit = 50,
             };
 
-            _boardTasks = await TaskApi.GetBoardAsync(request);
+            _lastBoardRequest = request;
+            _boardResponse = await TaskApi.GetBoardAsync(request);
             BuildColumns();
             _loadError = null;
         }
@@ -427,20 +444,26 @@ else
             };
         }
 
-        foreach (var task in _boardTasks)
+        // TASK3-011: total nyata per kolom dari server + item terbatas.
+        foreach (var boardColumn in _boardResponse?.Columns ?? new List<TaskBoardColumnDto>())
         {
-            if (!columns.TryGetValue(task.StatusId, out var column))
+            if (!columns.TryGetValue(boardColumn.StatusId, out var column))
             {
+                var first = boardColumn.Items.FirstOrDefault();
                 column = new KanbanColumn
                 {
-                    StatusId = task.StatusId,
-                    Name = task.StatusName ?? task.StatusId,
-                    Order = task.StatusOrderSeq ?? 999,
+                    StatusId = boardColumn.StatusId,
+                    Name = first?.StatusName ?? boardColumn.StatusId,
+                    Order = first?.StatusOrderSeq ?? 999,
                 };
-                columns[task.StatusId] = column;
+                columns[boardColumn.StatusId] = column;
             }
 
-            column.Tasks.Add(task);
+            column.TotalCount = boardColumn.TotalCount;
+            foreach (var task in boardColumn.Items)
+            {
+                column.Tasks.Add(task);
+            }
         }
 
         _columns = columns.Values
@@ -449,6 +472,61 @@ else
             .ToList();
     }
 
+    /// <summary>TASK3-011: muat halaman berikutnya untuk satu kolom saja — append dedup by Id.</summary>
+    private async Task LoadMoreAsync(KanbanColumn column)
+    {
+        if (_lastBoardRequest is null || !column.HasMore || !_loadingMoreStatuses.Add(column.StatusId))
+        {
+            return;
+        }
+
+        try
+        {
+            var request = new TaskBoardRequestDto
+            {
+                ApplicationId = _lastBoardRequest.ApplicationId,
+                TaskTypeId = _lastBoardRequest.TaskTypeId,
+                TaskPriorityId = _lastBoardRequest.TaskPriorityId,
+                SearchTerm = _lastBoardRequest.SearchTerm,
+                PerColumnLimit = 50,
+                StatusOffsets = new Dictionary<string, int>
+                {
+                    [column.StatusId] = column.Tasks.Count,
+                },
+            };
+
+            var response = await TaskApi.GetBoardAsync(request);
+            var boardColumn = response.Columns.FirstOrDefault(item => item.StatusId == column.StatusId);
+            if (boardColumn is null)
+            {
+                return;
+            }
+
+            column.TotalCount = Math.Max(column.TotalCount, boardColumn.TotalCount);
+            foreach (var task in boardColumn.Items)
+            {
+                // Dedup by Id: kartu bisa berpindah urutan di server antara dua request.
+                if (column.Tasks.Any(existing => existing.Id == task.Id))
+                {
+                    continue;
+                }
+
+                column.Tasks.Add(task);
+            }
+
+            SortColumn(column);
+            StateHasChanged();
+        }
+        catch (Exception exception)
+        {
+            Snackbar.Add(exception.Message, Severity.Error);
+        }
+        finally
+        {
+            _loadingMoreStatuses.Remove(column.StatusId);
+            await InvokeAsync(StateHasChanged);
+        }
+    }
     private void OnDragStart(TaskListItemDto task)
     {
         _draggedTask = task;
@@ -524,6 +602,10 @@ else
         }
 
         column.Tasks.Add(task);
+        column.Tasks.Add(task);
+        // TASK3-011: total optimistik — +1 kolom tujuan, -1 kolom asal (R7a).
+        column.TotalCount++;
+        sourceColumn.TotalCount--;
         SortColumn(column);
 
         _lastMovedTaskId = task.Id;
@@ -834,6 +916,13 @@ else
         public string StatusId { get; init; } = string.Empty;
         public string Name { get; init; } = string.Empty;
         public int Order { get; init; }
+
+        /// <summary>TASK3-011: total nyata kartu di DB untuk kolom ini (dari server).</summary>
+        public int TotalCount { get; set; }
+
+        /// <summary>TASK3-011: masih ada kartu yang belum dimuat.</summary>
+        public bool HasMore => Tasks.Count < TotalCount;
+
         public List<TaskListItemDto> Tasks { get; } = new();
         public string ToneClass => $"kanban-tone-{(Math.Max(Order, 1) - 1) % 5 + 1}";
     }

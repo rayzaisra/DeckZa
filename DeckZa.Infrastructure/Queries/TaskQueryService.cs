@@ -56,7 +56,13 @@ public class TaskQueryService : ITaskQueryService
         };
     }
 
-    public Task<List<TaskListItemDto>> GetBoardAsync(
+    /// <summary>
+    /// TASK3-011: board dengan limit kartu per kolom. Satu query agregat untuk total
+    /// per status (chip kolom) + satu query per status dengan Skip(offset).Take(limit)
+    /// — Opsi A dokumen. Description tidak diproyeksikan (payload ringan; detail tetap
+    /// lewat GET /api/task/{id}).
+    /// </summary>
+    public async Task<TaskBoardResponseDto> GetBoardAsync(
         string userId,
         TaskBoardRequestDto request,
         CancellationToken cancellationToken = default)
@@ -74,13 +80,60 @@ public class TaskQueryService : ITaskQueryService
                 || x.RequestBy.Contains(search));
         }
 
-        // Within each column the sort key is a single fallback chain, newest first:
-        // completed_date, else due_date, else request_date (COALESCE in SQL).
-        return query
-            .OrderBy(x => x.StatusOrderSeq)
-            .ThenByDescending(x => x.CompletedDate ?? x.DueDate ?? x.RequestDate)
-            .ThenBy(x => x.Title)
+        // Total nyata per status untuk chip kolom — dihitung terpisah dari item yang dimuat.
+        var totals = await query
+            .GroupBy(x => new { x.StatusId, x.StatusName, x.StatusOrderSeq, x.IsInitialStatus, x.IsCompletedStatus })
+            .Select(g => new
+            {
+                g.Key.StatusId,
+                g.Key.StatusName,
+                g.Key.StatusOrderSeq,
+                g.Key.IsInitialStatus,
+                g.Key.IsCompletedStatus,
+                Count = g.Count(),
+            })
             .ToListAsync(cancellationToken);
+
+        var perColumnLimit = request.PerColumnLimit is null or < 10
+            ? 50
+            : Math.Min(request.PerColumnLimit.Value, 200);
+
+        var response = new TaskBoardResponseDto();
+        foreach (var status in totals.OrderBy(s => s.StatusOrderSeq))
+        {
+            var offset = 0;
+            if (request.StatusOffsets is not null
+                && request.StatusOffsets.TryGetValue(status.StatusId, out var requestedOffset)
+                && requestedOffset > 0)
+            {
+                offset = requestedOffset;
+            }
+
+            var items = await query
+                .Where(x => x.StatusId == status.StatusId)
+                .OrderBy(x => x.StatusOrderSeq)
+                .ThenByDescending(x => x.CompletedDate ?? x.DueDate ?? x.RequestDate)
+                .ThenBy(x => x.Title)
+                .Skip(offset)
+                .Take(perColumnLimit)
+                .Take(perColumnLimit)
+                .ToListAsync(cancellationToken);
+
+            // TASK3-011: kartu board tidak menampilkan description — payload ringan.
+            foreach (var item in items)
+            {
+                item.Description = null;
+            }
+
+            response.Columns.Add(new TaskBoardColumnDto
+            {
+                StatusId = status.StatusId,
+                TotalCount = status.Count,
+                Items = items,
+            });
+        }
+
+        return response;
     }
 
     public Task<List<TaskListItemDto>> GetCalendarAsync(

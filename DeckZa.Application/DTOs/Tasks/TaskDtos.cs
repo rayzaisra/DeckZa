@@ -63,6 +63,26 @@ public class TaskBoardRequestDto
     public string? TaskTypeId { get; set; }
     public string? TaskPriorityId { get; set; }
     public string? SearchTerm { get; set; }
+
+    /// <summary>TASK3-011: batas kartu per kolom; server clamp ke 10..200 (default 50).</summary>
+    public int? PerColumnLimit { get; set; }
+
+    /// <summary>TASK3-011: offset "muat lagi" per statusId (key = statusId, value = jumlah yang sudah dimuat).</summary>
+    public Dictionary<string, int>? StatusOffsets { get; set; }
+}
+
+/// <summary>TASK3-011: satu kolom kanban — total nyata di DB + item terbatas.</summary>
+public class TaskBoardColumnDto
+{
+    public string StatusId { get; set; } = string.Empty;
+    public int TotalCount { get; set; }
+    public List<TaskListItemDto> Items { get; set; } = new();
+}
+
+/// <summary>TASK3-011: respons board — kolom berisi kartu terbatas + total per status.</summary>
+public class TaskBoardResponseDto
+{
+    public List<TaskBoardColumnDto> Columns { get; set; } = new();
 }
 
 public class TaskCalendarRequestDto
