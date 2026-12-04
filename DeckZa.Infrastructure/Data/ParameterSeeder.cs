@@ -291,6 +291,18 @@ public static class ParameterSeeder
             Field("content_type", "Content Type", "text", order: 15),
             Field("size_bytes", "Size (Bytes)", "number", order: 16),
         });
+
+        // TASK3-013: purge baris metadata lama yang masih merujuk kolom status
+        // (self-healing tiap startup dev — migrasi sudah membersihkan DB production).
+        var staleStatusFields = await context.tb_parameter_system_detail
+            .Where(e => (e.table_name == "tb_payment_request" || e.table_name == "tb_payment_invoice")
+                        && e.field_name == "status")
+            .ToListAsync(cancellationToken);
+        if (staleStatusFields.Count > 0)
+        {
+            context.tb_parameter_system_detail.RemoveRange(staleStatusFields);
+            await context.SaveChangesAsync(cancellationToken);
+        }
     }
 
     private static async Task AddFieldsAsync(
