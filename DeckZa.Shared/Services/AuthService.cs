@@ -113,6 +113,21 @@ public class AuthService
         return wrapper?.Data;
     }
 
+    /// <summary>TASK3-012: sisa waktu idle sesi (GET api/auth/session-time).</summary>
+    public async Task<SessionTimeResponseDto?> GetSessionTimeRemainingAsync()
+    {
+        using var request = new HttpRequestMessage(HttpMethod.Get, "api/auth/session-time");
+        await AttachTokenAsync(request);
+
+        var response = await _httpClient.SendAsync(request);
+        if (!response.IsSuccessStatusCode)
+        {
+            return null;
+        }
+
+        var wrapper = await response.Content.ReadFromJsonAsync<ApiResponse<SessionTimeResponseDto>>();
+        return wrapper?.Data;
+    }
     public async Task<UserResponseDto?> UpdateProfileAsync(UpdateProfileDto request)
     {
         using var message = new HttpRequestMessage(HttpMethod.Put, "api/auth/profile")

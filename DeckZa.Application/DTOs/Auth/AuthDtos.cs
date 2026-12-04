@@ -30,6 +30,18 @@ public class LoginResponseDto
     public string? GoogleAccessToken { get; set; }
 }
 
+/// <summary>
+/// TASK3-012 (additive/compatible): field lama remainingSeconds tetap ada;
+/// field idle baru untuk klien yang memakai semantik idle timeout.
+/// </summary>
+public class SessionTimeResponseDto
+{
+    public int RemainingSeconds { get; set; }
+    public int IdleRemainingSeconds { get; set; }
+    public int IdleTimeoutMinutes { get; set; }
+    public DateTime? IdleExpiresAtUtc { get; set; }
+}
+
 public class FirstLoginPasswordDto
 {
     public string UserId { get; set; } = string.Empty;

@@ -1,19 +1,31 @@
 using System.Security.Claims;
 using System.Text.Json;
 
+using Microsoft.Extensions.Configuration;
+
 using DeckZa.Application.DTOs.General;
 using DeckZa.Application.Interfaces;
 using DeckZa.Domain.Enums;
 
 namespace DeckZa.Api.Services;
 
+/// <summary>
+/// TASK3-012: gate sesi tunggal + idle timeout (server-enforced), mengikuti pola
+/// referensi RyzCore. Keputusan DeckZa: SEMUA authenticated API request normal
+/// (termasuk /api/auth/session-time) mereset idle — tidak ada pengecualian.
+/// </summary>
 public class ActiveSessionMiddleware
 {
+    private static readonly TimeSpan LastActivityWriteThrottle = TimeSpan.FromMinutes(1);
     private readonly RequestDelegate _next;
 
     public ActiveSessionMiddleware(RequestDelegate next) => _next = next;
 
-    public async Task InvokeAsync(HttpContext context, IUnitOfWork unitOfWork)
+    public async Task InvokeAsync(
+        HttpContext context,
+        IUnitOfWork unitOfWork,
+        IConfiguration configuration,
+        IUserSessionNotifier sessionNotifier)
     {
         if (context.User.Identity?.IsAuthenticated == true)
         {
@@ -27,27 +39,100 @@ public class ActiveSessionMiddleware
                     || flag.is_login != true
                     || !string.Equals(flag.session_id, sessionId, StringComparison.Ordinal))
                 {
-                    context.Response.StatusCode = StatusCodes.Status401Unauthorized;
-                    context.Response.ContentType = "application/json";
-                    var response = new ApiResponse<string>
-                    {
-                        Success = false,
-                        Message = "Sesi Anda berakhir karena akun ini login dari browser lain.",
-                        Code = Const.ERROR_CODE,
-                        Errors = new List<ApiError>
-                        {
-                            new() { Field = string.Empty, Message = "Session revoked." },
-                        },
-                    };
-
-                    await context.Response.WriteAsync(JsonSerializer.Serialize(
-                        response,
-                        new JsonSerializerOptions(JsonSerializerDefaults.Web)));
+                    await WriteUnauthorizedAsync(
+                        context,
+                        "Sesi Anda berakhir karena akun ini login dari browser lain.",
+                        "Session revoked.");
                     return;
+                }
+
+                var session = await unitOfWork.UmUserAppSession.GetByUserIdAsync(userId);
+                var idleTimeoutMinutes = GetIdleTimeoutMinutes(configuration);
+                var idleTimeout = TimeSpan.FromMinutes(idleTimeoutMinutes);
+                var lastActivityUtc = NormalizeUtc(session?.last_activity);
+                if (lastActivityUtc.HasValue && DateTime.UtcNow - lastActivityUtc.Value > idleTimeout)
+                {
+                    await ExpireIdleSessionAsync(unitOfWork, sessionNotifier, userId, sessionId, flag);
+                    await WriteUnauthorizedAsync(
+                        context,
+                        "Sesi Anda berakhir karena tidak ada aktivitas.",
+                        "Session idle timeout.");
+                    return;
+                }
+
+                // Keputusan DeckZa: semua request authenticated normal mereset idle —
+                // session-time TIDAK dikecualikan. Throttle tetap berlaku.
+                var shouldTouch = !lastActivityUtc.HasValue
+                    || DateTime.UtcNow - lastActivityUtc.Value >= LastActivityWriteThrottle;
+                if (session != null && shouldTouch)
+                {
+                    await unitOfWork.UmUserAppSession.TouchActivityIfStaleAsync(
+                        userId,
+                        sessionId,
+                        LastActivityWriteThrottle,
+                        DateTime.UtcNow,
+                        context.RequestAborted);
                 }
             }
         }
 
         await _next(context);
+    }
+
+    private static async Task ExpireIdleSessionAsync(
+        IUnitOfWork unitOfWork,
+        IUserSessionNotifier sessionNotifier,
+        string userId,
+        string sessionId,
+        DeckZa.Domain.Entities.um_user_app_flag flag)
+    {
+        await unitOfWork.RefreshTokens.RevokeAllUserTokensAsync(userId);
+        flag.is_login = false;
+        flag.session_id = null;
+        await unitOfWork.UmUserAppFlag.UpdateAsync(flag);
+        await unitOfWork.UmUserAppSession.RemoveAsync(userId);
+        await unitOfWork.SaveChangesAsync();
+        await sessionNotifier.NotifySessionIdleExpiredAsync(userId, sessionId);
+    }
+
+    private static async Task WriteUnauthorizedAsync(HttpContext context, string message, string error)
+    {
+        context.Response.StatusCode = StatusCodes.Status401Unauthorized;
+        context.Response.ContentType = "application/json";
+        var response = new ApiResponse<string>
+        {
+            Success = false,
+            Message = message,
+            Code = Const.ERROR_CODE,
+            Errors = new List<ApiError>
+            {
+                new() { Field = string.Empty, Message = error },
+            },
+        };
+
+        await context.Response.WriteAsync(JsonSerializer.Serialize(
+            response,
+            new JsonSerializerOptions(JsonSerializerDefaults.Web)));
+    }
+
+    internal static int GetIdleTimeoutMinutes(IConfiguration configuration)
+    {
+        var value = configuration["Jwt:IdleTimeoutMinutes"];
+        return int.TryParse(value, out var minutes) && minutes > 0 ? minutes : 15;
+    }
+
+    internal static DateTime? NormalizeUtc(DateTime? value)
+    {
+        if (!value.HasValue)
+        {
+            return null;
+        }
+
+        return value.Value.Kind switch
+        {
+            DateTimeKind.Utc => value.Value,
+            DateTimeKind.Local => value.Value.ToUniversalTime(),
+            _ => DateTime.SpecifyKind(value.Value, DateTimeKind.Utc),
+        };
     }
 }

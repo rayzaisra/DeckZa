@@ -307,12 +307,37 @@ public class AuthService : IAuthService
             throw new AuthenticationException("Account is deactivated.");
         }
 
+        // TASK3-012: idle timeout server-enforced — refresh token masih valid TETAPI
+        // ditolak bila sesi tidak aktif melewati Jwt:IdleTimeoutMinutes (RememberMe
+        // tidak memperpanjang melewati window idle).
+        var idleTimeoutMinutes = GetIdleTimeoutMinutes();
+        var session = await _unitOfWork.UmUserAppSession.GetByUserIdAsync(user.user_id);
+        var lastActivityUtc = NormalizeUtc(session?.last_activity);
+        if (lastActivityUtc.HasValue
+            && DateTime.UtcNow - lastActivityUtc.Value > TimeSpan.FromMinutes(idleTimeoutMinutes))
+        {
+            await _unitOfWork.RefreshTokens.RevokeAllUserTokensAsync(user.user_id);
+            var idleFlag = await _unitOfWork.UmUserAppFlag.GetByUserIdAsync(user.user_id);
+            if (idleFlag != null)
+            {
+                idleFlag.is_login = false;
+                idleFlag.session_id = null;
+                await _unitOfWork.UmUserAppFlag.UpdateAsync(idleFlag);
+            }
+            await _unitOfWork.UmUserAppSession.RemoveAsync(user.user_id);
+            await _unitOfWork.SaveChangesAsync();
+            await _sessionNotifier.NotifySessionIdleExpiredAsync(user.user_id, idleFlag?.session_id);
+            throw new AuthenticationException("Session idle timeout.");
+        }
         var userGroup = await _unitOfWork.UmUserGroup.GetByIdAsync(user.user_id);
         var roles = string.IsNullOrWhiteSpace(userGroup?.group_id)
             ? Array.Empty<string>()
             : new[] { userGroup!.group_id! };
 
+        // TASK3-012 (S4a): isi metadata token lama saat rotate.
         storedToken.is_revoked = true;
+        storedToken.last_used_date = DateTime.UtcNow;
+        storedToken.revoked_reason = "RefreshRotated";
         storedToken.modifiedDate = DateTime.Now;
         await _unitOfWork.RefreshTokens.UpdateAsync(storedToken);
 
@@ -558,6 +583,47 @@ public class AuthService : IAuthService
     private int GetConfigInt(string key, int defaultValue)
     {
         return int.TryParse(_configuration[key], out var value) ? value : defaultValue;
+    }
+    // TASK3-012: helper idle timeout (pola RyzCore).
+    private int GetIdleTimeoutMinutes()
+        => GetConfigInt("Jwt:IdleTimeoutMinutes", 15);
+
+    private static DateTime? NormalizeUtc(DateTime? value)
+    {
+        if (!value.HasValue)
+        {
+            return null;
+        }
+
+        return value.Value.Kind switch
+        {
+            DateTimeKind.Utc => value.Value,
+            DateTimeKind.Local => value.Value.ToUniversalTime(),
+            _ => DateTime.SpecifyKind(value.Value, DateTimeKind.Utc),
+        };
+    }
+
+    /// <summary>TASK3-012: sisa waktu idle sesi (additive/compatible session-time).</summary>
+    public async Task<SessionTimeResponseDto> GetSessionTimeRemainingAsync(string userId)
+    {
+        var idleTimeoutMinutes = GetIdleTimeoutMinutes();
+        var session = await _unitOfWork.UmUserAppSession.GetByUserIdAsync(userId);
+        var lastActivityUtc = NormalizeUtc(session?.last_activity);
+
+        if (!lastActivityUtc.HasValue)
+        {
+            return new SessionTimeResponseDto { IdleTimeoutMinutes = idleTimeoutMinutes };
+        }
+
+        var idleRemaining = TimeSpan.FromMinutes(idleTimeoutMinutes) - (DateTime.UtcNow - lastActivityUtc.Value);
+        var remainingSeconds = Math.Max(0, (int)idleRemaining.TotalSeconds);
+        return new SessionTimeResponseDto
+        {
+            RemainingSeconds = remainingSeconds,
+            IdleRemainingSeconds = remainingSeconds,
+            IdleTimeoutMinutes = idleTimeoutMinutes,
+            IdleExpiresAtUtc = DateTime.UtcNow.AddSeconds(remainingSeconds),
+        };
     }
 
     private static string HashRefreshToken(string token)

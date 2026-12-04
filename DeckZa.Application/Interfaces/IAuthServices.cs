@@ -16,6 +16,9 @@ public interface IAuthService
     Task ChangeFirstLoginPasswordAsync(FirstLoginPasswordDto request);
     Task ChangePasswordAsync(string userId, ChangePasswordDto request);
     Task<BaseGeneralResponse> RegisterAsync(RegisterRequestDto request, CancellationToken cancellationToken = default);
+
+    /// <summary>TASK3-012: sisa waktu idle sesi (additive/compatible session-time).</summary>
+    Task<SessionTimeResponseDto> GetSessionTimeRemainingAsync(string userId);
 }
 
 public interface IJWTService

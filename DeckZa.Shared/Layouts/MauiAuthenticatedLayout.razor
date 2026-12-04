@@ -1,8 +1,16 @@
 @inherits LayoutComponentBase
-@implements IDisposable
+@implements IAsyncDisposable
+@using Microsoft.JSInterop
 @inject ThemePreferenceService ThemeService
 @inject LanguageService L
 @inject MotionService Motion
+@inject NavigationManager Navigation
+@inject ITokenStorage TokenStorage
+@inject INotifyAuthenticationState AuthStateNotifier
+@inject ISnackbar Snackbar
+@inject IDialogService DialogService
+@inject AuthService AuthService
+@inject ILogger<MauiAuthenticatedLayout> Logger
 
 @if (ThemeService.Palette == "default")
 {
@@ -36,6 +44,104 @@ else
     }
 
     private void HandleLanguageChanged() => InvokeAsync(StateHasChanged);
+    // ===== TASK3-012: MAUI parity — polling idle + dialog warning (pola RyzCore) =====
 
-    public void Dispose() => L.OnChange -= HandleLanguageChanged;
+    private PeriodicTimer? _idleTimer;
+    private CancellationTokenSource? _idleCts;
+    private int _idleRemainingSeconds;
+    private bool _idleDialogOpen;
+
+    protected override async Task OnInitializedAsync()
+    {
+        StartIdlePolling();
+    }
+
+    private void StartIdlePolling()
+    {
+        _idleCts = new CancellationTokenSource();
+        _idleTimer = new PeriodicTimer(TimeSpan.FromSeconds(30));
+        _ = IdlePollLoopAsync(_idleCts.Token);
+    }
+
+    private async Task IdlePollLoopAsync(CancellationToken cancellationToken)
+    {
+        try
+        {
+            while (_idleTimer != null && await _idleTimer.WaitForNextTickAsync(cancellationToken))
+            {
+                await RefreshIdleStateAsync();
+            }
+        }
+        catch (OperationCanceledException)
+        {
+            // Disposed.
+        }
+    }
+
+    /// <summary>MAUI resume/foreground: cek sesi ke server (dipanggil app host bila ada lifecycle event).</summary>
+    public Task OnAppResumedAsync() => RefreshIdleStateAsync();
+
+    private async Task RefreshIdleStateAsync()
+    {
+        try
+        {
+            var sessionTime = await AuthService.GetSessionTimeRemainingAsync();
+            if (sessionTime == null)
+            {
+                return;
+            }
+
+            _idleRemainingSeconds = sessionTime.IdleRemainingSeconds;
+            if (_idleRemainingSeconds <= 120 && _idleRemainingSeconds > 0 && !_idleDialogOpen)
+            {
+                await ShowIdleWarningDialogAsync();
+            }
+        }
+        catch (Exception ex)
+        {
+            Logger.LogDebug(ex, "MAUI idle state refresh failed (session may be gone).");
+        }
+    }
+
+    private async Task ShowIdleWarningDialogAsync()
+    {
+        _idleDialogOpen = true;
+        try
+        {
+            var dialog = await DialogService.ShowAsync<SessionIdleWarningDialog>(
+                L["SessionIdleTitle"],
+                new DialogParameters { ["RemainingSeconds"] = Math.Max(1, _idleRemainingSeconds) });
+            var result = await dialog.Result;
+
+            if (result is { Canceled: false, Data: true })
+            {
+                // Continue: request authenticated ringan mereset idle di server.
+                _ = await AuthService.GetCurrentUserAsync();
+                await RefreshIdleStateAsync();
+            }
+            else
+            {
+                await ForceLogoutAsync();
+            }
+        }
+        finally
+        {
+            _idleDialogOpen = false;
+        }
+    }
+
+    private async Task ForceLogoutAsync()
+    {
+        Snackbar.Add(L["SessionIdleExpiredMessage"], Severity.Warning);
+        await TokenStorage.RemoveTokensAsync();
+        AuthStateNotifier.NotifyUserLogout();
+        Navigation.NavigateTo("/");
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        _idleCts?.Cancel();
+        _idleTimer?.Dispose();
+        L.OnChange -= HandleLanguageChanged;
+    }
 }

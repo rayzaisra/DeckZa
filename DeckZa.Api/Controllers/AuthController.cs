@@ -359,18 +359,21 @@ public class AuthController : ControllerBase
         }
     }
 
+    /// <summary>
+    /// TASK3-012 (additive/compatible): makna berubah ke sisa waktu idle.
+    /// Field lama remainingSeconds tetap ada; klien baru memakai idleRemainingSeconds.
+    /// </summary>
     [HttpGet("session-time")]
     [Authorize]
-    public IActionResult GetSessionTimeRemaining()
+    public async Task<IActionResult> GetSessionTimeRemaining(CancellationToken cancellationToken)
     {
-        var expiryClaim = User.FindFirst("exp")?.Value;
-        if (expiryClaim != null && long.TryParse(expiryClaim, out var exp))
+        var userId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+        if (string.IsNullOrWhiteSpace(userId))
         {
-            var expiryTime = DateTimeOffset.FromUnixTimeSeconds(exp).UtcDateTime;
-            var remaining = expiryTime - DateTime.UtcNow;
-            return Ok(new { remainingSeconds = Math.Max(0, (int)remaining.TotalSeconds) });
+            return Ok(new SessionTimeResponseDto());
         }
 
-        return Ok(new { remainingSeconds = 0 });
+        var sessionTime = await _authService.GetSessionTimeRemainingAsync(userId);
+        return Ok(sessionTime);
     }
 }

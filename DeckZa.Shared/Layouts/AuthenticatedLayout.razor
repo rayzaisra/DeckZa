@@ -2,6 +2,8 @@
 @implements IDisposable
 @implements IAsyncDisposable
 @using Microsoft.AspNetCore.SignalR.Client
+@using Microsoft.JSInterop
+@inject IDialogService DialogService
 @inject NavigationManager Navigation
 @inject MenuService MenuService
 @inject TabStateService TabService
@@ -501,6 +503,18 @@
             });
         });
 
+        // TASK3-012: event idle timeout terpisah dari SessionRevoked (login lain).
+        _hub.On<string>("SessionIdleExpired", message =>
+        {
+            _ = InvokeAsync(async () =>
+            {
+                Snackbar.Add(L["SessionIdleExpiredMessage"], Severity.Warning);
+                await TokenStorage.RemoveTokensAsync();
+                AuthStateNotifier.NotifyUserLogout();
+                Navigation.NavigateTo("/", true);
+            });
+        });
+
         try
         {
             await _hub.StartAsync();
@@ -675,6 +689,7 @@
         {
             await ThemeService.InitializeAsync();
             await L.InitializeAsync();
+            await StartIdleMonitorAsync();
             _isDarkMode = ThemeService.IsDarkMode;
             await Motion.InitBusyIndicatorsAsync();
             await Motion.EndRouteTransitionAsync();
@@ -891,9 +906,136 @@
     }
 
     private sealed record MenuSearchResult(MenuItemDto Item, string Path);
+    // ===== TASK3-012: idle monitor (server-enforced; timer klien hanya UX) =====
+
+    private DotNetObjectReference<AuthenticatedLayout>? _idleDotNetRef;
+    private PeriodicTimer? _idleTimer;
+    private CancellationTokenSource? _idleCts;
+    private int _idleRemainingSeconds;
+    private bool _idleDialogOpen;
+
+    /// <summary>JS interop memanggil ini saat aktivitas browser (throttle 15 dtk di sisi JS).</summary>
+    [JSInvokable]
+    public Task NotifyBrowserActivity() => Task.CompletedTask;
+
+    /// <summary>JS interop: tab kembali visible — refresh idle state segera.</summary>
+    [JSInvokable]
+    public async Task NotifyBrowserVisible() => await RefreshIdleStateAsync();
+
+    private async Task StartIdleMonitorAsync()
+    {
+        try
+        {
+            await JS.InvokeVoidAsync("import", "./js/ryzcore-session-idle.js");
+            _idleDotNetRef = DotNetObjectReference.Create(this);
+            await JS.InvokeVoidAsync("ryzcoreSessionIdle.start", _idleDotNetRef);
+        }
+        catch (Exception ex)
+        {
+            Logger.LogWarning(ex, "Session idle JS interop unavailable; polling-only idle monitor.");
+        }
+
+        _idleCts = new CancellationTokenSource();
+        _idleTimer = new PeriodicTimer(TimeSpan.FromSeconds(30));
+        _ = IdlePollLoopAsync(_idleCts.Token);
+    }
+
+    private async Task IdlePollLoopAsync(CancellationToken cancellationToken)
+    {
+        try
+        {
+            while (_idleTimer != null && await _idleTimer.WaitForNextTickAsync(cancellationToken))
+            {
+                await RefreshIdleStateAsync();
+            }
+        }
+        catch (OperationCanceledException)
+        {
+            // Layout disposed.
+        }
+    }
+
+    private async Task RefreshIdleStateAsync()
+    {
+        try
+        {
+            // session-time adalah authenticated request normal — memanggilnya juga
+            // mereset idle di server (keputusan DeckZa), sekaligus memberi state terbaru.
+            var sessionTime = await AuthService.GetSessionTimeRemainingAsync();
+            if (sessionTime == null)
+            {
+                return;
+            }
+
+            _idleRemainingSeconds = sessionTime.IdleRemainingSeconds;
+
+            if (_idleRemainingSeconds <= 120 && _idleRemainingSeconds > 0 && !_idleDialogOpen)
+            {
+                await ShowIdleWarningDialogAsync();
+            }
+        }
+        catch (Exception ex)
+        {
+            Logger.LogDebug(ex, "Idle state refresh failed (session may be gone).");
+        }
+    }
+
+    private async Task ShowIdleWarningDialogAsync()
+    {
+        _idleDialogOpen = true;
+        try
+        {
+            var dialog = await DialogService.ShowAsync<SessionIdleWarningDialog>(
+                L["SessionIdleTitle"],
+                new DialogParameters { ["RemainingSeconds"] = Math.Max(1, _idleRemainingSeconds) });
+            var result = await dialog.Result;
+
+            if (result is { Canceled: false, Data: true })
+            {
+                // Continue: request authenticated ringan mereset idle di server.
+                _ = await AuthService.GetCurrentUserAsync();
+                await RefreshIdleStateAsync();
+            }
+            else if (result is { Canceled: false, Data: false })
+            {
+                await LogoutAsync();
+            }
+            else
+            {
+                // Countdown habis — server akan memutus pada request berikutnya;
+                // logout bersih sekarang agar UI tidak menggantung.
+                await LogoutAsync();
+            }
+        }
+        finally
+        {
+            _idleDialogOpen = false;
+        }
+    }
+
+    private void StopIdleMonitor()
+    {
+        try
+        {
+            if (_idleDotNetRef != null)
+            {
+                _ = JS.InvokeVoidAsync("ryzcoreSessionIdle.stop", _idleDotNetRef);
+                _idleDotNetRef.Dispose();
+                _idleDotNetRef = null;
+            }
+
+            _idleCts?.Cancel();
+            _idleTimer?.Dispose();
+        }
+        catch
+        {
+            // JS runtime may already be gone during disposal.
+        }
+    }
 
     public void Dispose()
     {
+        StopIdleMonitor();
         _ = ViewportService.UnsubscribeAsync(_viewportObserverId);
         L.OnChange -= HandleLanguageChanged;
         TabService.OnTabsChanged -= OnTabsChanged;

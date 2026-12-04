@@ -195,7 +195,22 @@ builder.Services.AddSingleton<IRateLimitConfiguration, RateLimitConfiguration>()
 builder.Services.AddHangfire(config => config.UseSqlServerStorage(defaultConnection));
 builder.Services.AddHangfireServer();
 
+// TASK3-012: validasi fail-fast idle timeout.
+var idleTimeoutMinutes = builder.Configuration.GetValue<int?>("Jwt:IdleTimeoutMinutes") ?? 0;
+if (idleTimeoutMinutes <= 0)
+{
+    throw new InvalidOperationException(
+        "Jwt:IdleTimeoutMinutes must be configured with a value greater than 0.");
+}
+
 var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>() ?? Array.Empty<string>();
+
+// TASK3-012 (S5a): production tidak boleh fail-open — gagal cepat saat startup.
+if (!builder.Environment.IsDevelopment() && allowedOrigins.Length == 0)
+{
+    throw new InvalidOperationException(
+        "Cors:AllowedOrigins must be configured in production.");
+}
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AppClient", policy =>
@@ -224,7 +239,9 @@ builder.Services.AddCors(options =>
         }
         else
         {
-            policy.AllowAnyOrigin().AllowAnyHeader().AllowAnyMethod();
+            // TASK3-012 (S5a): production tidak fail-open ke AllowAnyOrigin.
+            throw new InvalidOperationException(
+                "Cors:AllowedOrigins must be configured in production; refusing to allow any origin.");
         }
     });
 });
