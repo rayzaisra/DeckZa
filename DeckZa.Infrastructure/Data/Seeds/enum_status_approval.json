@@ -54,5 +54,21 @@
     {
         "status_code":  13,
         "status_name":  "Need Approval for approve data requested"
+    },
+    {
+        "status_code":  14,
+        "status_name":  "Issued"
+    },
+    {
+        "status_code":  15,
+        "status_name":  "Perpetual"
+    },
+    {
+        "status_code":  16,
+        "status_name":  "Active"
+    },
+    {
+        "status_code":  17,
+        "status_name":  "Expired"
     }
 ]

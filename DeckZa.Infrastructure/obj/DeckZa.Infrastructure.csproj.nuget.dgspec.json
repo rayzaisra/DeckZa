@@ -775,6 +775,10 @@
               "target": "Package",
               "version": "[0.105.1, )"
             },
+            "Google.Apis.Auth": {
+              "target": "Package",
+              "version": "[1.78.0, )"
+            },
             "Microsoft.EntityFrameworkCore": {
               "target": "Package",
               "version": "[10.0.14, )"

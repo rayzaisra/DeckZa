@@ -44,10 +44,6 @@ public partial class tb_payment_invoice : BaseEntity
     [Column(TypeName = "datetime2")]
     public DateTime? activated_to { get; set; }
 
-    [Column(TypeName = "varchar(20)")]
-    [StringLength(20)]
-    public string status { get; set; } = "ISSUED";
-
     [StringLength(255)]
     public string file_name { get; set; } = string.Empty;
 

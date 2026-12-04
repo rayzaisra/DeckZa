@@ -1971,11 +1971,6 @@ namespace DeckZa.Infrastructure.Migrations.Main
                     b.Property<long>("size_bytes")
                         .HasColumnType("bigint");
 
-                    b.Property<string>("status")
-                        .IsRequired()
-                        .HasMaxLength(20)
-                        .HasColumnType("varchar(20)");
-
                     b.Property<int?>("statusApproval")
                         .HasColumnType("int")
                         .HasColumnName("status_approval");
@@ -2125,11 +2120,6 @@ namespace DeckZa.Infrastructure.Migrations.Main
 
                     b.Property<DateTime?>("reviewed_date")
                         .HasColumnType("datetime2");
-
-                    b.Property<string>("status")
-                        .IsRequired()
-                        .HasMaxLength(20)
-                        .HasColumnType("varchar(20)");
 
                     b.Property<int?>("statusApproval")
                         .HasColumnType("int")

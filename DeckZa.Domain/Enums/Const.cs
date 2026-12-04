@@ -23,8 +23,10 @@ public static class Const
         public const int DROP = 7;
         public const int DELETED = 8;
 
+        // TASK3-013: invoice terbit (dokumen, berbeda makna dari Approved).
+        public const int ISSUED = 14;
+
         // TASK3-003: status plan pada tb_user_entitlement (TASK3-013 §3).
-        // ISSUED = 14 (invoice) menyusul di TASK3-013; EXPIRED = 17 ditulis TASK3-005.
         public const int PERPETUAL = 15;
         public const int ACTIVE = 16;
 
@@ -52,18 +54,8 @@ public static class Const
         public const string SELF = "SELF";
     }
 
-    public static class PaymentStatus
-    {
-        public const string PENDING = "PENDING";
-        public const string APPROVED = "APPROVED";
-        public const string REJECTED = "REJECTED";
-    }
-
-    public static class InvoiceStatus
-    {
-        public const string ISSUED = "ISSUED";
-        public const string VOID = "VOID";
-    }
+    // TASK3-013: Const.PaymentStatus & Const.InvoiceStatus dihapus — status pembayaran
+    // dan invoice memakai Const.StatusApproval (2 waiting, 4 approved, 5 rejected, 14 issued).
 
     public static class BillingPeriod
     {

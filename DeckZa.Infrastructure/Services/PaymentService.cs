@@ -97,7 +97,7 @@ public class PaymentService : IPaymentService
                           TransferReference = request.transfer_reference,
                           ProofFileName = request.proof_file_name,
                           ProofContentType = request.proof_content_type,
-                          Status = request.status,
+                          StatusApproval = request.statusApproval ?? Const.StatusApproval.WAITING_APPROVAL,
                           CreatedDate = request.createdDate,
                           ReviewNote = request.review_note,
                       }).ToListAsync(cancellationToken);
@@ -163,7 +163,7 @@ public class PaymentService : IPaymentService
 
         var hasPending = await _context.tb_payment_request.AnyAsync(
             e => e.user_id == userId
-                 && e.status == "PENDING"
+                 && e.statusApproval == Const.StatusApproval.WAITING_APPROVAL
                  && e.isDeleted == false,
             cancellationToken);
         if (hasPending)
@@ -199,7 +199,7 @@ public class PaymentService : IPaymentService
             proof_stored_path = relativePath,
             proof_content_type = string.IsNullOrWhiteSpace(contentType) ? "application/octet-stream" : contentType,
             proof_size_bytes = fileSizeBytes,
-            status = "PENDING",
+            statusApproval = Const.StatusApproval.WAITING_APPROVAL,
             isActive = true,
             isDeleted = false,
             createdBy = userId,
@@ -233,7 +233,7 @@ public class PaymentService : IPaymentService
 
     public async Task<GeneralListResponseDto<PaymentApprovalListItemDto>> GetAdminListAsync(
         DataTableRequestDto request,
-        string? status,
+        int? status,
         CancellationToken cancellationToken = default)
     {
         var page = request.PageNumber <= 0 ? 1 : request.PageNumber;
@@ -252,9 +252,9 @@ public class PaymentService : IPaymentService
             where r.isDeleted == false
             select new { Request = r, User = u, Plan = p, Invoice = inv };
 
-        if (!string.IsNullOrWhiteSpace(status))
+        if (status.HasValue)
         {
-            query = query.Where(x => x.Request.status == status);
+            query = query.Where(x => x.Request.statusApproval == status.Value);
         }
 
         var search = request.SearchTerm?.Trim();
@@ -283,8 +283,8 @@ public class PaymentService : IPaymentService
                 ? query.OrderByDescending(x => x.Request.amount)
                 : query.OrderBy(x => x.Request.amount),
             "status" => descending
-                ? query.OrderByDescending(x => x.Request.status)
-                : query.OrderBy(x => x.Request.status),
+                ? query.OrderByDescending(x => x.Request.statusApproval)
+                : query.OrderBy(x => x.Request.statusApproval),
             "createddate" => descending
                 ? query.OrderByDescending(x => x.Request.createdDate)
                 : query.OrderBy(x => x.Request.createdDate),
@@ -312,7 +312,7 @@ public class PaymentService : IPaymentService
                 TransferReference = x.Request.transfer_reference,
                 ProofFileName = x.Request.proof_file_name,
                 ProofContentType = x.Request.proof_content_type,
-                Status = x.Request.status,
+                StatusApproval = x.Request.statusApproval ?? Const.StatusApproval.WAITING_APPROVAL,
                 CreatedDate = x.Request.createdDate,
                 ReviewedBy = x.Request.reviewed_by,
                 ReviewedDate = x.Request.reviewed_date,
@@ -346,7 +346,7 @@ public class PaymentService : IPaymentService
             return Fail("Payment request not found.");
         }
 
-        if (!string.Equals(request.status, Const.PaymentStatus.PENDING, StringComparison.OrdinalIgnoreCase))
+        if (request.statusApproval != Const.StatusApproval.WAITING_APPROVAL)
         {
             return Fail("Payment request is not pending.");
         }
@@ -396,13 +396,17 @@ public class PaymentService : IPaymentService
 
         await using var transaction = await _unitOfWork.BeginTransactionAsync(cancellationToken);
 
-        request.status = Const.PaymentStatus.APPROVED;
+        // TASK3-013 (T3a): approved_by = aktor keputusan akhir (approve maupun reject).
+        request.statusApproval = Const.StatusApproval.APPROVED;
+        request.approvedBy = actor;
+        request.approvedDate = now;
+        request.modifiedBy = actor;
+        request.modifiedDate = now;
         request.reviewed_by = actor;
         request.reviewed_date = now;
         request.review_note = string.IsNullOrWhiteSpace(note) ? null : note.Trim();
         request.activated_from = now;
         request.activated_to = CalculateActivatedTo(plan, now);
-
         var role = await _unitOfWork.UmUserGroup.GetActiveByIdAsync(request.user_id, cancellationToken);
         if (role == null)
         {
@@ -564,7 +568,7 @@ public class PaymentService : IPaymentService
             return Fail("Payment request not found.");
         }
 
-        if (!string.Equals(request.status, Const.PaymentStatus.PENDING, StringComparison.OrdinalIgnoreCase))
+        if (request.statusApproval != Const.StatusApproval.WAITING_APPROVAL)
         {
             return Fail("Payment request is not pending.");
         }
@@ -576,7 +580,12 @@ public class PaymentService : IPaymentService
                 cancellationToken);
 
         var now = DateTime.Now;
-        request.status = Const.PaymentStatus.REJECTED;
+        // TASK3-013 (T3a): approved_by = aktor keputusan akhir (reject juga mengisi).
+        request.statusApproval = Const.StatusApproval.REJECTED;
+        request.approvedBy = actor;
+        request.approvedDate = now;
+        request.modifiedBy = actor;
+        request.modifiedDate = now;
         request.reviewed_by = actor;
         request.reviewed_date = now;
         request.review_note = string.IsNullOrWhiteSpace(note) ? null : note.Trim();
@@ -847,7 +856,12 @@ public class PaymentService : IPaymentService
                 RequestNo = request.request_no,
                 PlanName = planName,
                 Amount = FormatAmount(request.amount, request.currency),
-                Status = request.status,
+                Status = (request.statusApproval ?? Const.StatusApproval.WAITING_APPROVAL) switch
+                {
+                    Const.StatusApproval.APPROVED => "APPROVED",
+                    Const.StatusApproval.REJECTED => "REJECTED",
+                    _ => "PENDING",
+                },
                 InvoiceNo = invoice?.InvoiceNo ?? string.Empty,
                 LongText = longText,
                 Link = href,
@@ -981,7 +995,12 @@ public class PaymentService : IPaymentService
             RequestNo = request.request_no,
             PlanName = planName,
             Amount = FormatAmount(request.amount, request.currency),
-            Status = request.status,
+            Status = (request.statusApproval ?? Const.StatusApproval.WAITING_APPROVAL) switch
+            {
+                Const.StatusApproval.APPROVED => "APPROVED",
+                Const.StatusApproval.REJECTED => "REJECTED",
+                _ => "PENDING",
+            },
             InvoiceNo = string.Empty,
             LongText = string.Empty,
             Link = "/dashboard/billing",

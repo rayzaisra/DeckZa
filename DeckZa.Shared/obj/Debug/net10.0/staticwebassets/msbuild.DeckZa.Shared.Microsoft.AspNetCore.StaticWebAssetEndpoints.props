@@ -15,14 +15,14 @@
     <StaticWebAssetEndpoint Include="_content/DeckZa.Shared/css/app.css">
       <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\css\app.css'))</AssetFile>
       <Selectors><![CDATA[[]]]></Selectors>
-      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-9DgzR\u002BimkSJ9blIH6sFbEi3P8s6V0RXwgHht\u002B83xhkU="}]]]></EndpointProperties>
-      <ResponseHeaders><![CDATA[[{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"46208"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u00229DgzR\u002BimkSJ9blIH6sFbEi3P8s6V0RXwgHht\u002B83xhkU=\u0022"},{"Name":"Last-Modified","Value":"Tue, 17 Nov 2026 04:01:19 GMT"},{"Name":"Vary","Value":"Accept-Encoding"}]]]></ResponseHeaders>
+      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-hxwk38QvWiXEr2escsi3sWWEB1\u002BQYW7yWkJ4jEtaGuE="}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"103085"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022hxwk38QvWiXEr2escsi3sWWEB1\u002BQYW7yWkJ4jEtaGuE=\u0022"},{"Name":"Last-Modified","Value":"Thu, 26 Nov 2026 07:21:06 GMT"},{"Name":"Vary","Value":"Accept-Encoding"}]]]></ResponseHeaders>
     </StaticWebAssetEndpoint>
-    <StaticWebAssetEndpoint Include="_content/DeckZa.Shared/css/app.kos74mpqi0.css">
+    <StaticWebAssetEndpoint Include="_content/DeckZa.Shared/css/app.llzl4muvy7.css">
       <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\css\app.css'))</AssetFile>
       <Selectors><![CDATA[[]]]></Selectors>
-      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"kos74mpqi0"},{"Name":"integrity","Value":"sha256-9DgzR\u002BimkSJ9blIH6sFbEi3P8s6V0RXwgHht\u002B83xhkU="},{"Name":"label","Value":"_content/DeckZa.Shared/css/app.css"}]]]></EndpointProperties>
-      <ResponseHeaders><![CDATA[[{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"46208"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u00229DgzR\u002BimkSJ9blIH6sFbEi3P8s6V0RXwgHht\u002B83xhkU=\u0022"},{"Name":"Last-Modified","Value":"Tue, 17 Nov 2026 04:01:19 GMT"},{"Name":"Vary","Value":"Accept-Encoding"}]]]></ResponseHeaders>
+      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"llzl4muvy7"},{"Name":"integrity","Value":"sha256-hxwk38QvWiXEr2escsi3sWWEB1\u002BQYW7yWkJ4jEtaGuE="},{"Name":"label","Value":"_content/DeckZa.Shared/css/app.css"}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"103085"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022hxwk38QvWiXEr2escsi3sWWEB1\u002BQYW7yWkJ4jEtaGuE=\u0022"},{"Name":"Last-Modified","Value":"Thu, 26 Nov 2026 07:21:06 GMT"},{"Name":"Vary","Value":"Accept-Encoding"}]]]></ResponseHeaders>
     </StaticWebAssetEndpoint>
     <StaticWebAssetEndpoint Include="_content/DeckZa.Shared/fonts/PlusJakartaSans-Italic-VariableFont_wght.sm5oeejjvy.ttf">
       <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\fonts\PlusJakartaSans-Italic-VariableFont_wght.ttf'))</AssetFile>
@@ -48,17 +48,29 @@
       <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-TFVS7MEjDm399uh1XSRDb8o5Wtn07LJSh6s\u002Bn/ep5o0="}]]]></EndpointProperties>
       <ResponseHeaders><![CDATA[[{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"173760"},{"Name":"Content-Type","Value":"application/x-font-ttf"},{"Name":"ETag","Value":"\u0022TFVS7MEjDm399uh1XSRDb8o5Wtn07LJSh6s\u002Bn/ep5o0=\u0022"},{"Name":"Last-Modified","Value":"Tue, 17 Nov 2026 04:01:20 GMT"}]]]></ResponseHeaders>
     </StaticWebAssetEndpoint>
-    <StaticWebAssetEndpoint Include="_content/DeckZa.Shared/js/ryzcore-motion.72ph4j0a0h.js">
+    <StaticWebAssetEndpoint Include="_content/DeckZa.Shared/js/ryzcore-motion.120pat107j.js">
       <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\js\ryzcore-motion.js'))</AssetFile>
       <Selectors><![CDATA[[]]]></Selectors>
-      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"72ph4j0a0h"},{"Name":"integrity","Value":"sha256-4TZQhBqOsY7VOHA7L6TFBlgD0j16zA0pB/pfNCjZQhg="},{"Name":"label","Value":"_content/DeckZa.Shared/js/ryzcore-motion.js"}]]]></EndpointProperties>
-      <ResponseHeaders><![CDATA[[{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"8393"},{"Name":"Content-Type","Value":"text/javascript"},{"Name":"ETag","Value":"\u00224TZQhBqOsY7VOHA7L6TFBlgD0j16zA0pB/pfNCjZQhg=\u0022"},{"Name":"Last-Modified","Value":"Tue, 17 Nov 2026 04:01:19 GMT"},{"Name":"Vary","Value":"Accept-Encoding"}]]]></ResponseHeaders>
+      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"120pat107j"},{"Name":"integrity","Value":"sha256-d0W3U8kFlajKZoHLOTvEhT7hCQ0FnLp4xa9J3WW2fHc="},{"Name":"label","Value":"_content/DeckZa.Shared/js/ryzcore-motion.js"}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"19219"},{"Name":"Content-Type","Value":"text/javascript"},{"Name":"ETag","Value":"\u0022d0W3U8kFlajKZoHLOTvEhT7hCQ0FnLp4xa9J3WW2fHc=\u0022"},{"Name":"Last-Modified","Value":"Thu, 26 Nov 2026 07:21:06 GMT"},{"Name":"Vary","Value":"Accept-Encoding"}]]]></ResponseHeaders>
     </StaticWebAssetEndpoint>
     <StaticWebAssetEndpoint Include="_content/DeckZa.Shared/js/ryzcore-motion.js">
       <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\js\ryzcore-motion.js'))</AssetFile>
       <Selectors><![CDATA[[]]]></Selectors>
-      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-4TZQhBqOsY7VOHA7L6TFBlgD0j16zA0pB/pfNCjZQhg="}]]]></EndpointProperties>
-      <ResponseHeaders><![CDATA[[{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"8393"},{"Name":"Content-Type","Value":"text/javascript"},{"Name":"ETag","Value":"\u00224TZQhBqOsY7VOHA7L6TFBlgD0j16zA0pB/pfNCjZQhg=\u0022"},{"Name":"Last-Modified","Value":"Tue, 17 Nov 2026 04:01:19 GMT"},{"Name":"Vary","Value":"Accept-Encoding"}]]]></ResponseHeaders>
+      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-d0W3U8kFlajKZoHLOTvEhT7hCQ0FnLp4xa9J3WW2fHc="}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"19219"},{"Name":"Content-Type","Value":"text/javascript"},{"Name":"ETag","Value":"\u0022d0W3U8kFlajKZoHLOTvEhT7hCQ0FnLp4xa9J3WW2fHc=\u0022"},{"Name":"Last-Modified","Value":"Thu, 26 Nov 2026 07:21:06 GMT"},{"Name":"Vary","Value":"Accept-Encoding"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/DeckZa.Shared/js/ryzcore-session-idle.fkgtjqedip.js">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\js\ryzcore-session-idle.js'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"fkgtjqedip"},{"Name":"integrity","Value":"sha256-4UuNxm5GAOz7wtXWgytDfjBvO9FgZ7sG9WHElfGcbuo="},{"Name":"label","Value":"_content/DeckZa.Shared/js/ryzcore-session-idle.js"}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"1592"},{"Name":"Content-Type","Value":"text/javascript"},{"Name":"ETag","Value":"\u00224UuNxm5GAOz7wtXWgytDfjBvO9FgZ7sG9WHElfGcbuo=\u0022"},{"Name":"Last-Modified","Value":"Fri, 04 Dec 2026 07:03:36 GMT"},{"Name":"Vary","Value":"Accept-Encoding"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/DeckZa.Shared/js/ryzcore-session-idle.js">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\js\ryzcore-session-idle.js'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-4UuNxm5GAOz7wtXWgytDfjBvO9FgZ7sG9WHElfGcbuo="}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"1592"},{"Name":"Content-Type","Value":"text/javascript"},{"Name":"ETag","Value":"\u00224UuNxm5GAOz7wtXWgytDfjBvO9FgZ7sG9WHElfGcbuo=\u0022"},{"Name":"Last-Modified","Value":"Fri, 04 Dec 2026 07:03:36 GMT"},{"Name":"Vary","Value":"Accept-Encoding"}]]]></ResponseHeaders>
     </StaticWebAssetEndpoint>
     <StaticWebAssetEndpoint Include="_content/DeckZa.Shared/lib/animejs/anime.ryz.min.js">
       <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\lib\animejs\anime.ryz.min.js'))</AssetFile>

@@ -367,7 +367,7 @@ public static class DeckZaFlowCatalog
                 "Plan: PLAN-GUEST",
                 "Limit columns: max_active_tasks = 50, report_period_months = 1, max_master_rows_per_table = 3",
                 "Flags: allows_excel_import = 0, allows_calendar = 0",
-                "Approval: tb_payment_request -> PENDING, APPROVED, REJECTED",
+                "Approval: tb_payment_request -> status_approval (2 waiting, 4 approved, 5 rejected)",
             },
         },
     };

@@ -19,7 +19,7 @@ public sealed class PaymentRequestDto
     public string? TransferReference { get; set; }
     public string ProofFileName { get; set; } = string.Empty;
     public string? ProofContentType { get; set; }
-    public string Status { get; set; } = string.Empty;
+    public int StatusApproval { get; set; }
     public DateTime? CreatedDate { get; set; }
     public string? ReviewNote { get; set; }
 }
@@ -28,7 +28,7 @@ public sealed class PaymentSubmitResponseDto
 {
     public long Id { get; set; }
     public string RequestNo { get; set; } = string.Empty;
-    public string Status { get; set; } = string.Empty;
+    public int StatusApproval { get; set; }
 }
 
 /// <summary>
@@ -48,7 +48,7 @@ public sealed class PaymentApprovalListItemDto
     public string? TransferReference { get; set; }
     public string ProofFileName { get; set; } = string.Empty;
     public string ProofContentType { get; set; } = string.Empty;
-    public string Status { get; set; } = string.Empty;
+    public int StatusApproval { get; set; }
     public DateTime? CreatedDate { get; set; }
     public string? ReviewedBy { get; set; }
     public DateTime? ReviewedDate { get; set; }

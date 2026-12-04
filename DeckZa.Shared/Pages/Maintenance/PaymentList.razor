@@ -29,13 +29,13 @@
               HorizontalScrollbar="true">
         <ToolBarContent>
             <MudSpacer />
-            <MudSelect T="string" @bind-Value="_status" Label="@L["Status"]" Variant="Variant.Outlined" Margin="Margin.Dense"
+            <MudSelect T="int?" @bind-Value="_status" Label="@L["Status"]" Variant="Variant.Outlined" Margin="Margin.Dense"
                        Dense="true" Style="min-width:180px;" Class="mr-2"
                        SelectedValuesChanged="OnStatusChanged">
-                <MudSelectItem T="string" Value="@string.Empty">@L["All"]</MudSelectItem>
-                <MudSelectItem T="string" Value="@PaymentStatusPending">@L["StatusPending"]</MudSelectItem>
-                <MudSelectItem T="string" Value="@PaymentStatusApproved">@L["StatusApproved"]</MudSelectItem>
-                <MudSelectItem T="string" Value="@PaymentStatusRejected">@L["StatusRejected"]</MudSelectItem>
+                <MudSelectItem T="int?" Value="@(null)">@L["All"]</MudSelectItem>
+                <MudSelectItem T="int?" Value="@((int?)Const.StatusApproval.WAITING_APPROVAL)">@L["StatusWaitingApproval"]</MudSelectItem>
+                <MudSelectItem T="int?" Value="@((int?)Const.StatusApproval.APPROVED)">@L["StatusApproved"]</MudSelectItem>
+                <MudSelectItem T="int?" Value="@((int?)Const.StatusApproval.REJECTED)">@L["StatusRejected"]</MudSelectItem>
             </MudSelect>
             <MudTextField @bind-Value="_search"
                           @bind-Value:after="OnSearchChanged"
@@ -71,7 +71,7 @@
             <MudTd DataLabel="@L["Amount"]">@FormatAmount(context.Amount, context.Currency)</MudTd>
             <MudTd DataLabel="@L["Date"]">@(context.CreatedDate?.ToString("dd MMM yyyy") ?? "-")</MudTd>
             <MudTd DataLabel="@L["Status"]">
-                <MudChip T="string" Size="Size.Small" Color="@StatusColor(context.Status)">@StatusLabel(context.Status)</MudChip>
+                <MudChip T="string" Size="Size.Small" Color="@StatusColor(context.StatusApproval)">@StatusLabel(context.StatusApproval)</MudChip>
             </MudTd>
             <MudTd DataLabel="@L["Invoice"]">
                 @if (context.InvoiceId.HasValue)
@@ -94,7 +94,7 @@
                 <MudButton Variant="Variant.Text" Color="Color.Primary" Size="Size.Small"
                            StartIcon="@Icons.Material.Filled.Visibility"
                            OnClick="@(() => ShowProofAsync(context))">@L["Proof"]</MudButton>
-                @if (context.Status == PaymentStatusApproved)
+                @if (context.StatusApproval == Const.StatusApproval.APPROVED)
                 {
                     <MudButton Variant="Variant.Text" Color="Color.Error" Size="Size.Small"
                                StartIcon="@Icons.Material.Filled.Cancel"
@@ -114,11 +114,10 @@
     </MudTable>
 </MudPaper>
 
-@code {
-    private const string PaymentStatusPending = "PENDING";
-    private const string PaymentStatusApproved = "APPROVED";
-    private const string PaymentStatusRejected = "REJECTED";
+@using DeckZa.Domain.Enums
 
+@code {
+    // TASK3-013: konstanta string PENDING/APPROVED/REJECTED diganti Const.StatusApproval.
     private List<BreadcrumbItem> _breadcrumbs => new()
     {
         new(L["Dashboard"], href: "/dashboard"),
@@ -128,7 +127,7 @@
 
     private MudTable<PaymentApprovalListItemDto>? _table;
     private string? _search;
-    private string _status = string.Empty;
+    private int? _status;
     private long? _downloadingInvoiceId;
 
     protected override void OnInitialized() => L.OnChange += HandleLanguageChanged;
@@ -263,19 +262,19 @@
     private static string FormatAmount(decimal amount, string currency)
         => $"{currency} {amount.ToString("N0", System.Globalization.CultureInfo.GetCultureInfo("id-ID"))}";
 
-    private static Color StatusColor(string status) => status switch
+    private static Color StatusColor(int statusApproval) => statusApproval switch
     {
-        PaymentStatusApproved => Color.Success,
-        PaymentStatusRejected => Color.Error,
+        Const.StatusApproval.APPROVED => Color.Success,
+        Const.StatusApproval.REJECTED => Color.Error,
         _ => Color.Warning,
     };
 
-    private string StatusLabel(string status) => status switch
+    private string StatusLabel(int statusApproval) => statusApproval switch
     {
-        PaymentStatusPending => L["StatusPending"],
-        PaymentStatusApproved => L["StatusApproved"],
-        PaymentStatusRejected => L["StatusRejected"],
-        _ => status,
+        Const.StatusApproval.WAITING_APPROVAL => L["StatusWaitingApproval"],
+        Const.StatusApproval.APPROVED => L["StatusApproved"],
+        Const.StatusApproval.REJECTED => L["StatusRejected"],
+        _ => statusApproval.ToString(),
     };
 
     public void Dispose() => L.OnChange -= HandleLanguageChanged;

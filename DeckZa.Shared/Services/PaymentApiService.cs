@@ -62,10 +62,12 @@ public class PaymentApiService
     /// <summary>Daftar pengajuan pembayaran untuk halaman maintenance.</summary>
     public async Task<PaginatedResponse<PaymentApprovalListItemDto>> GetAdminListAsync(
         DataTableRequestDto request,
-        string? status,
+        int? status,
         CancellationToken cancellationToken = default)
     {
-        var url = $"api/payment/list?status={Uri.EscapeDataString(status ?? string.Empty)}";
+        var url = status.HasValue
+            ? $"api/payment/list?status={status.Value}"
+            : "api/payment/list";
         return await _api.PostRawFromJsonAsync<DataTableRequestDto, PaginatedResponse<PaymentApprovalListItemDto>>(
                    url,
                    request,

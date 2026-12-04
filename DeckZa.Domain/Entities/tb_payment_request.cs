@@ -44,9 +44,6 @@ public partial class tb_payment_request : BaseEntity
 
     public long proof_size_bytes { get; set; }
 
-    [Column(TypeName = "varchar(20)")]
-    [StringLength(20)]
-    public string status { get; set; } = "PENDING";
 
     [StringLength(100)]
     public string? reviewed_by { get; set; }

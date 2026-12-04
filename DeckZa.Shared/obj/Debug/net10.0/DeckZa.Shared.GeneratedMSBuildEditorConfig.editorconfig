@@ -30,6 +30,10 @@ build_property.EnableCodeStyleSeverity =
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xBZGRFZGl0R3JvdXBEaWFsb2cucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
+[D:/--NITIP/Projects/DeckZa/DeckZaApp/DeckZa.Shared/Components/AddEditMasterDataDialog.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xBZGRFZGl0TWFzdGVyRGF0YURpYWxvZy5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
 [D:/--NITIP/Projects/DeckZa/DeckZaApp/DeckZa.Shared/Components/AddEditMenuDialog.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xBZGRFZGl0TWVudURpYWxvZy5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
@@ -40,6 +44,14 @@ build_metadata.AdditionalFiles.CssScope =
 
 [D:/--NITIP/Projects/DeckZa/DeckZaApp/DeckZa.Shared/Components/AddEditUserDialog.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xBZGRFZGl0VXNlckRpYWxvZy5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/--NITIP/Projects/DeckZa/DeckZaApp/DeckZa.Shared/Components/BentoBarChart.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xCZW50b0JhckNoYXJ0LnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/--NITIP/Projects/DeckZa/DeckZaApp/DeckZa.Shared/Components/BentoPieChart.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xCZW50b1BpZUNoYXJ0LnJhem9y
 build_metadata.AdditionalFiles.CssScope = 
 
 [D:/--NITIP/Projects/DeckZa/DeckZaApp/DeckZa.Shared/Components/ConfirmDialog.razor]
@@ -78,6 +90,22 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYXJhbWV0ZXJFZGl0RGlhbG9nLnJhem9y
 build_metadata.AdditionalFiles.CssScope = 
 
+[D:/--NITIP/Projects/DeckZa/DeckZaApp/DeckZa.Shared/Components/PaymentProofDialog.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYXltZW50UHJvb2ZEaWFsb2cucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/--NITIP/Projects/DeckZa/DeckZaApp/DeckZa.Shared/Components/PaymentReviewDialog.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYXltZW50UmV2aWV3RGlhbG9nLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/--NITIP/Projects/DeckZa/DeckZaApp/DeckZa.Shared/Components/PermissionGate.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQZXJtaXNzaW9uR2F0ZS5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/--NITIP/Projects/DeckZa/DeckZaApp/DeckZa.Shared/Components/ProcessOverlay.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQcm9jZXNzT3ZlcmxheS5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
 [D:/--NITIP/Projects/DeckZa/DeckZaApp/DeckZa.Shared/Components/ProfileEditDialog.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQcm9maWxlRWRpdERpYWxvZy5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
@@ -98,6 +126,10 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xTY3JlZW5NZW51RWRpdG9yRGlhbG9nLnJhem9y
 build_metadata.AdditionalFiles.CssScope = 
 
+[D:/--NITIP/Projects/DeckZa/DeckZaApp/DeckZa.Shared/Components/SessionIdleWarningDialog.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xTZXNzaW9uSWRsZVdhcm5pbmdEaWFsb2cucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
 [D:/--NITIP/Projects/DeckZa/DeckZaApp/DeckZa.Shared/Layouts/AuthenticatedLayout.razor]
 build_metadata.AdditionalFiles.TargetPath = TGF5b3V0c1xBdXRoZW50aWNhdGVkTGF5b3V0LnJhem9y
 build_metadata.AdditionalFiles.CssScope = 
@@ -110,12 +142,52 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = TGF5b3V0c1xNYXVpQXV0aGVudGljYXRlZExheW91dC5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
+[D:/--NITIP/Projects/DeckZa/DeckZaApp/DeckZa.Shared/Pages/AsMember/Billing.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQXNNZW1iZXJcQmlsbGluZy5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/--NITIP/Projects/DeckZa/DeckZaApp/DeckZa.Shared/Pages/AsMember/Calendar.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQXNNZW1iZXJcQ2FsZW5kYXIucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/--NITIP/Projects/DeckZa/DeckZaApp/DeckZa.Shared/Pages/AsMember/Kanban.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQXNNZW1iZXJcS2FuYmFuLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/--NITIP/Projects/DeckZa/DeckZaApp/DeckZa.Shared/Pages/AsMember/MemberDashboard.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQXNNZW1iZXJcTWVtYmVyRGFzaGJvYXJkLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/--NITIP/Projects/DeckZa/DeckZaApp/DeckZa.Shared/Pages/AsMember/Report.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQXNNZW1iZXJcUmVwb3J0LnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/--NITIP/Projects/DeckZa/DeckZaApp/DeckZa.Shared/Pages/AsMember/TaskEditDialog.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQXNNZW1iZXJcVGFza0VkaXREaWFsb2cucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/--NITIP/Projects/DeckZa/DeckZaApp/DeckZa.Shared/Pages/AsMember/TaskParameter.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQXNNZW1iZXJcVGFza1BhcmFtZXRlci5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/--NITIP/Projects/DeckZa/DeckZaApp/DeckZa.Shared/Pages/AsMember/UpgradePlan.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQXNNZW1iZXJcVXBncmFkZVBsYW4ucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
 [D:/--NITIP/Projects/DeckZa/DeckZaApp/DeckZa.Shared/Pages/ChangePassword.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQ2hhbmdlUGFzc3dvcmQucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
 [D:/--NITIP/Projects/DeckZa/DeckZaApp/DeckZa.Shared/Pages/Dashboard.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRGFzaGJvYXJkLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/--NITIP/Projects/DeckZa/DeckZaApp/DeckZa.Shared/Pages/Documentation/DeckZaFlows.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRG9jdW1lbnRhdGlvblxEZWNrWmFGbG93cy5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/--NITIP/Projects/DeckZa/DeckZaApp/DeckZa.Shared/Pages/Documentation/FrameworkFlows.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRG9jdW1lbnRhdGlvblxGcmFtZXdvcmtGbG93cy5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
 [D:/--NITIP/Projects/DeckZa/DeckZaApp/DeckZa.Shared/Pages/Dynamic/DynamicReport.razor]
@@ -136,6 +208,10 @@ build_metadata.AdditionalFiles.CssScope =
 
 [D:/--NITIP/Projects/DeckZa/DeckZaApp/DeckZa.Shared/Pages/Login.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcTG9naW4ucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/--NITIP/Projects/DeckZa/DeckZaApp/DeckZa.Shared/Pages/Maintenance/AbuseWatch.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcTWFpbnRlbmFuY2VcQWJ1c2VXYXRjaC5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
 [D:/--NITIP/Projects/DeckZa/DeckZaApp/DeckZa.Shared/Pages/Maintenance/EmailProvider.razor]
@@ -170,6 +246,14 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcTWFpbnRlbmFuY2VcUGFyYW1ldGVyXFBhcmFtZXRlclN5c3RlbS5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
+[D:/--NITIP/Projects/DeckZa/DeckZaApp/DeckZa.Shared/Pages/Maintenance/PaymentApproval.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcTWFpbnRlbmFuY2VcUGF5bWVudEFwcHJvdmFsLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/--NITIP/Projects/DeckZa/DeckZaApp/DeckZa.Shared/Pages/Maintenance/PaymentList.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcTWFpbnRlbmFuY2VcUGF5bWVudExpc3QucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
 [D:/--NITIP/Projects/DeckZa/DeckZaApp/DeckZa.Shared/Pages/Maintenance/RoleApproval.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcTWFpbnRlbmFuY2VcUm9sZUFwcHJvdmFsLnJhem9y
 build_metadata.AdditionalFiles.CssScope = 
@@ -180,6 +264,10 @@ build_metadata.AdditionalFiles.CssScope =
 
 [D:/--NITIP/Projects/DeckZa/DeckZaApp/DeckZa.Shared/Pages/Maintenance/ScreenMenuEditor.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcTWFpbnRlbmFuY2VcU2NyZWVuTWVudUVkaXRvci5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/--NITIP/Projects/DeckZa/DeckZaApp/DeckZa.Shared/Pages/Maintenance/SubscriptionAudit.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcTWFpbnRlbmFuY2VcU3Vic2NyaXB0aW9uQXVkaXQucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
 [D:/--NITIP/Projects/DeckZa/DeckZaApp/DeckZa.Shared/Pages/Maintenance/UserApproval.razor]

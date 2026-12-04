@@ -101,7 +101,7 @@ public class PaymentController : ControllerBase
     [RequireMenuAccess(PermissionAction.Load, "MNT-PAY-LST")]
     public async Task<IActionResult> List(
         [FromBody] DataTableRequestDto request,
-        [FromQuery] string? status,
+        [FromQuery] int? status,
         CancellationToken cancellationToken)
     {
         var result = await _paymentService.GetAdminListAsync(request, status, cancellationToken);
