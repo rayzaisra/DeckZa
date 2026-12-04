@@ -292,6 +292,12 @@ public class DeckZaDbContext : DbContext
     private static void ConfigureUsers(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<um_user_app>().HasKey(e => e.user_id);
+
+        // TASK3-009 §1: satu email = satu akun (filtered, NULL email dikecualikan).
+        modelBuilder.Entity<um_user_app>()
+            .HasIndex(e => e.email)
+            .IsUnique()
+            .HasFilter("[email] IS NOT NULL AND [is_deleted] = 0");
         modelBuilder.Entity<um_user_app>()
             .HasIndex(e => new { e.external_provider, e.external_provider_id })
             .IsUnique()

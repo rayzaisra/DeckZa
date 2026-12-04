@@ -122,8 +122,11 @@ builder.Services.AddScoped<INotificationService, NotificationService>();
 builder.Services.AddScoped<IEmailDispatchService, EmailDispatchService>();
 builder.Services.AddScoped<IExportJobRepository, ExportJobRepository>();
 builder.Services.AddScoped<IExportJobTrackingService, ExportJobTrackingService>();
+builder.Services.AddScoped<IActivityRetentionService, ActivityRetentionService>();
 builder.Services.AddScoped<IEntitlementAuditLogger, EntitlementAuditLogger>();
-builder.Services.AddScoped<IUserAuditQueryService, UserAuditQueryService>();
+    builder.Services.AddScoped<IUserAuditQueryService, UserAuditQueryService>();
+    builder.Services.AddScoped<IAbuseWatchQueryService, AbuseWatchQueryService>();
+builder.Services.AddScoped<ApiActivityCleanupJob>();
 builder.Services.AddScoped<ExportCleanupJob>();
 builder.Services.AddScoped<IEntitlementEnforcementService, EntitlementEnforcementService>();
 builder.Services.AddScoped<SubscriptionExpiryJob>();
@@ -307,6 +310,12 @@ recurringJobs.AddOrUpdate<SubscriptionReminderJob>(
     "subscription-reminder",
     job => job.RemindAsync(),
     "0 2 * * *");
+
+// TASK3-009 §0: retensi tb_log_activity (ABUSE_RETAIN_D hari).
+recurringJobs.AddOrUpdate<ApiActivityCleanupJob>(
+    "api-activity-cleanup",
+    job => job.CleanupAsync(),
+    "0 15 2 * * *");
 app.Run();
 static void EnsureWritableTempPath(IWebHostEnvironment environment)
 {

@@ -64,6 +64,26 @@ public class BillingSettingsService : IBillingSettingsService
         return int.TryParse(value?.Trim(), out var days) ? days : 7;
     }
 
+    public async Task<int> GetAbuseRegistrationIpLimitAsync(CancellationToken cancellationToken = default)
+        => await GetAbuseIntAsync("ABUSE_RGIP", 3, cancellationToken);
+
+    public async Task<int> GetAbuseQuotaHitsPerDayAsync(CancellationToken cancellationToken = default)
+        => await GetAbuseIntAsync("ABUSE_QTDT", 10, cancellationToken);
+
+    public async Task<int> GetActivityRetentionDaysAsync(CancellationToken cancellationToken = default)
+        => await GetAbuseIntAsync("ABUSE_RETAIN_D", 90, cancellationToken);
+
+    // TASK3-009: pembaca parameter ABUSE_* dengan fail-safe ke nilai default.
+    private async Task<int> GetAbuseIntAsync(string defCode, int fallback, CancellationToken cancellationToken)
+    {
+        var value = await _context.rf_default_value
+            .AsNoTracking()
+            .Where(e => e.def_code == defCode && e.isActive == true && e.isDeleted == false)
+            .Select(e => e.def_value)
+            .FirstOrDefaultAsync(cancellationToken);
+
+        return int.TryParse(value?.Trim(), out var result) ? result : fallback;
+    }
     // Fail-safe
     // Fail-safe: nilai kosong atau tidak dikenal kembali ke ONE_TIME.
     private static string Normalize(string? value)

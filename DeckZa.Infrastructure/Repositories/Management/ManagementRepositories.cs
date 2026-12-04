@@ -69,6 +69,9 @@ public class TempUserAppPendingRepository : ITempUserAppPendingRepository
     public Task<bool> ExistsAsync(string userId, CancellationToken cancellationToken = default)
         => _context.temp_user_app_pending.AnyAsync(e => e.user_id == userId, cancellationToken);
 
+    public Task<bool> ExistsByEmailAsync(string email, CancellationToken cancellationToken = default)
+        => _context.temp_user_app_pending.AnyAsync(e => e.email != null && e.email == email, cancellationToken);
+
     public Task AddAsync(temp_user_app_pending entity, CancellationToken cancellationToken = default)
         => _context.temp_user_app_pending.AddAsync(entity, cancellationToken).AsTask();
 

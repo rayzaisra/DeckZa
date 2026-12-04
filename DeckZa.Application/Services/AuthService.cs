@@ -229,11 +229,21 @@ public class AuthService : IAuthService
             return Fail("User ID is already registered.");
         }
 
+        // TASK3-009 §1: satu email = satu akun.
+        if (await _unitOfWork.UmUserApp.GetByEmailAsync(email, cancellationToken) != null)
+        {
+            return Fail("Email is already registered.");
+        }
+
         if (await _unitOfWork.TempUserAppPending.ExistsAsync(userId, cancellationToken))
         {
             return Fail("A registration for this User ID is already waiting for approval.");
         }
 
+        if (await _unitOfWork.TempUserAppPending.ExistsByEmailAsync(email, cancellationToken))
+        {
+            return Fail("A registration for this Email is already waiting for approval.");
+        }
         var now = DateTime.Now;
         await _unitOfWork.TempUserAppPending.AddAsync(new temp_user_app_pending
         {

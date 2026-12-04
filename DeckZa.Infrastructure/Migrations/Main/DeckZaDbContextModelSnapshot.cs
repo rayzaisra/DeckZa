@@ -3429,6 +3429,10 @@ namespace DeckZa.Infrastructure.Migrations.Main
 
                     b.HasKey("user_id");
 
+                    b.HasIndex("email")
+                        .IsUnique()
+                        .HasFilter("[email] IS NOT NULL AND [is_deleted] = 0");
+
                     b.HasIndex("external_provider", "external_provider_id")
                         .IsUnique()
                         .HasFilter("[external_provider_id] IS NOT NULL");
