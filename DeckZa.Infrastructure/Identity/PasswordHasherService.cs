@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-
+using Microsoft.Extensions.DependencyInjection;
 using DeckZa.Application.Interfaces;
 using DeckZa.Domain.Entities;
 using DeckZa.Domain.Enums;
@@ -31,15 +31,19 @@ public class PasswordHasherService : IPasswordHasherService
 public class CurrentUserService : ICurrentUserService
 {
     private readonly IHttpContextAccessor _httpContextAccessor;
-    private readonly DeckZaDbContext _context;
+
+    // TASK3-010-fix: DeckZaDbContext juga meng-inject ICurrentUserService (audit actor).
+    // Meng-inject DbContext langsung di sini menciptakan siklus dependensi
+    // DbContext -> ICurrentUserService -> DbContext yang gagal saat builder.Build().
+    // Siklus diputus dengan membuat scope baru saat query hak admin.
+    private readonly IServiceScopeFactory _scopeFactory;
     private bool? _isAdministrator;
 
-    public CurrentUserService(IHttpContextAccessor httpContextAccessor, DeckZaDbContext context)
+    public CurrentUserService(IHttpContextAccessor httpContextAccessor, IServiceScopeFactory scopeFactory)
     {
         _httpContextAccessor = httpContextAccessor;
-        _context = context;
+        _scopeFactory = scopeFactory;
     }
-
     public string? UserId => _httpContextAccessor.HttpContext?.User?.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
     public string? UserName => _httpContextAccessor.HttpContext?.User?.Identity?.Name;
     public string? Email => _httpContextAccessor.HttpContext?.User?.FindFirst(System.Security.Claims.ClaimTypes.Email)?.Value;
@@ -63,12 +67,13 @@ public class CurrentUserService : ICurrentUserService
             return false;
         }
 
-        var groupId = await _context.um_user_group
+        using var scope = _scopeFactory.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<DeckZaDbContext>();
+        var groupId = await db.um_user_group
             .AsNoTracking()
             .Where(e => e.user_id == userId && e.isActive == true && e.isDeleted == false)
             .Select(e => e.group_id)
             .FirstOrDefaultAsync(cancellationToken);
-
         _isAdministrator = string.Equals(groupId, Const.DEFAULT_GROUP_ID_ADMINISTRATOR_CODE, StringComparison.Ordinal);
         return _isAdministrator.Value;
     }
