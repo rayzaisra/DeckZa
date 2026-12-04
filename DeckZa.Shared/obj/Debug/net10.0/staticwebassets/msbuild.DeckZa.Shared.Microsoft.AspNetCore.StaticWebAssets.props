@@ -32,12 +32,12 @@
       <RelatedAsset></RelatedAsset>
       <AssetTraitName></AssetTraitName>
       <AssetTraitValue></AssetTraitValue>
-      <Fingerprint>kos74mpqi0</Fingerprint>
-      <Integrity>9DgzR+imkSJ9blIH6sFbEi3P8s6V0RXwgHht+83xhkU=</Integrity>
+      <Fingerprint>llzl4muvy7</Fingerprint>
+      <Integrity>hxwk38QvWiXEr2escsi3sWWEB1+QYW7yWkJ4jEtaGuE=</Integrity>
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
-      <FileLength>46208</FileLength>
-      <LastWriteTime>Tue, 17 Nov 2026 04:01:19 GMT</LastWriteTime>
+      <FileLength>103085</FileLength>
+      <LastWriteTime>Thu, 26 Nov 2026 07:21:06 GMT</LastWriteTime>
       <OriginalItemSpec>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\css\app.css'))</OriginalItemSpec>
     </StaticWebAsset>
     <StaticWebAsset Include="$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\fonts\PlusJakartaSans-Italic-VariableFont_wght.ttf'))">
@@ -92,13 +92,33 @@
       <RelatedAsset></RelatedAsset>
       <AssetTraitName></AssetTraitName>
       <AssetTraitValue></AssetTraitValue>
-      <Fingerprint>72ph4j0a0h</Fingerprint>
-      <Integrity>4TZQhBqOsY7VOHA7L6TFBlgD0j16zA0pB/pfNCjZQhg=</Integrity>
+      <Fingerprint>120pat107j</Fingerprint>
+      <Integrity>d0W3U8kFlajKZoHLOTvEhT7hCQ0FnLp4xa9J3WW2fHc=</Integrity>
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
-      <FileLength>8393</FileLength>
-      <LastWriteTime>Tue, 17 Nov 2026 04:01:19 GMT</LastWriteTime>
+      <FileLength>19219</FileLength>
+      <LastWriteTime>Thu, 26 Nov 2026 07:21:06 GMT</LastWriteTime>
       <OriginalItemSpec>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\js\ryzcore-motion.js'))</OriginalItemSpec>
+    </StaticWebAsset>
+    <StaticWebAsset Include="$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\js\ryzcore-session-idle.js'))">
+      <SourceType>Package</SourceType>
+      <SourceId>DeckZa.Shared</SourceId>
+      <ContentRoot>$(MSBuildThisFileDirectory)..\staticwebassets\</ContentRoot>
+      <BasePath>_content/DeckZa.Shared</BasePath>
+      <RelativePath>js/ryzcore-session-idle.js</RelativePath>
+      <AssetKind>All</AssetKind>
+      <AssetMode>All</AssetMode>
+      <AssetRole>Primary</AssetRole>
+      <RelatedAsset></RelatedAsset>
+      <AssetTraitName></AssetTraitName>
+      <AssetTraitValue></AssetTraitValue>
+      <Fingerprint>fkgtjqedip</Fingerprint>
+      <Integrity>4UuNxm5GAOz7wtXWgytDfjBvO9FgZ7sG9WHElfGcbuo=</Integrity>
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      <FileLength>1592</FileLength>
+      <LastWriteTime>Fri, 04 Dec 2026 07:03:36 GMT</LastWriteTime>
+      <OriginalItemSpec>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\js\ryzcore-session-idle.js'))</OriginalItemSpec>
     </StaticWebAsset>
     <StaticWebAsset Include="$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\lib\animejs\anime.ryz.min.js'))">
       <SourceType>Package</SourceType>

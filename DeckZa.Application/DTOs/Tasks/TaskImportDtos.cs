@@ -3,6 +3,7 @@ namespace DeckZa.Application.DTOs.Tasks;
 public class TaskImportOutcomeDto
 {
     public bool Success { get; set; }
+    public bool IsForbidden { get; set; }
     public string Message { get; set; } = string.Empty;
     public TaskImportResultDto? Result { get; set; }
 }

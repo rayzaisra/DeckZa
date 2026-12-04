@@ -97,6 +97,7 @@ builder.Services.AddScoped<IDynamicEngineService, DynamicEngineService>();
 builder.Services.AddScoped<IScreenMenuEditorService, ScreenMenuEditorService>();
 builder.Services.AddScoped<IUserSessionNotifier, UserSessionNotifier>();
 builder.Services.AddScoped<IErrorLogService, ErrorLogService>();
+builder.Services.AddScoped<IBillingSettingsService, BillingSettingsService>();
 builder.Services.AddScoped<IPlanService, PlanService>();
 builder.Services.AddScoped<IPlanQueryService, PlanQueryService>();
 builder.Services.AddScoped<IMasterDataService, MasterDataService>();
@@ -121,8 +122,15 @@ builder.Services.AddScoped<INotificationService, NotificationService>();
 builder.Services.AddScoped<IEmailDispatchService, EmailDispatchService>();
 builder.Services.AddScoped<IExportJobRepository, ExportJobRepository>();
 builder.Services.AddScoped<IExportJobTrackingService, ExportJobTrackingService>();
+builder.Services.AddScoped<IActivityRetentionService, ActivityRetentionService>();
+builder.Services.AddScoped<IEntitlementAuditLogger, EntitlementAuditLogger>();
+    builder.Services.AddScoped<IUserAuditQueryService, UserAuditQueryService>();
+    builder.Services.AddScoped<IAbuseWatchQueryService, AbuseWatchQueryService>();
+builder.Services.AddScoped<ApiActivityCleanupJob>();
 builder.Services.AddScoped<ExportCleanupJob>();
-builder.Services.AddScoped<ExcelExportJob>();
+builder.Services.AddScoped<IEntitlementEnforcementService, EntitlementEnforcementService>();
+builder.Services.AddScoped<SubscriptionExpiryJob>();
+builder.Services.AddScoped<SubscriptionReminderJob>();
 builder.Services.AddScoped<PdfExportJob>();
 builder.Services.AddScoped<ManagementExportJob>();
 builder.Services.AddScoped<ReportExportJob>();
@@ -178,13 +186,31 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 builder.Services.AddAuthorization();
 builder.Services.AddMemoryCache();
 builder.Services.Configure<IpRateLimitOptions>(builder.Configuration.GetSection("IpRateLimiting"));
+builder.Services.Configure<ClientRateLimitOptions>(builder.Configuration.GetSection("ClientRateLimiting"));
 builder.Services.AddInMemoryRateLimiting();
+// TASK3-008 §4b: middleware ClientUserIdMiddleware menimpa X-ClientId dengan user_id
+// sehingga client rate limit berlaku per user, bukan per IP.
 builder.Services.AddSingleton<IRateLimitConfiguration, RateLimitConfiguration>();
 
 builder.Services.AddHangfire(config => config.UseSqlServerStorage(defaultConnection));
 builder.Services.AddHangfireServer();
 
+// TASK3-012: validasi fail-fast idle timeout.
+var idleTimeoutMinutes = builder.Configuration.GetValue<int?>("Jwt:IdleTimeoutMinutes") ?? 0;
+if (idleTimeoutMinutes <= 0)
+{
+    throw new InvalidOperationException(
+        "Jwt:IdleTimeoutMinutes must be configured with a value greater than 0.");
+}
+
 var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>() ?? Array.Empty<string>();
+
+// TASK3-012 (S5a): production tidak boleh fail-open — gagal cepat saat startup.
+if (!builder.Environment.IsDevelopment() && allowedOrigins.Length == 0)
+{
+    throw new InvalidOperationException(
+        "Cors:AllowedOrigins must be configured in production.");
+}
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AppClient", policy =>
@@ -213,7 +239,9 @@ builder.Services.AddCors(options =>
         }
         else
         {
-            policy.AllowAnyOrigin().AllowAnyHeader().AllowAnyMethod();
+            // TASK3-012 (S5a): production tidak fail-open ke AllowAnyOrigin.
+            throw new InvalidOperationException(
+                "Cors:AllowedOrigins must be configured in production; refusing to allow any origin.");
         }
     });
 });
@@ -265,7 +293,9 @@ app.UseRouting();
 app.UseCors("AppClient");
 app.UseAuthentication();
 app.UseMiddleware<ApiActivityMiddleware>();
+app.UseMiddleware<ClientUserIdMiddleware>();
 app.UseIpRateLimiting();
+app.UseClientRateLimiting();
 app.UseMiddleware<ActiveSessionMiddleware>();
 app.UseAuthorization();
 app.UseWebSockets();
@@ -287,8 +317,23 @@ recurringJobs.AddOrUpdate<ExportCleanupJob>(
     "export-cleanup",
     job => job.CleanupExpiredAsync(),
     "0 3 * * *");
-app.Run();
 
+// TASK3-005: penegakan expiry & pengingat perpanjangan (harian).
+recurringJobs.AddOrUpdate<SubscriptionExpiryJob>(
+    "subscription-expiry",
+    job => job.ExpireAsync(),
+    "0 1 * * *");
+recurringJobs.AddOrUpdate<SubscriptionReminderJob>(
+    "subscription-reminder",
+    job => job.RemindAsync(),
+    "0 2 * * *");
+
+// TASK3-009 §0: retensi tb_log_activity (ABUSE_RTND hari).
+recurringJobs.AddOrUpdate<ApiActivityCleanupJob>(
+    "api-activity-cleanup",
+    job => job.CleanupAsync(),
+    "0 15 2 * * *");
+app.Run();
 static void EnsureWritableTempPath(IWebHostEnvironment environment)
 {
     try

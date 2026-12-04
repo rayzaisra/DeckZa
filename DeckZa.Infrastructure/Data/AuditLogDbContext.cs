@@ -25,15 +25,11 @@ public class AuditLogDbContext : DbContext
             .HasKey(e => new { e.tb_audit_trail_id, e.column_name });
         modelBuilder.Entity<tb_log>().HasKey(e => e.id);
 
+        // TASK3-009 §0: index pendukung deteksi penyalahgunaan (panel Abuse Watch).
         modelBuilder.Entity<tb_log_activity>(entity =>
         {
-            entity.ToTable("tb_log_activity");
-            entity.HasKey(e => e.id);
-            entity.Property(e => e.id).ValueGeneratedOnAdd();
-            entity.HasIndex(e => e.created_date);
-            entity.HasIndex(e => new { e.user_id, e.created_date });
-            entity.HasIndex(e => new { e.status_code, e.created_date });
-            entity.HasIndex(e => e.correlation_id);
+            entity.HasIndex(e => new { e.ip_address, e.created_date });
+            entity.HasIndex(e => new { e.path, e.created_date });
         });
     }
 }

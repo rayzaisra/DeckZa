@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "byylQ56h14E=",
+  "dgSpecHash": "bLb6jMTTN0A=",
   "success": true,
   "projectFilePath": "D:\\--NITIP\\Projects\\DeckZa\\DeckZaApp\\DeckZa.Infrastructure\\DeckZa.Infrastructure.csproj",
   "expectedPackageFiles": [
@@ -13,6 +13,9 @@
     "D:\\Program\\Microsoft Visual Studio\\Nuget\\packages\\excelnumberformat\\1.1.0\\excelnumberformat.1.1.0.nupkg.sha512",
     "D:\\Program\\Microsoft Visual Studio\\Nuget\\packages\\fluentvalidation\\12.2.0\\fluentvalidation.12.2.0.nupkg.sha512",
     "D:\\Program\\Microsoft Visual Studio\\Nuget\\packages\\fluentvalidation.dependencyinjectionextensions\\12.2.0\\fluentvalidation.dependencyinjectionextensions.12.2.0.nupkg.sha512",
+    "D:\\Program\\Microsoft Visual Studio\\Nuget\\packages\\google.apis\\1.78.0\\google.apis.1.78.0.nupkg.sha512",
+    "D:\\Program\\Microsoft Visual Studio\\Nuget\\packages\\google.apis.auth\\1.78.0\\google.apis.auth.1.78.0.nupkg.sha512",
+    "D:\\Program\\Microsoft Visual Studio\\Nuget\\packages\\google.apis.core\\1.78.0\\google.apis.core.1.78.0.nupkg.sha512",
     "D:\\Program\\Microsoft Visual Studio\\Nuget\\packages\\humanizer.core\\2.14.1\\humanizer.core.2.14.1.nupkg.sha512",
     "D:\\Program\\Microsoft Visual Studio\\Nuget\\packages\\microsoft.bcl.asyncinterfaces\\8.0.0\\microsoft.bcl.asyncinterfaces.8.0.0.nupkg.sha512",
     "D:\\Program\\Microsoft Visual Studio\\Nuget\\packages\\microsoft.bcl.cryptography\\10.0.2\\microsoft.bcl.cryptography.10.0.2.nupkg.sha512",
@@ -49,7 +52,7 @@
     "D:\\Program\\Microsoft Visual Studio\\Nuget\\packages\\rbush.signed\\4.0.0\\rbush.signed.4.0.0.nupkg.sha512",
     "D:\\Program\\Microsoft Visual Studio\\Nuget\\packages\\sixlabors.fonts\\1.0.0\\sixlabors.fonts.1.0.0.nupkg.sha512",
     "D:\\Program\\Microsoft Visual Studio\\Nuget\\packages\\system.clientmodel\\1.8.0\\system.clientmodel.1.8.0.nupkg.sha512",
-    "D:\\Program\\Microsoft Visual Studio\\Nuget\\packages\\system.codedom\\6.0.0\\system.codedom.6.0.0.nupkg.sha512",
+    "D:\\Program\\Microsoft Visual Studio\\Nuget\\packages\\system.codedom\\7.0.0\\system.codedom.7.0.0.nupkg.sha512",
     "D:\\Program\\Microsoft Visual Studio\\Nuget\\packages\\system.composition\\9.0.0\\system.composition.9.0.0.nupkg.sha512",
     "D:\\Program\\Microsoft Visual Studio\\Nuget\\packages\\system.composition.attributedmodel\\9.0.0\\system.composition.attributedmodel.9.0.0.nupkg.sha512",
     "D:\\Program\\Microsoft Visual Studio\\Nuget\\packages\\system.composition.convention\\9.0.0\\system.composition.convention.9.0.0.nupkg.sha512",
@@ -59,6 +62,7 @@
     "D:\\Program\\Microsoft Visual Studio\\Nuget\\packages\\system.configuration.configurationmanager\\9.0.11\\system.configuration.configurationmanager.9.0.11.nupkg.sha512",
     "D:\\Program\\Microsoft Visual Studio\\Nuget\\packages\\system.identitymodel.tokens.jwt\\8.23.0\\system.identitymodel.tokens.jwt.8.23.0.nupkg.sha512",
     "D:\\Program\\Microsoft Visual Studio\\Nuget\\packages\\system.io.packaging\\8.0.1\\system.io.packaging.8.0.1.nupkg.sha512",
+    "D:\\Program\\Microsoft Visual Studio\\Nuget\\packages\\system.management\\7.0.2\\system.management.7.0.2.nupkg.sha512",
     "D:\\Program\\Microsoft Visual Studio\\Nuget\\packages\\system.memory.data\\8.0.1\\system.memory.data.8.0.1.nupkg.sha512",
     "D:\\Program\\Microsoft Visual Studio\\Nuget\\packages\\system.security.cryptography.pkcs\\10.0.14\\system.security.cryptography.pkcs.10.0.14.nupkg.sha512",
     "D:\\Program\\Microsoft Visual Studio\\Nuget\\packages\\system.security.cryptography.protecteddata\\9.0.11\\system.security.cryptography.protecteddata.9.0.11.nupkg.sha512"

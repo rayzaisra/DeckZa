@@ -21,9 +21,9 @@ public class TaskApiService
         => await _api.PostRawFromJsonAsync<TaskListRequestDto, PaginatedResponse<TaskListItemDto>>("api/task/list", request)
            ?? new PaginatedResponse<TaskListItemDto>();
 
-    public async Task<List<TaskListItemDto>> GetBoardAsync(TaskBoardRequestDto request)
-        => await _api.PostFromJsonAsync<TaskBoardRequestDto, List<TaskListItemDto>>("api/task/board", request)
-           ?? new List<TaskListItemDto>();
+    public async Task<TaskBoardResponseDto> GetBoardAsync(TaskBoardRequestDto request)
+        => await _api.PostFromJsonAsync<TaskBoardRequestDto, TaskBoardResponseDto>("api/task/board", request)
+           ?? new TaskBoardResponseDto();
 
     public async Task<List<TaskListItemDto>> GetCalendarAsync(TaskCalendarRequestDto request)
         => await _api.PostFromJsonAsync<TaskCalendarRequestDto, List<TaskListItemDto>>("api/task/calendar", request)

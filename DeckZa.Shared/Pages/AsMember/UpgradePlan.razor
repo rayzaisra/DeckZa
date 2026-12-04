@@ -6,7 +6,7 @@
 @inject TabStateService TabService
 @inject ISnackbar Snackbar
 @inject LanguageService L
-
+@using DeckZa.Domain.Enums
 <MudBreadcrumbs Items="_breadcrumbs" Separator=">" Class="mb-3" />
 
 <div class="page-heading">
@@ -44,7 +44,9 @@ else
         @foreach (var plan in _plans)
         {
             var isCurrent = IsCurrentPlan(plan);
-            var isLower = IsLowerPlan(plan);
+            var owned = FindOwnedPlan(plan);
+            var isOwnedExpired = owned is not null && owned.StatusApproval == Const.StatusApproval.EXPIRED;
+            var isSelecting = _selectingPlanId == plan.Id;
             <section class="dashboard-card plan-card @(isCurrent ? "is-current" : string.Empty)">
                 <div class="plan-head">
                     <div>
@@ -75,7 +77,39 @@ else
                     }
                 </ul>
 
-                @if (!isCurrent && !isLower)
+                @if (isCurrent)
+                {
+                    // Chip "Plan Anda saat ini" sudah tampil di plan-head.
+                }
+                else if (owned is not null && !isOwnedExpired)
+                {
+                    <div class="plan-actions">
+                        <MudButton Variant="Variant.Filled"
+                                   Color="Color.Primary"
+                                   FullWidth="true"
+                                   Disabled="@isSelecting"
+                                   OnClick="@(() => SelectPlanAsync(plan))">
+                            @L["UseThisPlan"]
+                        </MudButton>
+                    </div>
+                }
+                else if (isOwnedExpired)
+                {
+                    <div class="plan-actions">
+                        <MudButton Variant="Variant.Outlined"
+                                   Color="Color.Warning"
+                                   FullWidth="true"
+                                   OnClick="@(_ => OpenBilling(plan))">
+                            @L["Renew"]
+                        </MudButton>
+                    </div>
+                }
+                else if (!ShowUpgradeButton(plan))
+                {
+                    // ONE_TIME: kartu Guest bagi pemilik plan berbayar / plan lebih rendah
+                    // yang belum dibayar - tanpa tombol (keputusan bisnis).
+                }
+                else
                 {
                     <div class="plan-actions">
                         <MudButton Variant="Variant.Filled"
@@ -103,6 +137,8 @@ else
 
     private List<PlanDto> _plans = new();
     private EffectivePlanDto? _myPlan;
+    private List<OwnedPlanDto> _ownedPlans = new();
+    private string? _selectingPlanId;
     private bool _loading = true;
     private string? _loadError;
 
@@ -115,9 +151,11 @@ else
         {
             var plansTask = PlanApi.GetPlansAsync();
             var myPlanTask = PlanApi.GetMyPlanAsync();
-            await Task.WhenAll(plansTask, myPlanTask);
+            var ownedTask = PlanApi.GetOwnedAsync();
+            await Task.WhenAll(plansTask, myPlanTask, ownedTask);
             _plans = await plansTask;
             _myPlan = await myPlanTask;
+            _ownedPlans = await ownedTask ?? new List<OwnedPlanDto>();
         }
         catch (Exception exception)
         {
@@ -136,24 +174,89 @@ else
         => !string.IsNullOrWhiteSpace(_myPlan?.Id)
            && string.Equals(_myPlan.Id, plan.Id, StringComparison.OrdinalIgnoreCase);
 
-    private bool IsLowerPlan(PlanDto plan)
-        => _myPlan is not null
-           && !IsCurrentPlan(plan)
-           && plan.OrderSeq < _myPlan.OrderSeq;
+    private OwnedPlanDto? FindOwnedPlan(PlanDto plan)
+        => _ownedPlans.FirstOrDefault(o =>
+            string.Equals(o.PlanId, plan.Id, StringComparison.OrdinalIgnoreCase));
+
+    private bool IsOneTimeMode()
+        => string.Equals(_myPlan?.BillingMode, Const.BillingMode.ONE_TIME, StringComparison.OrdinalIgnoreCase);
+
+    private bool HasPaidPlan()
+        => _myPlan?.IsFreeTier == false;
+
+    // TASK3-004 §3: tiga keadaan tombol (Gunakan / Perpanjang / Upgrade).
+    private bool ShowUpgradeButton(PlanDto plan)
+    {
+        if (FindOwnedPlan(plan) != null)
+        {
+            return false; // ditangani tombol Gunakan/Perpanjang
+        }
+
+        if (IsOneTimeMode())
+        {
+            if (plan.PriceAmount <= 0 && HasPaidPlan())
+            {
+                return false; // kartu Guest ditutup bagi pemilik plan berbayar
+            }
+
+            if (_myPlan != null && plan.OrderSeq < _myPlan.OrderSeq)
+            {
+                return false; // plan lebih rendah yang belum dibayar
+            }
+        }
+
+        return true;
+    }
 
     private void OpenBilling(PlanDto plan)
     {
-        if (IsCurrentPlan(plan) || IsLowerPlan(plan))
-        {
-            return;
-        }
-
         TabService.OpenTab(
             L["BillingTitle"],
             BillingComponent,
             "/dashboard/billing",
             icon: "ReceiptLong",
             parameters: new Dictionary<string, object> { ["PlanId"] = plan.Id });
+    }
+
+    private async Task SelectPlanAsync(PlanDto plan)
+    {
+        _selectingPlanId = plan.Id;
+        try
+        {
+            var response = await PlanApi.SelectAsync(plan.Id);
+            if (response is null)
+            {
+                Snackbar.Add(L["PlanNotAvailable"], Severity.Error);
+                return;
+            }
+
+            var message = L.Message(new ApiMessageSource(response.MessageKey, response.MessageArgs, response.Message));
+            if (!response.Success)
+            {
+                Snackbar.Add(message, Severity.Warning);
+                return;
+            }
+
+            _myPlan = response.Data ?? _myPlan;
+            _ownedPlans = await PlanApi.GetOwnedAsync() ?? new List<OwnedPlanDto>();
+            Snackbar.Add(message, Severity.Success);
+
+            if (_myPlan is { MaxActiveTasks: int limit }
+                && _myPlan.ActiveTaskCount is int active
+                && active > limit)
+            {
+                Snackbar.Add(L["PlanOverQuotaWarning"], Severity.Warning);
+            }
+        }
+        catch (Exception exception)
+        {
+            Snackbar.Add(exception.Message, Severity.Error);
+        }
+        finally
+        {
+            _selectingPlanId = null;
+            StateHasChanged();
+        }
     }
 
     private static string FormatPrice(PlanDto plan)

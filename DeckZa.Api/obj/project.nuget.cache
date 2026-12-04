@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "V6XTXYCmUzg=",
+  "dgSpecHash": "K3bh+/TCWZs=",
   "success": true,
   "projectFilePath": "D:\\--NITIP\\Projects\\DeckZa\\DeckZaApp\\DeckZa.Api\\DeckZa.Api.csproj",
   "expectedPackageFiles": [
@@ -15,6 +15,9 @@
     "D:\\Program\\Microsoft Visual Studio\\Nuget\\packages\\fluentvalidation\\12.2.0\\fluentvalidation.12.2.0.nupkg.sha512",
     "D:\\Program\\Microsoft Visual Studio\\Nuget\\packages\\fluentvalidation.aspnetcore\\11.3.1\\fluentvalidation.aspnetcore.11.3.1.nupkg.sha512",
     "D:\\Program\\Microsoft Visual Studio\\Nuget\\packages\\fluentvalidation.dependencyinjectionextensions\\12.2.0\\fluentvalidation.dependencyinjectionextensions.12.2.0.nupkg.sha512",
+    "D:\\Program\\Microsoft Visual Studio\\Nuget\\packages\\google.apis\\1.78.0\\google.apis.1.78.0.nupkg.sha512",
+    "D:\\Program\\Microsoft Visual Studio\\Nuget\\packages\\google.apis.auth\\1.78.0\\google.apis.auth.1.78.0.nupkg.sha512",
+    "D:\\Program\\Microsoft Visual Studio\\Nuget\\packages\\google.apis.core\\1.78.0\\google.apis.core.1.78.0.nupkg.sha512",
     "D:\\Program\\Microsoft Visual Studio\\Nuget\\packages\\hangfire.aspnetcore\\1.8.25\\hangfire.aspnetcore.1.8.25.nupkg.sha512",
     "D:\\Program\\Microsoft Visual Studio\\Nuget\\packages\\hangfire.core\\1.8.25\\hangfire.core.1.8.25.nupkg.sha512",
     "D:\\Program\\Microsoft Visual Studio\\Nuget\\packages\\hangfire.netcore\\1.8.25\\hangfire.netcore.1.8.25.nupkg.sha512",
@@ -73,7 +76,7 @@
     "D:\\Program\\Microsoft Visual Studio\\Nuget\\packages\\swashbuckle.aspnetcore.swaggergen\\10.3.1\\swashbuckle.aspnetcore.swaggergen.10.3.1.nupkg.sha512",
     "D:\\Program\\Microsoft Visual Studio\\Nuget\\packages\\swashbuckle.aspnetcore.swaggerui\\10.3.1\\swashbuckle.aspnetcore.swaggerui.10.3.1.nupkg.sha512",
     "D:\\Program\\Microsoft Visual Studio\\Nuget\\packages\\system.clientmodel\\1.8.0\\system.clientmodel.1.8.0.nupkg.sha512",
-    "D:\\Program\\Microsoft Visual Studio\\Nuget\\packages\\system.codedom\\6.0.0\\system.codedom.6.0.0.nupkg.sha512",
+    "D:\\Program\\Microsoft Visual Studio\\Nuget\\packages\\system.codedom\\7.0.0\\system.codedom.7.0.0.nupkg.sha512",
     "D:\\Program\\Microsoft Visual Studio\\Nuget\\packages\\system.composition\\9.0.0\\system.composition.9.0.0.nupkg.sha512",
     "D:\\Program\\Microsoft Visual Studio\\Nuget\\packages\\system.composition.attributedmodel\\9.0.0\\system.composition.attributedmodel.9.0.0.nupkg.sha512",
     "D:\\Program\\Microsoft Visual Studio\\Nuget\\packages\\system.composition.convention\\9.0.0\\system.composition.convention.9.0.0.nupkg.sha512",
@@ -83,6 +86,7 @@
     "D:\\Program\\Microsoft Visual Studio\\Nuget\\packages\\system.configuration.configurationmanager\\9.0.11\\system.configuration.configurationmanager.9.0.11.nupkg.sha512",
     "D:\\Program\\Microsoft Visual Studio\\Nuget\\packages\\system.identitymodel.tokens.jwt\\8.23.0\\system.identitymodel.tokens.jwt.8.23.0.nupkg.sha512",
     "D:\\Program\\Microsoft Visual Studio\\Nuget\\packages\\system.io.packaging\\8.0.1\\system.io.packaging.8.0.1.nupkg.sha512",
+    "D:\\Program\\Microsoft Visual Studio\\Nuget\\packages\\system.management\\7.0.2\\system.management.7.0.2.nupkg.sha512",
     "D:\\Program\\Microsoft Visual Studio\\Nuget\\packages\\system.memory.data\\8.0.1\\system.memory.data.8.0.1.nupkg.sha512",
     "D:\\Program\\Microsoft Visual Studio\\Nuget\\packages\\system.security.cryptography.pkcs\\10.0.14\\system.security.cryptography.pkcs.10.0.14.nupkg.sha512",
     "D:\\Program\\Microsoft Visual Studio\\Nuget\\packages\\system.security.cryptography.protecteddata\\9.0.11\\system.security.cryptography.protecteddata.9.0.11.nupkg.sha512"

@@ -12,4 +12,8 @@ public sealed class EffectivePlanDto
     public bool AllowsSupervisorMode { get; set; }
     public int? MaxMasterRowsPerTable { get; set; }
     public int? ActiveTaskCount { get; set; }
+    public bool IsEntitled { get; set; }
+    public DateTime? ExpiresAt { get; set; }
+    public string BillingMode { get; set; } = string.Empty;
+    public bool IsFreeTier { get; set; }
 }

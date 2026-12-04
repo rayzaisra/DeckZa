@@ -6,7 +6,8 @@ namespace DeckZa.Application.Interfaces;
 public interface ITaskService
 {
     Task<GeneralListResponseDto<TaskListItemDto>> GetListAsync(TaskListRequestDto request, CancellationToken cancellationToken = default);
-    Task<List<TaskListItemDto>> GetBoardAsync(TaskBoardRequestDto request, CancellationToken cancellationToken = default);
+    /// <summary>TASK3-011: board dengan limit kartu per kolom + total nyata per status.</summary>
+    Task<TaskBoardResponseDto> GetBoardAsync(TaskBoardRequestDto request, CancellationToken cancellationToken = default);
     Task<List<TaskListItemDto>> GetCalendarAsync(TaskCalendarRequestDto request, CancellationToken cancellationToken = default);
     Task<TaskDetailDto?> GetByIdAsync(Guid taskId, CancellationToken cancellationToken = default);
     Task<List<TaskHistoryItemDto>> GetHistoryAsync(Guid taskId, CancellationToken cancellationToken = default);

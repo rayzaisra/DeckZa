@@ -10,4 +10,8 @@ public static class EmailTemplateKeys
     public const string PaymentRejected = "PAYMENT_REJECTED";
     public const string Notification = "NOTIFICATION";
     public const string ForgotPassword = "FORGOT_PASSWORD";
+
+    // TASK3-005: penegakan expiry & pengingat perpanjangan.
+    public const string SubscriptionExpired = "SUBSCRIPTION_EXPIRED";
+    public const string SubscriptionReminder = "SUBSCRIPTION_REMINDER";
 }

@@ -55,7 +55,7 @@ public sealed class PaymentInvoiceDto
     public string PlanName { get; set; } = string.Empty;
     public decimal Amount { get; set; }
     public string Currency { get; set; } = "IDR";
-    public string Status { get; set; } = string.Empty;
+    public int StatusApproval { get; set; }
 }
 
 /// <summary>Berkas invoice PDF yang sudah divalidasi aksesnya.</summary>

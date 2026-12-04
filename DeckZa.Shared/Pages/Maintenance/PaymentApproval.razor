@@ -101,9 +101,11 @@
     </PermissionGate>
 </MudPaper>
 
-@code {
-    private const string PaymentStatusPending = "PENDING";
+@using DeckZa.Domain.Enums
 
+@code {
+    // TASK3-013: status_approval = 2 (Waiting Approval).
+    private const int PaymentStatusPending = Const.StatusApproval.WAITING_APPROVAL;
     private List<BreadcrumbItem> _breadcrumbs => new()
     {
         new(L["Dashboard"], href: "/dashboard"),

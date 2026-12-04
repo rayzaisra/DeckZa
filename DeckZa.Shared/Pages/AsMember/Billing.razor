@@ -166,7 +166,7 @@ else
                             <td>@request.CreatedDate?.ToString("dd MMM yyyy")</td>
                             <td>@request.PlanName</td>
                             <td>@FormatPrice(request.Amount, request.Currency)</td>
-                            <td><MudChip T="string" Size="Size.Small" Color="@StatusColor(request.Status)" Variant="Variant.Outlined">@StatusLabel(request.Status)</MudChip></td>
+                            <td><MudChip T="string" Size="Size.Small" Color="@StatusColor(request.StatusApproval)" Variant="Variant.Outlined">@StatusLabel(request.StatusApproval)</MudChip></td>
                             <td>@(string.IsNullOrWhiteSpace(request.ReviewNote) ? "-" : request.ReviewNote)</td>
                             <td>
                                 @if (!string.IsNullOrWhiteSpace(request.ProofFileName))
@@ -235,6 +235,8 @@ else
     </MudPaper>
 }
 
+@using DeckZa.Domain.Enums
+
 @code {
     [Parameter]
     [SupplyParameterFromQuery]
@@ -261,7 +263,7 @@ else
     private long? _downloadingInvoiceId;
     private string? _loadError;
 
-    private bool HasPendingRequest => _requests.Any(e => string.Equals(e.Status, "PENDING", StringComparison.OrdinalIgnoreCase));
+    private bool HasPendingRequest => _requests.Any(e => e.StatusApproval == Const.StatusApproval.WAITING_APPROVAL);
 
     private bool HasPaymentSubmissionIntent => !string.IsNullOrWhiteSpace(PlanId);
 
@@ -534,20 +536,20 @@ else
         return (bytes / (1024d * 1024d)).ToString("0.#") + " MB";
     }
 
-    private static Color StatusColor(string? status) => (status ?? string.Empty).ToUpperInvariant() switch
+    private static Color StatusColor(int statusApproval) => statusApproval switch
     {
-        "PENDING" => Color.Warning,
-        "APPROVED" => Color.Success,
-        "REJECTED" => Color.Error,
+        Const.StatusApproval.WAITING_APPROVAL => Color.Warning,
+        Const.StatusApproval.APPROVED => Color.Success,
+        Const.StatusApproval.REJECTED => Color.Error,
         _ => Color.Default,
     };
 
-    private string StatusLabel(string? status) => (status ?? string.Empty).ToUpperInvariant() switch
+    private string StatusLabel(int statusApproval) => statusApproval switch
     {
-        "PENDING" => L["StatusPending"],
-        "APPROVED" => L["StatusApproved"],
-        "REJECTED" => L["StatusRejected"],
-        _ => status ?? "-",
+        Const.StatusApproval.WAITING_APPROVAL => L["StatusWaitingApproval"],
+        Const.StatusApproval.APPROVED => L["StatusApproved"],
+        Const.StatusApproval.REJECTED => L["StatusRejected"],
+        _ => statusApproval.ToString(),
     };
 
     public void Dispose() => L.OnChange -= HandleLanguageChanged;

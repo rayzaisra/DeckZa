@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 
 using DeckZa.Application.DTOs.Plans;
 using DeckZa.Application.Interfaces.Queries;
+using DeckZa.Domain.Enums;
 using DeckZa.Infrastructure.Data;
 
 namespace DeckZa.Infrastructure.Queries;
@@ -69,5 +70,73 @@ public class PlanQueryService : IPlanQueryService
         }
 
         return plans;
+    }
+
+    // TASK3-004 §2: daftar plan milik user + status (15 Perpetual / 16 Active / 17 Expired).
+    // Satu baris per plan (entitlement terbaru), status dihitung per TASK3-013 §3.5.
+    public async Task<List<OwnedPlanDto>> GetOwnedPlansAsync(
+        string userId,
+        CancellationToken cancellationToken = default)
+    {
+        var rows = await (from entitlement in _context.tb_user_entitlement.AsNoTracking()
+                          join plan in _context.rf_plan.AsNoTracking() on entitlement.plan_id equals plan.id
+                          where entitlement.user_id == userId
+                                && entitlement.is_revoked == false
+                                && entitlement.isActive == true
+                                && entitlement.isDeleted != true
+                                && plan.isActive == true
+                                && plan.isDeleted == false
+                          orderby entitlement.plan_id, entitlement.starts_at descending
+                          select new
+                          {
+                              plan.id,
+                              plan.plan_name,
+                              plan.order_seq,
+                              plan.price_amount,
+                              plan.billing_period,
+                              entitlement.expires_at,
+                          })
+            .ToListAsync(cancellationToken);
+
+        var currentPlanId = await _context.um_user_app
+            .AsNoTracking()
+            .Where(e => e.user_id == userId)
+            .Select(e => e.plan_id)
+            .FirstOrDefaultAsync(cancellationToken);
+
+        return rows
+            .GroupBy(e => e.id)
+            .Select(group => group.First())
+            .Select(e => new OwnedPlanDto
+            {
+                PlanId = e.id,
+                PlanName = e.plan_name ?? e.id,
+                OrderSeq = e.order_seq,
+                PriceAmount = e.price_amount,
+                StatusApproval = ResolvePlanStatus(e.billing_period, e.expires_at),
+                ExpiresAt = e.expires_at,
+                IsCurrent = string.Equals(currentPlanId, e.id, StringComparison.OrdinalIgnoreCase),
+            })
+            .OrderBy(e => e.OrderSeq)
+            .ThenBy(e => e.PlanName)
+            .ToList();
+    }
+
+    // TASK3-013 §3.5: status dihitung dari billing_period + expires_at saat query.
+    private static int ResolvePlanStatus(string? billingPeriod, DateTime? expiresAt)
+    {
+        if (string.Equals(billingPeriod, Const.BillingPeriod.ONE_TIME, StringComparison.OrdinalIgnoreCase))
+        {
+            return Const.StatusApproval.PERPETUAL;
+        }
+
+        if (expiresAt is null)
+        {
+            return Const.StatusApproval.PERPETUAL;
+        }
+
+        return expiresAt.Value > DateTime.Now
+            ? Const.StatusApproval.ACTIVE
+            : Const.StatusApproval.EXPIRED;
     }
 }

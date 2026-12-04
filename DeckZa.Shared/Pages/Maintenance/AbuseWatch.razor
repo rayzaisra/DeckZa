@@ -1,0 +1,171 @@
+@page "/dashboard/maintenance/abuse-watch"
+@layout AuthenticatedLayout
+@attribute [Authorize]
+@implements IDisposable
+@inject AbuseWatchApiService AbuseApi
+@using DeckZa.Application.DTOs.Audit
+@inject ISnackbar Snackbar
+@inject LanguageService L
+
+<MudBreadcrumbs Items="_breadcrumbs" Separator=">" Class="mb-3" />
+
+<div class="page-heading">
+    <div>
+        <div class="dashboard-kicker">@L["Payment"]</div>
+        <h1>@L["AbuseWatchTitle"]</h1>
+        <p>@L["AbuseWatchSubtitle"]</p>
+    </div>
+</div>
+
+<MudAlert Severity="Severity.Info" Variant="Variant.Outlined" Class="mb-4">@L["AbuseWatchDisclaimer"]</MudAlert>
+
+@if (_loading)
+{
+    <MudProgressLinear Indeterminate="true" />
+}
+else if (_loadError is not null)
+{
+    <MudAlert Severity="Severity.Error" Variant="Variant.Outlined">@_loadError</MudAlert>
+}
+else
+{
+    <MudPaper Elevation="0" Class="dashboard-card mb-4">
+        <div class="page-heading">
+            <div>
+                <div class="dashboard-kicker">1</div>
+                <h2 class="plan-name">@L["AbuseRegistrationsPerIp"]</h2>
+                <p>@L.Format("AbuseRegistrationsPerIpHint", _registrationIpLimit)</p>
+            </div>
+        </div>
+        <MudTable T="AbuseWatchSummaryDto.RegistrationsPerIpItem" Items="@_summary?.RegistrationsPerIp"
+                  Hover="true" Dense="false" Breakpoint="Breakpoint.Sm" Elevation="0">
+            <HeaderContent>
+                <MudTh>@L["IpAddress"]</MudTh>
+                <MudTh Style="text-align:center;">@L["Count"]</MudTh>
+            </HeaderContent>
+            <RowTemplate>
+                <MudTd DataLabel="@L["IpAddress"]">@context.IpAddress</MudTd>
+                <MudTd DataLabel="@L["Count"]" Style="text-align:center;">@context.Count</MudTd>
+            </RowTemplate>
+            <NoRecordsContent>
+                <MudText>@L["NoAbuseEntries"]</MudText>
+            </NoRecordsContent>
+        </MudTable>
+    </MudPaper>
+
+    <MudPaper Elevation="0" Class="dashboard-card mb-4">
+        <div class="page-heading">
+            <div>
+                <div class="dashboard-kicker">2</div>
+                <h2 class="plan-name">@L["AbuseQuotaHitsPerUser"]</h2>
+                <p>@L.Format("AbuseQuotaHitsHint", _quotaHitsLimit)</p>
+            </div>
+        </div>
+        <MudTable T="AbuseWatchSummaryDto.QuotaHitsPerUserItem" Items="@_summary?.QuotaHitsPerUser"
+                  Hover="true" Dense="false" Breakpoint="Breakpoint.Sm" Elevation="0">
+            <HeaderContent>
+                <MudTh>@L["User"]</MudTh>
+                <MudTh Style="text-align:center;">@L["Count"]</MudTh>
+            </HeaderContent>
+            <RowTemplate>
+                <MudTd DataLabel="@L["User"]">@context.UserId</MudTd>
+                <MudTd DataLabel="@L["Count"]" Style="text-align:center;">@context.Count</MudTd>
+            </RowTemplate>
+            <NoRecordsContent>
+                <MudText>@L["NoAbuseEntries"]</MudText>
+            </NoRecordsContent>
+        </MudTable>
+    </MudPaper>
+
+    <MudPaper Elevation="0" Class="dashboard-card mb-4">
+        <div class="page-heading">
+            <div>
+                <div class="dashboard-kicker">3</div>
+                <h2 class="plan-name">@L["AbusePlanSwitches"]</h2>
+                <p>@L["AbusePlanSwitchesHint"]</p>
+            </div>
+        </div>
+        <MudTable T="AbuseWatchSummaryDto.PlanSwitchItem" Items="@_summary?.PlanSwitches"
+                  Hover="true" Dense="false" Breakpoint="Breakpoint.Sm" Elevation="0">
+            <HeaderContent>
+                <MudTh>@L["AuditTargetUser"]</MudTh>
+                <MudTh Style="text-align:center;">@L["Count"]</MudTh>
+            </HeaderContent>
+            <RowTemplate>
+                <MudTd DataLabel="@L["AuditTargetUser"]">@context.TargetUserId</MudTd>
+                <MudTd DataLabel="@L["Count"]" Style="text-align:center;">@context.Count</MudTd>
+            </RowTemplate>
+            <NoRecordsContent>
+                <MudText>@L["NoAbuseEntries"]</MudText>
+            </NoRecordsContent>
+        </MudTable>
+    </MudPaper>
+
+    <MudPaper Elevation="0" Class="dashboard-card">
+        <div class="page-heading">
+            <div>
+                <div class="dashboard-kicker">4</div>
+                <h2 class="plan-name">@L["AbuseEmailDomains"]</h2>
+                <p>@L["AbuseEmailDomainsHint"]</p>
+            </div>
+        </div>
+        <MudTable T="AbuseWatchSummaryDto.EmailDomainItem" Items="@_summary?.EmailDomains"
+                  Hover="true" Dense="false" Breakpoint="Breakpoint.Sm" Elevation="0">
+            <HeaderContent>
+                <MudTh>@L["AbuseEmailDomain"]</MudTh>
+                <MudTh Style="text-align:center;">@L["Count"]</MudTh>
+            </HeaderContent>
+            <RowTemplate>
+                <MudTd DataLabel="@L["AbuseEmailDomain"]">@context.Domain</MudTd>
+                <MudTd DataLabel="@L["Count"]" Style="text-align:center;">@context.Count</MudTd>
+            </RowTemplate>
+            <NoRecordsContent>
+                <MudText>@L["NoAbuseEntries"]</MudText>
+            </NoRecordsContent>
+        </MudTable>
+    </MudPaper>
+}
+
+@code {
+    private List<BreadcrumbItem> _breadcrumbs => new()
+    {
+        new BreadcrumbItem(L["Dashboard"], "/dashboard"),
+        new BreadcrumbItem(L["Payment"], null, disabled: true),
+        new BreadcrumbItem(L["AbuseWatchTitle"], null, disabled: true),
+    };
+
+    private AbuseWatchSummaryDto? _summary;
+    private int _registrationIpLimit;
+    private int _quotaHitsLimit;
+    private bool _loading = true;
+    private string? _loadError;
+
+    protected override void OnInitialized() => L.OnChange += HandleLanguageChanged;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await L.InitializeAsync();
+        try
+        {
+            _summary = await AbuseApi.GetSummaryAsync();
+            if (_summary is not null)
+            {
+                _registrationIpLimit = _summary.RegistrationIpLimit;
+                _quotaHitsLimit = _summary.QuotaHitsLimit;
+            }
+        }
+        catch (Exception exception)
+        {
+            _loadError = exception.Message;
+            Snackbar.Add(exception.Message, Severity.Error);
+        }
+        finally
+        {
+            _loading = false;
+        }
+    }
+
+    private void HandleLanguageChanged() => InvokeAsync(StateHasChanged);
+
+    public void Dispose() => L.OnChange -= HandleLanguageChanged;
+}

@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("DeckZa.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5a3967ee2b0480d01db99b27b525015f09e376ed")]
 [assembly: System.Reflection.AssemblyProductAttribute("DeckZa.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("DeckZa.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

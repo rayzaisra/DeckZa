@@ -62,10 +62,12 @@ public class PaymentApiService
     /// <summary>Daftar pengajuan pembayaran untuk halaman maintenance.</summary>
     public async Task<PaginatedResponse<PaymentApprovalListItemDto>> GetAdminListAsync(
         DataTableRequestDto request,
-        string? status,
+        int? status,
         CancellationToken cancellationToken = default)
     {
-        var url = $"api/payment/list?status={Uri.EscapeDataString(status ?? string.Empty)}";
+        var url = status.HasValue
+            ? $"api/payment/list?status={status.Value}"
+            : "api/payment/list";
         return await _api.PostRawFromJsonAsync<DataTableRequestDto, PaginatedResponse<PaymentApprovalListItemDto>>(
                    url,
                    request,
@@ -88,6 +90,16 @@ public class PaymentApiService
         CancellationToken cancellationToken = default)
     {
         var response = await _api.PostAsync($"api/payment/{id}/reject", new { note }, cancellationToken);
+        return await ReadAsync(response, cancellationToken);
+    }
+
+    // TASK3-005 §3: admin mencabut entitlement (akses user diturunkan langsung).
+    public async Task<BaseGeneralResponse> RevokeEntitlementAsync(
+        long id,
+        string? reason,
+        CancellationToken cancellationToken = default)
+    {
+        var response = await _api.PostAsync($"api/payment/{id}/revoke-entitlement", new { reason }, cancellationToken);
         return await ReadAsync(response, cancellationToken);
     }
 

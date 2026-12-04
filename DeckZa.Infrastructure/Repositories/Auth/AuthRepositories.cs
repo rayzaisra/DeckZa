@@ -122,13 +122,13 @@ public class UmUserAppSessionRepository : IUmUserAppSessionRepository
             {
                 user_id = userId,
                 session_id = sessionId,
-                last_activity = DateTime.Now,
+                last_activity = DateTime.UtcNow,
             });
             return;
         }
 
         session.session_id = sessionId;
-        session.last_activity = DateTime.Now;
+        session.last_activity = DateTime.UtcNow;
     }
 
     public async Task RemoveAsync(string userId)
@@ -138,6 +138,28 @@ public class UmUserAppSessionRepository : IUmUserAppSessionRepository
         {
             _context.um_user_app_session.Remove(session);
         }
+    }
+
+    public async Task<um_user_app_session?> GetByUserIdAsync(string userId, CancellationToken cancellationToken = default)
+        => await _context.um_user_app_session.FirstOrDefaultAsync(e => e.user_id == userId, cancellationToken);
+
+    /// <summary>TASK3-012: update kondisional — hanya bila session cocok dan last_activity lebih tua dari throttle.</summary>
+    public async Task<bool> TouchActivityIfStaleAsync(
+        string userId,
+        string sessionId,
+        TimeSpan throttle,
+        DateTime nowUtc,
+        CancellationToken ct = default)
+    {
+        var threshold = nowUtc - throttle;
+        var updated = await _context.um_user_app_session
+            .Where(e => e.user_id == userId
+                        && e.session_id == sessionId
+                        && (e.last_activity == null || e.last_activity <= threshold))
+            .ExecuteUpdateAsync(
+                setter => setter.SetProperty(e => e.last_activity, nowUtc),
+                ct);
+        return updated > 0;
     }
 }
 

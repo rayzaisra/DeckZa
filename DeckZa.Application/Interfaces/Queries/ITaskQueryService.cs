@@ -10,7 +10,8 @@ public interface ITaskQueryService
         TaskListRequestDto request,
         CancellationToken cancellationToken = default);
 
-    Task<List<TaskListItemDto>> GetBoardAsync(
+    /// <summary>TASK3-011: board dengan limit kartu per kolom + total nyata per status; tanpa Description.</summary>
+    Task<TaskBoardResponseDto> GetBoardAsync(
         string userId,
         TaskBoardRequestDto request,
         CancellationToken cancellationToken = default);

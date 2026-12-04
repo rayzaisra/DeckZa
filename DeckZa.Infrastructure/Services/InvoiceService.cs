@@ -49,7 +49,7 @@ public class InvoiceService : IInvoiceService
             return Fail("Payment request not found.");
         }
 
-        if (!string.Equals(request.status, Const.PaymentStatus.APPROVED, StringComparison.OrdinalIgnoreCase))
+        if (request.statusApproval != Const.StatusApproval.APPROVED)
         {
             return Fail("Invoice can only be issued for an approved payment request.");
         }
@@ -134,7 +134,10 @@ public class InvoiceService : IInvoiceService
             existing.invoice_date = model.InvoiceDate;
             existing.activated_from = request.activated_from;
             existing.activated_to = request.activated_to;
-            existing.status = Const.InvoiceStatus.ISSUED;
+            // TASK3-013 (T3a): reissue = terbit ulang oleh admin.
+            existing.statusApproval = Const.StatusApproval.ISSUED;
+            existing.approvedBy = actor;
+            existing.approvedDate = now;
             existing.file_name = fileName;
             existing.stored_path = relativePath;
             existing.content_type = "application/pdf";
@@ -160,12 +163,11 @@ public class InvoiceService : IInvoiceService
                 invoice_date = model.InvoiceDate,
                 activated_from = request.activated_from,
                 activated_to = request.activated_to,
-                status = Const.InvoiceStatus.ISSUED,
+                statusApproval = Const.StatusApproval.ISSUED,
                 file_name = fileName,
                 stored_path = relativePath,
                 content_type = "application/pdf",
                 size_bytes = pdf.LongLength,
-                statusApproval = Const.StatusApproval.APPROVED,
                 isActive = true,
                 isDeleted = false,
                 createdBy = actor,
@@ -213,7 +215,7 @@ public class InvoiceService : IInvoiceService
                 PlanName = e.plan_name,
                 Amount = e.amount,
                 Currency = e.currency,
-                Status = e.status,
+                StatusApproval = e.statusApproval ?? Const.StatusApproval.ISSUED,
             })
             .ToListAsync(cancellationToken);
     }

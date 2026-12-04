@@ -19,10 +19,16 @@ public static class MenuSeeder
     private const string PaymentRootUnique = "MNT-PAY";
     private const string PaymentListUnique = "MNT-PAY-LST";
     private const string PaymentApprovalUnique = "MNT-PAY-APR";
+    private const string PaymentAuditUnique = "MNT-PAY-AUD";
     private const string PaymentListRoute = "/dashboard/maintenance/payment-list";
     private const string PaymentApprovalRoute = "/dashboard/maintenance/payment-approval";
     private const string PaymentListComponent = "DeckZa.Shared.Pages.Maintenance.PaymentList, DeckZa.Shared";
     private const string PaymentApprovalComponent = "DeckZa.Shared.Pages.Maintenance.PaymentApproval, DeckZa.Shared";
+    private const string PaymentAuditRoute = "/dashboard/maintenance/subscription-audit";
+    private const string PaymentAuditComponent = "DeckZa.Shared.Pages.Maintenance.SubscriptionAudit, DeckZa.Shared";
+    private const string AbuseWatchUnique = "MNT-PAY-ABU";
+    private const string AbuseWatchRoute = "/dashboard/maintenance/abuse-watch";
+    private const string AbuseWatchComponent = "DeckZa.Shared.Pages.Maintenance.AbuseWatch, DeckZa.Shared";
 
     private const string TaskParameterRootUnique = "TSKP";
     private const string ApplicationUnique = "TSKP-APP";
@@ -517,12 +523,58 @@ public static class MenuSeeder
             },
             cancellationToken);
 
+        var audit = await EnsureMenuAsync(
+            context,
+            new um_menu
+            {
+                menu_unique = PaymentAuditUnique,
+                menu_name = "Subscription Audit",
+                menu_url = PaymentAuditRoute,
+                parent_level_id = Const.ParentLevel.CHILD,
+                menu_unique_parent = PaymentRootUnique,
+                menu_icon = "History",
+                order_seq = 3,
+                component_type = PaymentAuditComponent,
+                statusApproval = Const.StatusApproval.APPROVED,
+                isActive = true,
+                isDeleted = false,
+                isLocked = false,
+                isDefault = false,
+                createdBy = "system",
+                createdDate = now,
+            },
+            cancellationToken);
+
         // Payment hanya untuk Administrator.
         var adminGroupIds = new[] { Const.DEFAULT_GROUP_ID_ADMINISTRATOR_CODE };
+
+        var abuseWatch = await EnsureMenuAsync(
+            context,
+            new um_menu
+            {
+                menu_unique = AbuseWatchUnique,
+                menu_name = "Abuse Watch",
+                menu_url = AbuseWatchRoute,
+                parent_level_id = Const.ParentLevel.CHILD,
+                menu_unique_parent = PaymentRootUnique,
+                menu_icon = "Policy",
+                order_seq = 4,
+                component_type = AbuseWatchComponent,
+                statusApproval = Const.StatusApproval.APPROVED,
+                isActive = true,
+                isDeleted = false,
+                isLocked = false,
+                isDefault = false,
+                createdBy = "system",
+                createdDate = now,
+            },
+            cancellationToken);
 
         await EnsureGroupMenuAsync(context, root.id, adminGroupIds, now, cancellationToken);
         await EnsureGroupMenuAsync(context, list.id, adminGroupIds, now, cancellationToken);
         await EnsureGroupMenuAsync(context, approval.id, adminGroupIds, now, cancellationToken);
+        await EnsureGroupMenuAsync(context, audit.id, adminGroupIds, now, cancellationToken);
+        await EnsureGroupMenuAsync(context, abuseWatch.id, adminGroupIds, now, cancellationToken);
 
         await context.SaveChangesAsync(cancellationToken);
     }

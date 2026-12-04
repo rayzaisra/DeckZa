@@ -21,6 +21,10 @@
       "PackagePath": "staticwebassets\\js\\ryzcore-motion.js"
     },
     {
+      "Id": "D:\\--NITIP\\Projects\\DeckZa\\DeckZaApp\\DeckZa.Shared\\wwwroot\\js\\ryzcore-session-idle.js",
+      "PackagePath": "staticwebassets\\js\\ryzcore-session-idle.js"
+    },
+    {
       "Id": "D:\\--NITIP\\Projects\\DeckZa\\DeckZaApp\\DeckZa.Shared\\wwwroot\\lib\\animejs\\LICENSE.md",
       "PackagePath": "staticwebassets\\lib\\animejs\\LICENSE.md"
     },

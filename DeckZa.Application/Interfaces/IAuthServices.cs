@@ -1,11 +1,11 @@
 using System.Security.Claims;
+using System.Threading;
 
 using DeckZa.Application.DTOs.Auth;
 using DeckZa.Application.DTOs.General;
 using DeckZa.Domain.Entities;
 
 namespace DeckZa.Application.Interfaces;
-
 public interface IAuthService
 {
     Task<LoginResponseDto> LoginAsync(LoginRequestDto request);
@@ -16,6 +16,9 @@ public interface IAuthService
     Task ChangeFirstLoginPasswordAsync(FirstLoginPasswordDto request);
     Task ChangePasswordAsync(string userId, ChangePasswordDto request);
     Task<BaseGeneralResponse> RegisterAsync(RegisterRequestDto request, CancellationToken cancellationToken = default);
+
+    /// <summary>TASK3-012: sisa waktu idle sesi (additive/compatible session-time).</summary>
+    Task<SessionTimeResponseDto> GetSessionTimeRemainingAsync(string userId);
 }
 
 public interface IJWTService
@@ -39,4 +42,7 @@ public interface ICurrentUserService
     string? Email { get; }
     string? IpAddress { get; }
     bool IsAuthenticated { get; }
+
+    /// <summary>TASK3-007: hak administrator dibaca dari DB (bukan claim JWT).</summary>
+    Task<bool> IsAdministratorAsync(CancellationToken cancellationToken = default);
 }

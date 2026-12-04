@@ -23,7 +23,7 @@ public interface IPaymentService
     /// </summary>
     Task<GeneralListResponseDto<PaymentApprovalListItemDto>> GetAdminListAsync(
         DataTableRequestDto request,
-        string? status,
+        int? status,
         CancellationToken cancellationToken = default);
 
     /// <summary>

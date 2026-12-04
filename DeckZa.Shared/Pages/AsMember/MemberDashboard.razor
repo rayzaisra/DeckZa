@@ -264,7 +264,8 @@
                 DateTo = MonthEndExclusive.AddDays(-1),
             });
 
-            var boardTask = TaskApi.GetBoardAsync(new TaskBoardRequestDto());
+            // TASK3-011 (R4a): dashboard hanya butuh beberapa kartu — jangan tarik seluruh board.
+            var boardTask = TaskApi.GetBoardAsync(new TaskBoardRequestDto { PerColumnLimit = 5 });
 
             await Task.WhenAll(reportTask, boardTask);
 
@@ -275,7 +276,9 @@
                 BuildStatusSlices(report.StatusBreakdown);
             }
 
-            var board = await boardTask;
+            var board = (await boardTask).Columns
+                .SelectMany(column => column.Items)
+                .ToList();
 
             var monthTasks = board
                 .Where(task => task.RequestDate >= MonthStart && task.RequestDate < MonthEndExclusive)

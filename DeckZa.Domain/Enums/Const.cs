@@ -22,6 +22,16 @@ public static class Const
         public const int HOLD = 6;
         public const int DROP = 7;
         public const int DELETED = 8;
+
+        // TASK3-013: invoice terbit (dokumen, berbeda makna dari Approved).
+        public const int ISSUED = 14;
+
+        // TASK3-003: status plan pada tb_user_entitlement (TASK3-013 §3).
+        public const int PERPETUAL = 15;
+        public const int ACTIVE = 16;
+
+        // TASK3-004: status plan kedaluwarsa untuk GET /api/plan/owned.
+        public const int EXPIRED = 17;
     }
 
     public static class ApprovalType
@@ -44,24 +54,28 @@ public static class Const
         public const string SELF = "SELF";
     }
 
-    public static class PaymentStatus
-    {
-        public const string PENDING = "PENDING";
-        public const string APPROVED = "APPROVED";
-        public const string REJECTED = "REJECTED";
-    }
-
-    public static class InvoiceStatus
-    {
-        public const string ISSUED = "ISSUED";
-        public const string VOID = "VOID";
-    }
+    // TASK3-013: Const.PaymentStatus & Const.InvoiceStatus dihapus — status pembayaran
+    // dan invoice memakai Const.StatusApproval (2 waiting, 4 approved, 5 rejected, 14 issued).
 
     public static class BillingPeriod
     {
         public const string ONE_TIME = "ONE_TIME";
         public const string MONTHLY = "MONTHLY";
         public const string YEARLY = "YEARLY";
+    }
+
+    public static class BillingMode
+    {
+        public const string ONE_TIME = "ONE_TIME";
+        public const string SUBSCRIPTION = "SUBSCRIPTION";
+    }
+
+    // TASK3-003: sumber perolehan entitlement (tb_user_entitlement.source).
+    // ADMIN_GRANT / MIGRATION hanya ditulis oleh backfill migrasi TASK3-001.
+    public static class EntitlementSource
+    {
+        public const string PURCHASE = "PURCHASE";
+        public const string RENEWAL = "RENEWAL";
     }
 
     public static class PlanIds

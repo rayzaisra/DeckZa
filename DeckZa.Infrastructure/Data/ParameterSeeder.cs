@@ -353,6 +353,11 @@ public static class ParameterSeeder
             ("PAY_BNK_NO", "Payment bank account number", "1234567890"),
             ("PAY_BNK_AN", "Payment bank account holder", "PT DeckZa Indonesia"),
             ("PAY_INSTR", "Payment transfer instructions", "Transfer sesuai nominal, lalu unggah bukti pembayaran."),
+            ("BILL_MODE", "Billing mode (ONE_TIME/SUBSCRIPTION)", "ONE_TIME"),
+            ("BILL_RMDAY", "Renewal reminder days", "7"),
+            ("ABUSE_RGIP", "Abuse: max registrations per IP per 24h", "3"),
+            ("ABUSE_QTDT", "Abuse: max quota violations per user per day", "10"),
+            ("ABUSE_RTND", "Abuse: log activity retention days", "90"),
         };
 
         foreach (var item in defaults)

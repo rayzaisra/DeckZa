@@ -1,9 +1,13 @@
+using Microsoft.EntityFrameworkCore;
+
 using DeckZa.Application.DTOs.General;
 using DeckZa.Application.DTOs.Tasks;
+using DeckZa.Application.Exceptions;
 using DeckZa.Application.Interfaces;
 using DeckZa.Application.Interfaces.Queries;
 using DeckZa.Domain.Entities;
 using DeckZa.Domain.Enums;
+using DeckZa.Infrastructure.Data;
 
 namespace DeckZa.Infrastructure.Services;
 
@@ -17,6 +21,7 @@ public class TaskService : ITaskService
     private readonly IPlanService _planService;
     private readonly ICurrentUserService _currentUser;
     private readonly IErrorLogService _errorLog;
+    private readonly DeckZaDbContext _context;
 
     public TaskService(
         IUnitOfWork unitOfWork,
@@ -24,7 +29,8 @@ public class TaskService : ITaskService
         ITaskReferenceQueryService referenceQueryService,
         IPlanService planService,
         ICurrentUserService currentUser,
-        IErrorLogService errorLog)
+        IErrorLogService errorLog,
+        DeckZaDbContext context)
     {
         _unitOfWork = unitOfWork;
         _queryService = queryService;
@@ -32,6 +38,7 @@ public class TaskService : ITaskService
         _planService = planService;
         _currentUser = currentUser;
         _errorLog = errorLog;
+        _context = context;
     }
 
     public async Task<GeneralListResponseDto<TaskListItemDto>> GetListAsync(
@@ -47,14 +54,14 @@ public class TaskService : ITaskService
         return await _queryService.GetListAsync(userId, request, cancellationToken);
     }
 
-    public async Task<List<TaskListItemDto>> GetBoardAsync(
+    public async Task<TaskBoardResponseDto> GetBoardAsync(
         TaskBoardRequestDto request,
         CancellationToken cancellationToken = default)
     {
         var userId = _currentUser.UserId;
         if (string.IsNullOrWhiteSpace(userId))
         {
-            return new List<TaskListItemDto>();
+            return new TaskBoardResponseDto();
         }
 
         return await _queryService.GetBoardAsync(userId, request, cancellationToken);
@@ -68,6 +75,12 @@ public class TaskService : ITaskService
         if (string.IsNullOrWhiteSpace(userId))
         {
             return new List<TaskListItemDto>();
+        }
+
+        var plan = await _planService.GetEffectivePlanAsync(userId, cancellationToken);
+        if (plan is not { AllowsCalendar: true })
+        {
+            throw new PlanFeatureDeniedException("Calendar is not available on your plan.");
         }
 
         return await _queryService.GetCalendarAsync(userId, request, cancellationToken);
@@ -104,9 +117,20 @@ public class TaskService : ITaskService
             {
                 return Fail("User session is not valid.");
             }
-
             var plan = await _planService.GetEffectivePlanAsync(userId, cancellationToken);
-            if (plan?.MaxActiveTasks is int limit)
+            if (plan == null)
+            {
+                return Fail("No active plan is available for your account.");
+            }
+
+            // TASK3-008 §1: kuota atomik - lock baris um_user_app per user (UPDLOCK, ROWLOCK)
+            // menserialisasi request paralel untuk user yang sama tanpa memblokir user lain.
+            await using var transaction = await _unitOfWork.BeginTransactionAsync(cancellationToken);
+            var lockedUserIds = await _context.Database
+                .SqlQuery<string>(
+                    $"SELECT [user_id] FROM [um_user_app] WITH (UPDLOCK, ROWLOCK) WHERE [user_id] = {userId}")
+                .ToListAsync(cancellationToken);
+            if (plan.MaxActiveTasks is int limit)
             {
                 var active = await _unitOfWork.Tasks.CountActiveByUserAsync(userId, cancellationToken);
                 if (active >= limit)
@@ -195,6 +219,7 @@ public class TaskService : ITaskService
 
             await _unitOfWork.Tasks.AddAsync(task, cancellationToken);
             await _unitOfWork.SaveChangesAsync(cancellationToken);
+            await transaction.CommitAsync(cancellationToken);
 
             return SuccessKey("TaskCreatedSuccess", "Task created successfully.");
         }
