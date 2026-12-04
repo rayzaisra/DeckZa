@@ -303,6 +303,10 @@ D:\--NITIP\Projects\DeckZa\DeckZaApp\DeckZa.App\bin\Debug\net10.0-maccatalyst\ma
 D:\--NITIP\Projects\DeckZa\DeckZaApp\DeckZa.App\bin\Debug\net10.0-maccatalyst\maccatalyst-x64\DeckZa.Application.dll
 D:\--NITIP\Projects\DeckZa\DeckZaApp\DeckZa.App\bin\Debug\net10.0-maccatalyst\maccatalyst-x64\DeckZa.Domain.dll
 D:\--NITIP\Projects\DeckZa\DeckZaApp\DeckZa.App\bin\Debug\net10.0-maccatalyst\maccatalyst-x64\DeckZa.Shared.dll
+D:\--NITIP\Projects\DeckZa\DeckZaApp\DeckZa.App\bin\Debug\net10.0-maccatalyst\maccatalyst-x64\Microsoft.Maui.Controls.HotReload.Forms.dll
+D:\--NITIP\Projects\DeckZa\DeckZaApp\DeckZa.App\bin\Debug\net10.0-maccatalyst\maccatalyst-x64\Microsoft.VisualStudio.DesignTools.MobileTapContracts.dll
+D:\--NITIP\Projects\DeckZa\DeckZaApp\DeckZa.App\bin\Debug\net10.0-maccatalyst\maccatalyst-x64\Microsoft.VisualStudio.DesignTools.TapContract.dll
+D:\--NITIP\Projects\DeckZa\DeckZaApp\DeckZa.App\bin\Debug\net10.0-maccatalyst\maccatalyst-x64\Microsoft.VisualStudio.DesignTools.XamlTapContract.dll
 D:\--NITIP\Projects\DeckZa\DeckZaApp\DeckZa.App\bin\Debug\net10.0-maccatalyst\maccatalyst-x64\DeckZa.Application.pdb
 D:\--NITIP\Projects\DeckZa\DeckZaApp\DeckZa.App\bin\Debug\net10.0-maccatalyst\maccatalyst-x64\DeckZa.Shared.pdb
 D:\--NITIP\Projects\DeckZa\DeckZaApp\DeckZa.App\bin\Debug\net10.0-maccatalyst\maccatalyst-x64\DeckZa.Domain.pdb
@@ -327,6 +331,7 @@ D:\--NITIP\Projects\DeckZa\DeckZaApp\DeckZa.App\obj\Debug\net10.0-maccatalyst\ma
 D:\--NITIP\Projects\DeckZa\DeckZaApp\DeckZa.App\obj\Debug\net10.0-maccatalyst\maccatalyst-x64\staticwebassets\msbuild.buildMultiTargeting.DeckZa.App.props
 D:\--NITIP\Projects\DeckZa\DeckZaApp\DeckZa.App\obj\Debug\net10.0-maccatalyst\maccatalyst-x64\staticwebassets\msbuild.buildTransitive.DeckZa.App.props
 D:\--NITIP\Projects\DeckZa\DeckZaApp\DeckZa.App\obj\Debug\net10.0-maccatalyst\maccatalyst-x64\staticwebassets.pack.json
+D:\--NITIP\Projects\DeckZa\DeckZaApp\DeckZa.App\obj\Debug\net10.0-maccatalyst\maccatalyst-x64\staticwebassets.upToDateCheck.txt
 D:\--NITIP\Projects\DeckZa\DeckZaApp\DeckZa.App\obj\Debug\net10.0-maccatalyst\maccatalyst-x64\staticwebassets.publish.json
 D:\--NITIP\Projects\DeckZa\DeckZaApp\DeckZa.App\obj\Debug\net10.0-maccatalyst\maccatalyst-x64\staticwebassets.publish.endpoints.json
 D:\--NITIP\Projects\DeckZa\DeckZaApp\DeckZa.App\obj\Debug\net10.0-maccatalyst\maccatalyst-x64\swae.publish.ex.cache
@@ -334,9 +339,6 @@ D:\--NITIP\Projects\DeckZa\DeckZaApp\DeckZa.App\obj\Debug\net10.0-maccatalyst\ma
 D:\--NITIP\Projects\DeckZa\DeckZaApp\DeckZa.App\obj\Debug\net10.0-maccatalyst\maccatalyst-x64\mauifont.inputs
 D:\--NITIP\Projects\DeckZa\DeckZaApp\DeckZa.App\obj\Debug\net10.0-maccatalyst\maccatalyst-x64\mauisplash.inputs
 D:\--NITIP\Projects\DeckZa\DeckZaApp\DeckZa.App\obj\Debug\net10.0-maccatalyst\maccatalyst-x64\mauisplash.stamp
-D:\--NITIP\Projects\DeckZa\DeckZaApp\DeckZa.App\obj\Debug\net10.0-maccatalyst\maccatalyst-x64\resizetizer\r\dotnet_bot@3x.png
-D:\--NITIP\Projects\DeckZa\DeckZaApp\DeckZa.App\obj\Debug\net10.0-maccatalyst\maccatalyst-x64\resizetizer\r\dotnet_bot@2x.png
-D:\--NITIP\Projects\DeckZa\DeckZaApp\DeckZa.App\obj\Debug\net10.0-maccatalyst\maccatalyst-x64\resizetizer\r\dotnet_bot.png
 D:\--NITIP\Projects\DeckZa\DeckZaApp\DeckZa.App\obj\Debug\net10.0-maccatalyst\maccatalyst-x64\resizetizer\r\Assets.xcassets\appicon.appiconset\appiconItunesArtwork.png
 D:\--NITIP\Projects\DeckZa\DeckZaApp\DeckZa.App\obj\Debug\net10.0-maccatalyst\maccatalyst-x64\resizetizer\r\Assets.xcassets\appicon.appiconset\appicon83.5x83.5@2x.png
 D:\--NITIP\Projects\DeckZa\DeckZaApp\DeckZa.App\obj\Debug\net10.0-maccatalyst\maccatalyst-x64\resizetizer\r\Assets.xcassets\appicon.appiconset\appicon76x76@2x.png
@@ -349,6 +351,9 @@ D:\--NITIP\Projects\DeckZa\DeckZaApp\DeckZa.App\obj\Debug\net10.0-maccatalyst\ma
 D:\--NITIP\Projects\DeckZa\DeckZaApp\DeckZa.App\obj\Debug\net10.0-maccatalyst\maccatalyst-x64\resizetizer\r\Assets.xcassets\appicon.appiconset\appicon20x20@3x.png
 D:\--NITIP\Projects\DeckZa\DeckZaApp\DeckZa.App\obj\Debug\net10.0-maccatalyst\maccatalyst-x64\resizetizer\r\Assets.xcassets\appicon.appiconset\appicon20x20@2x.png
 D:\--NITIP\Projects\DeckZa\DeckZaApp\DeckZa.App\obj\Debug\net10.0-maccatalyst\maccatalyst-x64\resizetizer\r\Assets.xcassets\appicon.appiconset\Contents.json
+D:\--NITIP\Projects\DeckZa\DeckZaApp\DeckZa.App\obj\Debug\net10.0-maccatalyst\maccatalyst-x64\resizetizer\r\dotnet_bot@3x.png
+D:\--NITIP\Projects\DeckZa\DeckZaApp\DeckZa.App\obj\Debug\net10.0-maccatalyst\maccatalyst-x64\resizetizer\r\dotnet_bot@2x.png
+D:\--NITIP\Projects\DeckZa\DeckZaApp\DeckZa.App\obj\Debug\net10.0-maccatalyst\maccatalyst-x64\resizetizer\r\dotnet_bot.png
 D:\--NITIP\Projects\DeckZa\DeckZaApp\DeckZa.App\obj\Debug\net10.0-maccatalyst\maccatalyst-x64\mauiimage.stamp
 D:\--NITIP\Projects\DeckZa\DeckZaApp\DeckZa.App\obj\Debug\net10.0-maccatalyst\maccatalyst-x64\mauiimage.outputs
 D:\--NITIP\Projects\DeckZa\DeckZaApp\DeckZa.App\obj\Debug\net10.0-maccatalyst\maccatalyst-x64\resizetizer\f\MauiInfo.plist
@@ -370,6 +375,7 @@ D:\--NITIP\Projects\DeckZa\DeckZaApp\DeckZa.App\obj\Debug\net10.0-maccatalyst\ma
 D:\--NITIP\Projects\DeckZa\DeckZaApp\DeckZa.App\obj\Debug\net10.0-maccatalyst\maccatalyst-x64\DeckZa.App.AssemblyInfo.cs
 D:\--NITIP\Projects\DeckZa\DeckZaApp\DeckZa.App\obj\Debug\net10.0-maccatalyst\maccatalyst-x64\DeckZa.App.csproj.CoreCompileInputs.cache
 D:\--NITIP\Projects\DeckZa\DeckZaApp\DeckZa.App\obj\Debug\net10.0-maccatalyst\maccatalyst-x64\DeckZa.App.MvcApplicationPartsAssemblyInfo.cache
+D:\--NITIP\Projects\DeckZa\DeckZaApp\DeckZa.App\obj\Debug\net10.0-maccatalyst\maccatalyst-x64\DeckZa.App.sourcelink.json
 D:\--NITIP\Projects\DeckZa\DeckZaApp\DeckZa.App\obj\Debug\net10.0-maccatalyst\maccatalyst-x64\XamlC.stamp
 D:\--NITIP\Projects\DeckZa\DeckZaApp\DeckZa.App\obj\Debug\net10.0-maccatalyst\maccatalyst-x64\DeckZa.App.csproj.Up2Date
 D:\--NITIP\Projects\DeckZa\DeckZaApp\DeckZa.App\obj\Debug\net10.0-maccatalyst\maccatalyst-x64\DeckZa.App.dll

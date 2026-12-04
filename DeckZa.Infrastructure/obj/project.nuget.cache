@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "bLb6jMTTN0A=",
+  "dgSpecHash": "NxgQ/A3Qx7c=",
   "success": true,
   "projectFilePath": "D:\\--NITIP\\Projects\\DeckZa\\DeckZaApp\\DeckZa.Infrastructure\\DeckZa.Infrastructure.csproj",
   "expectedPackageFiles": [
@@ -34,6 +34,7 @@
     "D:\\Program\\Microsoft Visual Studio\\Nuget\\packages\\microsoft.entityframeworkcore.design\\10.0.14\\microsoft.entityframeworkcore.design.10.0.14.nupkg.sha512",
     "D:\\Program\\Microsoft Visual Studio\\Nuget\\packages\\microsoft.entityframeworkcore.relational\\10.0.14\\microsoft.entityframeworkcore.relational.10.0.14.nupkg.sha512",
     "D:\\Program\\Microsoft Visual Studio\\Nuget\\packages\\microsoft.entityframeworkcore.sqlserver\\10.0.14\\microsoft.entityframeworkcore.sqlserver.10.0.14.nupkg.sha512",
+    "D:\\Program\\Microsoft Visual Studio\\Nuget\\packages\\microsoft.entityframeworkcore.tools\\11.0.0\\microsoft.entityframeworkcore.tools.11.0.0.nupkg.sha512",
     "D:\\Program\\Microsoft Visual Studio\\Nuget\\packages\\microsoft.extensions.dependencymodel\\10.0.14\\microsoft.extensions.dependencymodel.10.0.14.nupkg.sha512",
     "D:\\Program\\Microsoft Visual Studio\\Nuget\\packages\\microsoft.identity.client\\4.84.2\\microsoft.identity.client.4.84.2.nupkg.sha512",
     "D:\\Program\\Microsoft Visual Studio\\Nuget\\packages\\microsoft.identity.client.broker\\4.84.2\\microsoft.identity.client.broker.4.84.2.nupkg.sha512",

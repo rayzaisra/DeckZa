@@ -60,17 +60,17 @@
       <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-d0W3U8kFlajKZoHLOTvEhT7hCQ0FnLp4xa9J3WW2fHc="}]]]></EndpointProperties>
       <ResponseHeaders><![CDATA[[{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"19219"},{"Name":"Content-Type","Value":"text/javascript"},{"Name":"ETag","Value":"\u0022d0W3U8kFlajKZoHLOTvEhT7hCQ0FnLp4xa9J3WW2fHc=\u0022"},{"Name":"Last-Modified","Value":"Thu, 26 Nov 2026 07:21:06 GMT"},{"Name":"Vary","Value":"Accept-Encoding"}]]]></ResponseHeaders>
     </StaticWebAssetEndpoint>
-    <StaticWebAssetEndpoint Include="_content/DeckZa.Shared/js/ryzcore-session-idle.fkgtjqedip.js">
-      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\js\ryzcore-session-idle.js'))</AssetFile>
-      <Selectors><![CDATA[[]]]></Selectors>
-      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"fkgtjqedip"},{"Name":"integrity","Value":"sha256-4UuNxm5GAOz7wtXWgytDfjBvO9FgZ7sG9WHElfGcbuo="},{"Name":"label","Value":"_content/DeckZa.Shared/js/ryzcore-session-idle.js"}]]]></EndpointProperties>
-      <ResponseHeaders><![CDATA[[{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"1592"},{"Name":"Content-Type","Value":"text/javascript"},{"Name":"ETag","Value":"\u00224UuNxm5GAOz7wtXWgytDfjBvO9FgZ7sG9WHElfGcbuo=\u0022"},{"Name":"Last-Modified","Value":"Fri, 04 Dec 2026 07:03:36 GMT"},{"Name":"Vary","Value":"Accept-Encoding"}]]]></ResponseHeaders>
-    </StaticWebAssetEndpoint>
     <StaticWebAssetEndpoint Include="_content/DeckZa.Shared/js/ryzcore-session-idle.js">
       <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\js\ryzcore-session-idle.js'))</AssetFile>
       <Selectors><![CDATA[[]]]></Selectors>
-      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-4UuNxm5GAOz7wtXWgytDfjBvO9FgZ7sG9WHElfGcbuo="}]]]></EndpointProperties>
-      <ResponseHeaders><![CDATA[[{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"1592"},{"Name":"Content-Type","Value":"text/javascript"},{"Name":"ETag","Value":"\u00224UuNxm5GAOz7wtXWgytDfjBvO9FgZ7sG9WHElfGcbuo=\u0022"},{"Name":"Last-Modified","Value":"Fri, 04 Dec 2026 07:03:36 GMT"},{"Name":"Vary","Value":"Accept-Encoding"}]]]></ResponseHeaders>
+      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-LmFywu/XCTPyPJDpq1r7ib3UhDSM0XusM2kT/wm82FA="}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"1643"},{"Name":"Content-Type","Value":"text/javascript"},{"Name":"ETag","Value":"\u0022LmFywu/XCTPyPJDpq1r7ib3UhDSM0XusM2kT/wm82FA=\u0022"},{"Name":"Last-Modified","Value":"Fri, 04 Dec 2026 07:37:22 GMT"},{"Name":"Vary","Value":"Accept-Encoding"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/DeckZa.Shared/js/ryzcore-session-idle.ux1ciadq7k.js">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\js\ryzcore-session-idle.js'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"ux1ciadq7k"},{"Name":"integrity","Value":"sha256-LmFywu/XCTPyPJDpq1r7ib3UhDSM0XusM2kT/wm82FA="},{"Name":"label","Value":"_content/DeckZa.Shared/js/ryzcore-session-idle.js"}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"1643"},{"Name":"Content-Type","Value":"text/javascript"},{"Name":"ETag","Value":"\u0022LmFywu/XCTPyPJDpq1r7ib3UhDSM0XusM2kT/wm82FA=\u0022"},{"Name":"Last-Modified","Value":"Fri, 04 Dec 2026 07:37:22 GMT"},{"Name":"Vary","Value":"Accept-Encoding"}]]]></ResponseHeaders>
     </StaticWebAssetEndpoint>
     <StaticWebAssetEndpoint Include="_content/DeckZa.Shared/lib/animejs/anime.ryz.min.js">
       <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\lib\animejs\anime.ryz.min.js'))</AssetFile>

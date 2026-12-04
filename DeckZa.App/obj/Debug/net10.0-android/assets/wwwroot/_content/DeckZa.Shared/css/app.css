@@ -193,6 +193,44 @@ html[data-palette="wellness"][data-theme-mode="dark"] {
 html, body {
     font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif !important;
     background: var(--app-bg, #f9f9ff);
+    color: var(--app-text, #263143);
+}
+
+.ryz-skip-link {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 3000;
+    padding: 10px 14px;
+    border: 2px solid var(--neo-ink, #0f172a);
+    border-radius: 4px;
+    background: var(--app-surface, #ffffff);
+    color: var(--app-text-strong, #111c2d);
+    font-weight: 700;
+    text-decoration: none;
+    transform: translateY(-180%);
+    transition: transform 160ms var(--ryz-ease-out);
+}
+
+.ryz-skip-link:focus,
+.ryz-skip-link:focus-visible {
+    transform: translateY(0);
+}
+
+:where(a, button, [tabindex]):focus-visible,
+.mud-button-root:focus-visible,
+.mud-tab:focus-visible {
+    outline: 3px solid var(--ryz-focus) !important;
+    outline-offset: 2px;
+}
+
+.mud-input-control:focus-within .mud-input-outlined-border {
+    border-color: var(--mud-palette-primary) !important;
+}
+
+.ryz-main-content {
+    min-width: 0;
+    outline: none;
 }
 
 .login-page {
@@ -233,17 +271,16 @@ html, body {
 
 .login-brand-visual {
     display: flex;
-    flex: 1;
     align-items: center;
     justify-content: center;
     min-height: 0;
-    padding: 18px 0 8px;
+    padding: 24px 0 16px;
 }
 
 .login-brand-visual img {
     display: block;
-    width: min(100%, 640px);
-    max-height: calc(100vh - 210px);
+    width: min(100%, 560px);
+    max-height: min(42vh, 420px);
     object-fit: contain;
 }
 
@@ -285,40 +322,49 @@ html, body {
     text-transform: uppercase;
 }
 
+.login-brand-copy {
+    margin-top: auto;
+    max-width: 680px;
+    padding-top: 20px;
+}
+
 .login-brand-copy h1 {
-    color: var(--app-text-strong, #111c2d);
-    font-size: 40px;
-    line-height: 1.15;
-    font-weight: 800;
     margin: 0 0 16px;
+    color: var(--app-text-strong, #111c2d);
+    font-size: clamp(2rem, 3.6vw, 3.4rem);
+    line-height: 1.02;
+    letter-spacing: -.04em;
+    font-weight: 800;
+    max-width: 11ch;
+    text-wrap: balance;
 }
 
 .login-brand-copy p {
-    color: #414751;
-    font-size: 17px;
-    line-height: 1.6;
-    max-width: 480px;
-}
-
-.login-brand-features {
-    display: grid;
-    gap: 12px;
+    margin: 0;
+    max-width: 62ch;
     color: var(--app-text, #263143);
-    font-weight: 600;
+    font-size: 1rem;
+    line-height: 1.75;
 }
 
-.login-brand-features div {
+.login-brand-proof {
     display: flex;
-    align-items: center;
+    flex-wrap: wrap;
     gap: 10px;
+    margin-top: 24px;
 }
 
-.login-brand-footer {
-    color: #727782;
+.login-brand-proof-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 12px;
+    border: 1px solid color-mix(in srgb, var(--app-accent, #004481) 22%, transparent);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--app-surface, #ffffff) 72%, transparent);
+    color: var(--app-text-strong, #111c2d);
     font-size: 12px;
-    font-weight: 600;
-    letter-spacing: .04em;
-    text-transform: uppercase;
+    font-weight: 700;
+    line-height: 1;
 }
 
 .login-form-panel {
@@ -333,14 +379,18 @@ html, body {
 
 .login-form-header h2 {
     color: var(--app-text-strong, #111c2d);
-    font-size: 30px;
-    font-weight: 700;
-    margin: 0 0 8px;
+    font-size: clamp(2rem, 3vw, 2.85rem);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -.03em;
+    margin: 0 0 12px;
 }
 
 .login-form-header p {
-    color: #414751;
+    color: var(--app-muted, #5b6472);
     margin: 0 0 28px;
+    max-width: 42ch;
+    line-height: 1.7;
 }
 
 .login-form-fields {
@@ -362,7 +412,10 @@ html, body {
     background: transparent;
     color: var(--app-accent, #004481);
     font: inherit;
+    font-weight: 600;
     text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3px;
     cursor: pointer;
 }
 
@@ -372,6 +425,7 @@ html, body {
     align-items: center;
     line-height: 1.2;
     white-space: nowrap;
+    flex-shrink: 0;
 }
 
 .login-form-fields > .login-text-link {
@@ -380,6 +434,42 @@ html, body {
 
 .login-text-link:hover {
     color: #002f5b;
+}
+
+.ryz-error-page {
+    min-height: calc(100vh - 120px);
+    display: flex;
+    align-items: center;
+}
+
+.ryz-error-card {
+    width: 100%;
+    padding: 40px;
+    border-radius: 20px !important;
+    border: 1px solid color-mix(in srgb, var(--app-accent) 16%, #e2e8f0);
+    background: linear-gradient(180deg, var(--mud-palette-surface), color-mix(in srgb, var(--app-soft) 40%, var(--mud-palette-surface))) !important;
+}
+
+.ryz-error-card h1 {
+    margin: 0 0 12px;
+    color: var(--mud-palette-text-primary);
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    line-height: 1.05;
+    letter-spacing: -.04em;
+}
+
+.ryz-error-copy {
+    max-width: 58ch;
+    margin: 0;
+    color: var(--mud-palette-text-secondary);
+    line-height: 1.75;
+}
+
+.ryz-error-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
 }
 
 .maui-auth-shell {
@@ -1245,9 +1335,10 @@ html, body {
 
 .app-main-container {
     width: 100%;
-    max-width: 1600px;
-    margin: 0 auto;
+    max-width: none;
+    margin: 0;
     padding: 24px clamp(20px, 2.5vw, 36px) 40px;
+    box-sizing: border-box;
 }
 
 .mud-breadcrumbs a {
@@ -1265,6 +1356,22 @@ html, body {
 .app-topbar {
     background: var(--mud-palette-appbar-background) !important;
     color: var(--mud-palette-appbar-text) !important;
+}
+
+.app-docs-button {
+    min-height: 36px;
+    margin-left: 8px;
+    padding: 0 14px;
+    border-radius: 10px;
+    text-transform: none;
+    font-weight: 700;
+    letter-spacing: 0;
+    color: var(--mud-palette-primary) !important;
+    background: color-mix(in srgb, var(--mud-palette-primary) 12%, transparent) !important;
+}
+
+.app-docs-button:hover {
+    background: color-mix(in srgb, var(--mud-palette-primary) 20%, transparent) !important;
 }
 
 .enterprise-tabs {
@@ -1621,28 +1728,20 @@ html, body {
     width: 95vw;
 }
 
-.import-excel-button {
-    position: relative;
+.import-excel-upload {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    min-height: 36px;
-    padding: 6px 16px;
-    border: 1px solid var(--mud-palette-primary);
-    border-radius: var(--mud-default-borderradius);
-    color: var(--mud-palette-primary);
-    font-size: .875rem;
-    font-weight: 500;
-    cursor: pointer;
-    overflow: hidden;
-    white-space: nowrap;
+    margin: 0;
 }
 
-.import-excel-button input[type="file"] {
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-    cursor: pointer;
+.import-excel-upload .mud-input-control,
+.import-excel-upload .mud-file-upload-custom-content {
+    display: inline-flex;
+    margin: 0;
+}
+
+.import-excel-upload .mud-file-upload-files {
+    display: none;
 }
 
 .page-heading .mud-button-root {
@@ -1707,7 +1806,6 @@ body:has(.app-dark) {
     box-shadow: none;
 }
 
-.neo-brutalism .import-excel-button,
 .neo-brutalism .menu-tile {
     border: 2px solid var(--neo-ink);
     border-radius: 3px;
@@ -1716,7 +1814,6 @@ body:has(.app-dark) {
     box-shadow: 3px 3px 0 var(--neo-ink);
 }
 
-.neo-brutalism .import-excel-button:hover,
 .neo-brutalism .menu-tile:hover {
     transform: translate(1px, 1px);
     box-shadow: 2px 2px 0 var(--neo-ink);
@@ -1733,8 +1830,20 @@ body:has(.app-dark) {
     border-radius: 2px !important;
 }
 
+.neo-brutalism .mud-input.mud-input-outlined:focus-within > .mud-input-outlined-border,
+.neo-brutalism .mud-input.mud-input-outlined:focus-within .mud-shrink > .mud-input-outlined-border {
+    border-color: var(--mud-palette-primary) !important;
+}
+
 .neo-brutalism .mud-input-outlined {
     border-radius: 2px !important;
+}
+
+.neo-brutalism .login-brand-proof-chip {
+    border: 2px solid var(--neo-ink);
+    border-radius: 3px;
+    box-shadow: 2px 2px 0 var(--neo-ink);
+    background: var(--mud-palette-surface);
 }
 
 .neo-brutalism .mud-table-container {
@@ -1833,6 +1942,49 @@ body:has(.app-dark) {
 .neo-brutalism .login-text-link {
     text-decoration-thickness: 2px;
     text-underline-offset: 3px;
+}
+
+/* Pemisah Login / Register: garis tebal rata gaya neo-brutalism.
+   MudBlazor .mud-divider memakai border-width:1px + border-style top-only,
+   jadi cukup menaikkan lebar border atas dan warnanya. */
+.neo-brutalism .login-divider {
+    border-top: 3px solid var(--neo-ink) !important;
+    margin-top: 28px;
+    margin-bottom: 28px;
+}
+
+.google-signin-btn {
+    margin-top: 8px;
+    text-transform: none !important;
+    font-weight: 600 !important;
+}
+
+.google-signin-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 10px;
+}
+
+.login-or-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 14px 0;
+    color: var(--mud-palette-text-secondary);
+    font-size: 0.85rem;
+}
+
+.login-or-divider::before,
+.login-or-divider::after {
+    content: "";
+    flex: 1;
+    border-top: 1px solid var(--mud-palette-lines-default);
+}
+
+.neo-brutalism .login-or-divider::before,
+.neo-brutalism .login-or-divider::after {
+    border-top: 2px solid var(--neo-ink);
 }
 
 body:has(.neo-brutalism) {
@@ -2163,11 +2315,28 @@ body:has(.neo-brutalism) .mud-dialog .mud-switch-thumb {
     }
 }
 
+@media (max-width: 900px) {
+    .login-brand-copy h1,
+    .login-form-header h2 {
+        font-size: clamp(1.8rem, 8vw, 2.5rem);
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .login-form-options {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+}
+
 :root {
     --ryz-motion-fast: 160ms;
     --ryz-motion-standard: 220ms;
     --ryz-motion-enter: 420ms;
     --ryz-ease-out: cubic-bezier(.2, .8, .2, 1);
+    --ryz-ease-snap: cubic-bezier(.16, 1, .3, 1);
+    --ryz-focus: color-mix(in srgb, var(--app-accent, #004481) 72%, #ffffff);
 }
 
 .maui-dashboard-page,
@@ -2288,5 +2457,2243 @@ body:has(.neo-brutalism) .mud-dialog .mud-switch-thumb {
     .enterprise-tabs .mud-tab-slider,
     .sidebar-link {
         transition: none;
+    }
+}
+ 
+
+/* ============================================================
+   Kanban Board — Notion-inspired columns with palette tones
+   Tone variables: --kanban-tone-1..5 (5 tones, repeated by order)
+   ============================================================ */
+:root,
+html[data-palette="default"] {
+    --kanban-tone-1: #64748b;
+    --kanban-tone-2: #2563eb;
+    --kanban-tone-3: #d97706;
+    --kanban-tone-4: #7c3aed;
+    --kanban-tone-5: #059669;
+}
+
+html[data-palette="fintech"] {
+    --kanban-tone-1: #64748b;
+    --kanban-tone-2: #10b981;
+    --kanban-tone-3: #0ea5e9;
+    --kanban-tone-4: #8b5cf6;
+    --kanban-tone-5: #84cc16;
+}
+
+html[data-palette="monochrome"] {
+    --kanban-tone-1: #71717a;
+    --kanban-tone-2: #3f3f46;
+    --kanban-tone-3: #52525b;
+    --kanban-tone-4: #18181b;
+    --kanban-tone-5: #09090b;
+}
+
+html[data-palette="creative"] {
+    --kanban-tone-1: #ec4899;
+    --kanban-tone-2: #8b5cf6;
+    --kanban-tone-3: #f59e0b;
+    --kanban-tone-4: #06b6d4;
+    --kanban-tone-5: #10b981;
+}
+
+html[data-palette="wellness"] {
+    --kanban-tone-1: #a8a29e;
+    --kanban-tone-2: #d97757;
+    --kanban-tone-3: #c9a227;
+    --kanban-tone-4: #7c9a82;
+    --kanban-tone-5: #4f7a5a;
+}
+
+html[data-palette="default"][data-theme-mode="dark"] {
+    --kanban-tone-1: #94a3b8;
+    --kanban-tone-2: #60a5fa;
+    --kanban-tone-3: #fbbf24;
+    --kanban-tone-4: #a78bfa;
+    --kanban-tone-5: #34d399;
+}
+
+html[data-palette="fintech"][data-theme-mode="dark"] {
+    --kanban-tone-1: #94a3b8;
+    --kanban-tone-2: #34d399;
+    --kanban-tone-3: #38bdf8;
+    --kanban-tone-4: #c084fc;
+    --kanban-tone-5: #a3e635;
+}
+
+html[data-palette="monochrome"][data-theme-mode="dark"] {
+    --kanban-tone-1: #a1a1aa;
+    --kanban-tone-2: #d4d4d8;
+    --kanban-tone-3: #a1a1aa;
+    --kanban-tone-4: #fafafa;
+    --kanban-tone-5: #f4f4f5;
+}
+
+html[data-palette="creative"][data-theme-mode="dark"] {
+    --kanban-tone-1: #f472b6;
+    --kanban-tone-2: #c4b5fd;
+    --kanban-tone-3: #fbbf24;
+    --kanban-tone-4: #22d3ee;
+    --kanban-tone-5: #34d399;
+}
+
+html[data-palette="wellness"][data-theme-mode="dark"] {
+    --kanban-tone-1: #d6d3d1;
+    --kanban-tone-2: #e8a87c;
+    --kanban-tone-3: #e5c76b;
+    --kanban-tone-4: #a8c3ab;
+    --kanban-tone-5: #86b18f;
+}
+
+.kanban-toolbar {
+    padding: 12px 16px;
+    margin-bottom: 20px;
+}
+
+.kanban-toolbar-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.kanban-filter {
+    min-width: 170px;
+    flex: 0 1 200px;
+}
+
+.kanban-search {
+    min-width: 210px;
+    flex: 0 1 280px;
+}
+
+.kanban-board {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    overflow-x: auto;
+    padding: 4px 4px 18px;
+    scroll-snap-type: x proximity;
+}
+
+.kanban-column {
+    flex: 0 0 300px;
+    max-width: 320px;
+    border-radius: 14px;
+    padding: 10px;
+    background: var(--app-soft);
+    background: color-mix(in srgb, var(--kanban-accent) 10%, var(--app-surface));
+    border: 1px solid color-mix(in srgb, var(--kanban-accent) 24%, transparent);
+    scroll-snap-align: start;
+    transition: box-shadow 150ms ease, border-color 150ms ease, background 150ms ease;
+}
+
+.kanban-column.kanban-tone-1 { --kanban-accent: var(--kanban-tone-1); }
+.kanban-column.kanban-tone-2 { --kanban-accent: var(--kanban-tone-2); }
+.kanban-column.kanban-tone-3 { --kanban-accent: var(--kanban-tone-3); }
+.kanban-column.kanban-tone-4 { --kanban-accent: var(--kanban-tone-4); }
+.kanban-column.kanban-tone-5 { --kanban-accent: var(--kanban-tone-5); }
+
+.kanban-column.is-dragover {
+    border-color: var(--kanban-accent);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--kanban-accent) 38%, transparent);
+    background: color-mix(in srgb, var(--kanban-accent) 16%, var(--app-surface));
+}
+
+.kanban-column-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 6px 10px;
+}
+
+.kanban-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--kanban-accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--kanban-accent) 22%, transparent);
+    flex: 0 0 auto;
+}
+
+.kanban-column-name {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--app-text-strong);
+    line-height: 1.2;
+}
+
+.kanban-count {
+    margin-left: auto;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--app-muted);
+    background: color-mix(in srgb, var(--kanban-accent) 14%, transparent);
+    border-radius: 999px;
+    padding: 1px 8px;
+}
+
+.kanban-column-body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: calc(100vh - 340px);
+    overflow-y: auto;
+    padding: 2px;
+}
+
+.kanban-card {
+    background: var(--app-surface);
+    border: 1px solid color-mix(in srgb, var(--kanban-accent) 20%, var(--app-soft));
+    border-radius: 10px;
+    padding: 10px 12px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+    cursor: grab;
+    transition: transform 120ms ease, box-shadow 120ms ease, border-color 120ms ease;
+}
+
+.kanban-card:hover {
+    border-color: color-mix(in srgb, var(--kanban-accent) 48%, transparent);
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.10);
+}
+
+.kanban-card:active {
+    cursor: grabbing;
+}
+
+.kanban-card-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.kanban-card-title {
+    flex: 1 1 auto;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--app-text-strong);
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.kanban-card-actions {
+    display: flex;
+    gap: 2px;
+    opacity: 0;
+    transition: opacity 120ms ease;
+}
+
+.kanban-card:hover .kanban-card-actions,
+.kanban-card:focus-within .kanban-card-actions {
+    opacity: 1;
+}
+
+.kanban-card-actions .mud-icon-button {
+    padding: 2px;
+    min-width: 26px;
+    width: 26px;
+    height: 26px;
+}
+
+.kanban-card-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.kanban-chip {
+    font-size: 0.7rem;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--app-soft);
+    color: var(--app-muted);
+    border: 1px solid color-mix(in srgb, var(--kanban-accent) 14%, transparent);
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.kanban-priority {
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+}
+
+.kanban-priority.is-low {
+    background: var(--app-soft);
+    color: var(--app-muted);
+}
+
+.kanban-priority.is-normal {
+    background: color-mix(in srgb, var(--app-accent) 12%, transparent);
+    color: var(--app-accent);
+}
+
+.kanban-priority.is-high {
+    background: color-mix(in srgb, var(--app-warning) 18%, transparent);
+    color: var(--app-warning);
+}
+
+.kanban-priority.is-vip {
+    background: color-mix(in srgb, var(--app-danger) 16%, transparent);
+    color: var(--app-danger);
+}
+
+.kanban-due {
+    margin-left: auto;
+    font-size: 0.7rem;
+    color: var(--app-muted);
+    white-space: nowrap;
+}
+
+.kanban-due.is-overdue {
+    color: var(--app-danger);
+    font-weight: 700;
+}
+
+.kanban-add {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px dashed transparent;
+    background: transparent;
+    color: var(--app-muted);
+    font-size: 0.8rem;
+    text-align: left;
+    cursor: pointer;
+    transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+
+.kanban-add:hover {
+    background: color-mix(in srgb, var(--kanban-accent) 10%, transparent);
+    border-color: color-mix(in srgb, var(--kanban-accent) 30%, transparent);
+    color: var(--app-text);
+}
+
+.neo-brutalism .kanban-column {
+    border: 2px solid var(--neo-ink) !important;
+    border-radius: 4px !important;
+    box-shadow: var(--neo-shadow) !important;
+}
+
+.neo-brutalism .kanban-card {
+    border: 2px solid var(--neo-ink);
+    border-radius: 3px;
+    box-shadow: 3px 3px 0 var(--neo-ink);
+}
+
+.neo-brutalism .kanban-card:hover {
+    transform: translate(1px, 1px);
+    box-shadow: 2px 2px 0 var(--neo-ink);
+}
+
+.neo-brutalism .kanban-dot {
+    border: 2px solid var(--neo-ink);
+}
+
+.neo-brutalism .kanban-count {
+    border: 1px solid var(--neo-ink);
+}
+
+.neo-brutalism .kanban-add {
+    border: 2px dashed var(--neo-ink);
+    border-radius: 3px;
+}
+
+.neo-brutalism .kanban-add:hover {
+    box-shadow: 2px 2px 0 var(--neo-ink);
+}
+
+@media (hover: none) {
+    .kanban-card-actions {
+        opacity: 1;
+    }
+}
+
+@media (max-width: 640px) {
+    .kanban-column {
+        flex-basis: 260px;
+        max-width: 280px;
+    }
+
+    .kanban-column-body {
+        max-height: none;
+    }
+
+    .kanban-filter,
+    .kanban-search {
+        flex: 1 1 100%;
+        min-width: 0;
+    }
+}
+
+.approval-radios {
+    gap: 6px 8px;
+}
+
+.approval-radios .mud-radio {
+    gap: 6px;
+    min-height: 24px;
+    margin: 0 4px;
+    padding: 0;
+    white-space: nowrap;
+}
+
+.approval-radios .mud-radio .mud-typography {
+    font-size: .8125rem;
+    line-height: 1.2;
+}
+
+/* Pratinjau bukti bayar pada dialog */
+.payment-proof-image {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+}
+
+.payment-proof-frame {
+    width: 100%;
+    height: 60vh;
+    border: 1px solid var(--mud-palette-lines-default);
+    border-radius: 4px;
+}
+
+.neo-brutalism .approval-radios .mud-button-root.mud-icon-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px !important;
+    height: 20px !important;
+    min-width: 20px !important;
+    min-height: 20px !important;
+    padding: 0 !important;
+    box-sizing: border-box;
+    border: 2px solid var(--neo-ink) !important;
+    border-radius: 50% !important;
+    background: var(--mud-palette-surface) !important;
+    box-shadow: 1px 1px 0 var(--neo-ink) !important;
+}
+
+.neo-brutalism .approval-radios .mud-button-root.mud-icon-button .mud-icon-root {
+    width: 16px;
+    height: 16px;
+    font-size: 16px !important;
+}
+
+.neo-brutalism .approval-radios .mud-button-root.mud-icon-button svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* Kanban drag & drop feedback */
+.kanban-card.is-dragging {
+    opacity: 0.45;
+    transform: rotate(1deg) scale(0.99);
+    cursor: grabbing;
+}
+
+.kanban-card.is-just-moved {
+    animation: kanban-card-in 240ms ease;
+}
+
+@keyframes kanban-card-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.kanban-column.is-drop-flash {
+    animation: kanban-column-flash 450ms ease;
+}
+
+@keyframes kanban-column-flash {
+    0% {
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--kanban-accent) 45%, transparent);
+    }
+    100% {
+        box-shadow: 0 0 0 0 transparent;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .kanban-card.is-just-moved,
+    .kanban-column.is-drop-flash {
+        animation: none;
+    }
+}
+
+/* Excel upload and action process overlay (motion driven by ryzcore-motion.js / anime.js) */
+.ryz-process-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1400;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: color-mix(in srgb, var(--app-secondary) 32%, transparent);
+    backdrop-filter: blur(3px);
+    animation: ryz-process-overlay-in 180ms ease-out;
+}
+
+.ryz-process-overlay.is-active {
+    display: flex;
+}
+
+.ryz-process-card {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    width: min(470px, 100%);
+    padding: 24px 26px;
+    color: var(--app-text);
+    background: var(--app-surface);
+    border: 1px solid color-mix(in srgb, var(--app-accent) 28%, transparent);
+    border-radius: 14px;
+    box-shadow: 0 24px 60px color-mix(in srgb, var(--app-secondary) 30%, transparent);
+    animation: ryz-process-card-in 220ms cubic-bezier(.2, .8, .2, 1);
+}
+
+.ryz-process-visual {
+    position: relative;
+    flex: 0 0 auto;
+    width: 74px;
+    height: 74px;
+}
+
+.ryz-process-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    border-radius: 50%;
+    border: 3px solid transparent;
+    will-change: transform;
+}
+
+.ryz-process-ring.ring-1 {
+    width: 74px;
+    height: 74px;
+    margin: -37px 0 0 -37px;
+    border-top-color: var(--app-accent);
+    border-right-color: color-mix(in srgb, var(--app-accent) 35%, transparent);
+}
+
+.ryz-process-ring.ring-2 {
+    width: 54px;
+    height: 54px;
+    margin: -27px 0 0 -27px;
+    border-top-color: color-mix(in srgb, var(--app-accent) 70%, var(--app-warning));
+    border-left-color: color-mix(in srgb, var(--app-accent) 25%, transparent);
+}
+
+.ryz-process-ring.ring-3 {
+    width: 34px;
+    height: 34px;
+    margin: -17px 0 0 -17px;
+    border-top-color: var(--app-warning);
+}
+
+.ryz-process-dot {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--app-accent);
+    will-change: transform, opacity;
+}
+
+.ryz-process-dot.dot-1 {
+    top: 6px;
+    left: 50%;
+    margin-left: -3px;
+}
+
+.ryz-process-dot.dot-2 {
+    bottom: 10px;
+    left: 14px;
+    background: var(--app-warning);
+}
+
+.ryz-process-dot.dot-3 {
+    bottom: 10px;
+    right: 14px;
+    background: color-mix(in srgb, var(--app-accent) 60%, var(--app-warning));
+}
+
+.ryz-process-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.ryz-process-title {
+    color: var(--app-text-strong);
+    font-size: 1.02rem;
+    font-weight: 700;
+    letter-spacing: .01em;
+}
+
+.ryz-process-stage {
+    margin-top: 2px;
+    color: var(--app-muted);
+    font-size: .85rem;
+}
+
+.ryz-process-track {
+    height: 8px;
+    margin-top: 14px;
+    overflow: hidden;
+    background: color-mix(in srgb, var(--app-accent) 14%, var(--app-soft));
+    border-radius: 999px;
+}
+
+.ryz-process-bar {
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--app-accent), var(--app-warning));
+}
+.ryz-process-track.is-indeterminate .ryz-process-bar {
+    width: 38% !important;
+    animation: ryz-route-bar 1.25s ease-in-out infinite;
+}
+
+.ryz-process-percent {
+    margin-top: 6px;
+    color: var(--app-accent);
+    font-size: .78rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+.neo-brutalism .ryz-process-card {
+    border: 3px solid var(--neo-ink);
+    border-radius: 6px;
+    box-shadow: 6px 6px 0 var(--neo-ink);
+}
+
+.neo-brutalism .ryz-process-track {
+    border: 2px solid var(--neo-ink);
+}
+
+.neo-brutalism .ryz-process-bar {
+    background: var(--app-accent);
+}
+
+@keyframes ryz-process-overlay-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes ryz-process-card-in {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (max-width: 520px) {
+    .ryz-process-card {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ryz-process-overlay,
+    .ryz-process-card {
+        animation: none;
+    }
+}
+
+/* Calendar (member) — all colors come from the active theme palette. */
+.calendar-shell {
+    padding: 18px 20px 22px;
+    background: var(--app-surface);
+    border: 1px solid color-mix(in srgb, var(--app-accent) 16%, transparent);
+    border-radius: 14px;
+}
+
+.calendar-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.calendar-period {
+    text-align: center;
+}
+
+.calendar-period-main {
+    color: var(--app-text-strong);
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: .01em;
+}
+
+.calendar-period-sub {
+    color: var(--app-muted);
+    font-size: .78rem;
+}
+
+.calendar-weekdays,
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.calendar-weekday {
+    padding: 4px 0 8px;
+    color: var(--app-muted);
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.calendar-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    min-height: 74px;
+    padding: 8px 10px;
+    color: var(--app-text);
+    background: color-mix(in srgb, var(--app-soft) 42%, var(--app-surface));
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font: inherit;
+    cursor: pointer;
+    transition: transform 140ms ease, box-shadow 140ms ease, border-color 140ms ease;
+}
+
+.calendar-cell:hover {
+    border-color: color-mix(in srgb, var(--app-accent) 45%, transparent);
+    transform: translateY(-1px);
+}
+
+.calendar-cell.is-outside {
+    color: var(--app-muted);
+    background: transparent;
+    opacity: .55;
+}
+
+.calendar-cell.is-today {
+    border-color: var(--app-accent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--app-accent) 45%, transparent);
+}
+
+.calendar-cell.is-selected {
+    border-color: var(--app-accent);
+    background: color-mix(in srgb, var(--app-accent) 14%, var(--app-surface));
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--app-accent) 28%, transparent);
+}
+
+.calendar-cell.has-task {
+    background: color-mix(in srgb, var(--app-accent) 12%, var(--app-surface));
+}
+
+.calendar-day {
+    color: var(--app-text-strong);
+    font-size: .92rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.calendar-cell.is-outside .calendar-day {
+    color: var(--app-muted);
+}
+
+.calendar-badge {
+    min-width: 22px;
+    padding: 1px 6px;
+    color: var(--app-accent-ink);
+    background: var(--app-accent);
+    border-radius: 999px;
+    font-size: .68rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+.calendar-dots {
+    display: flex;
+    gap: 3px;
+    margin-top: 6px;
+}
+
+.calendar-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--app-accent) 70%, var(--app-warning));
+}
+
+.calendar-year {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.calendar-flip {
+    transform-style: preserve-3d;
+    perspective: 1200px;
+    will-change: transform, opacity;
+}
+
+.calendar-mini {
+    padding: 12px;
+    text-align: left;
+    background: color-mix(in srgb, var(--app-soft) 34%, var(--app-surface));
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font: inherit;
+    cursor: pointer;
+    transition: border-color 140ms ease, transform 140ms ease;
+}
+
+.calendar-mini:hover {
+    border-color: color-mix(in srgb, var(--app-accent) 45%, transparent);
+    transform: translateY(-1px);
+}
+
+.calendar-mini.is-current {
+    border-color: var(--app-accent);
+}
+
+.calendar-mini.has-task {
+    background: color-mix(in srgb, var(--app-accent) 10%, var(--app-surface));
+}
+
+.calendar-mini-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.calendar-mini-name {
+    color: var(--app-text-strong);
+    font-size: .9rem;
+    font-weight: 700;
+}
+
+.calendar-mini-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 2px;
+}
+
+.calendar-mini-day {
+    padding: 2px 0;
+    color: var(--app-muted);
+    border-radius: 3px;
+    font-size: .62rem;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.calendar-mini-day.has-task {
+    color: var(--app-accent-ink);
+    background: var(--app-accent);
+    font-weight: 700;
+}
+
+.calendar-day-panel {
+    margin-top: 16px;
+}
+
+.calendar-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1300;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: color-mix(in srgb, var(--app-secondary) 38%, transparent);
+    backdrop-filter: blur(3px);
+    animation: ryz-process-overlay-in 180ms ease-out;
+}
+
+.calendar-day-modal {
+    width: min(720px, 100%);
+    max-height: min(78vh, 720px);
+    overflow-y: auto;
+    animation: calendar-modal-in 220ms cubic-bezier(.2, .8, .2, 1);
+}
+
+@keyframes calendar-modal-in {
+    from {
+        opacity: 0;
+        transform: translateY(16px) scale(.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.calendar-day-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.calendar-day-head h3 {
+    margin: 2px 0 0;
+    color: var(--app-text-strong);
+    font-size: 1.02rem;
+}
+
+.calendar-task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.calendar-task {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px;
+    background: color-mix(in srgb, var(--app-soft) 34%, var(--app-surface));
+    border: 1px solid color-mix(in srgb, var(--app-accent) 14%, transparent);
+    border-left: 4px solid var(--app-accent);
+    border-radius: 8px;
+}
+
+.calendar-task-main {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.calendar-task.is-overdue {
+    border-left-color: var(--app-danger);
+}
+
+.calendar-task-title {
+    color: var(--app-text-strong);
+    font-size: .94rem;
+    font-weight: 600;
+}
+
+.calendar-task-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-top: 4px;
+    color: var(--app-muted);
+    font-size: .76rem;
+}
+
+.calendar-task-due {
+    flex: 0 0 auto;
+    color: var(--app-muted);
+    font-size: .74rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    text-align: right;
+}
+
+.calendar-task-actions {
+    display: flex;
+    gap: 2px;
+}
+
+.neo-brutalism .calendar-shell,
+.neo-brutalism .calendar-day-panel,
+.neo-brutalism .calendar-day-modal {
+    border: 3px solid var(--neo-ink);
+    border-radius: 6px;
+    box-shadow: var(--neo-shadow);
+}
+
+.neo-brutalism .calendar-cell,
+.neo-brutalism .calendar-mini,
+.neo-brutalism .calendar-task {
+    border: 2px solid var(--neo-ink);
+    border-radius: 4px;
+}
+
+.neo-brutalism .calendar-cell.is-selected {
+    box-shadow: 3px 3px 0 var(--neo-ink);
+}
+
+@media (max-width: 900px) {
+    .calendar-cell {
+        min-height: 62px;
+        padding: 6px 8px;
+    }
+
+    .calendar-badge {
+        font-size: .62rem;
+    }
+
+    .calendar-year {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    .calendar-grid {
+        gap: 4px;
+    }
+
+    .calendar-cell {
+        min-height: 54px;
+    }
+
+    .calendar-dots {
+        display: none;
+    }
+
+    .calendar-year {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .calendar-modal-backdrop {
+        padding: 10px;
+        align-items: flex-start;
+    }
+
+    .calendar-day-modal {
+        max-height: 88vh;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .calendar-cell,
+    .calendar-mini {
+        transition: none;
+    }
+
+    .calendar-modal-backdrop,
+    .calendar-day-modal {
+        animation: none;
+    }
+}
+
+/* Billing */
+.billing-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 18px;
+}
+
+.billing-card {
+    padding: 24px;
+}
+
+.billing-section-title {
+    margin: 0 0 16px;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--app-text-strong);
+}
+
+.billing-summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 0;
+    border-bottom: 1px dashed color-mix(in srgb, var(--app-border) 80%, transparent);
+    font-size: .92rem;
+}
+
+.billing-summary-row:last-of-type {
+    border-bottom: none;
+}
+
+.billing-label {
+    color: var(--app-muted);
+}
+
+.billing-value {
+    font-weight: 600;
+    color: var(--app-text-strong);
+    text-align: right;
+}
+
+.billing-account {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.billing-dropzone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 26px 16px;
+    border: 1.5px dashed color-mix(in srgb, var(--app-accent) 30%, var(--app-border));
+    border-radius: calc(var(--radius) - 2px);
+    background: color-mix(in srgb, var(--app-soft) 45%, transparent);
+    color: var(--app-muted);
+    font-size: .88rem;
+    cursor: pointer;
+}
+
+.billing-dropzone strong {
+    color: var(--app-accent);
+}
+
+.billing-dropzone-hint {
+    font-size: .8rem;
+}
+
+.billing-file-pill {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+    padding: 10px 12px;
+    border-radius: calc(var(--radius) - 4px);
+    background: var(--app-soft);
+    font-size: .88rem;
+}
+
+.billing-file-name {
+    font-weight: 600;
+    color: var(--app-text-strong);
+}
+
+.billing-file-meta {
+    color: var(--app-muted);
+    font-size: .8rem;
+    margin-left: auto;
+}
+
+.neo-brutalism .billing-dropzone,
+.neo-brutalism .billing-file-pill {
+    border: 2px solid var(--neo-ink);
+    border-radius: 4px;
+}
+
+@media (max-width: 900px) {
+    .billing-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Upgrade plan */
+.plan-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: stretch;
+}
+
+.plan-card {
+    display: flex;
+    flex-direction: column;
+    padding: 28px 28px 24px;
+}
+
+.plan-card.is-current {
+    border-color: color-mix(in srgb, var(--app-accent) 55%, var(--app-border));
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--app-accent) 28%, transparent), var(--card-shadow);
+}
+
+.plan-card.is-lower {
+    opacity: .92;
+}
+
+.plan-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.plan-name {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--app-text-strong);
+}
+
+.plan-description {
+    margin: 6px 0 0;
+    color: var(--app-muted);
+    font-size: .9rem;
+}
+
+.plan-price {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--app-text-strong);
+}
+
+.plan-period {
+    margin: 6px 0 22px;
+    color: var(--app-muted);
+    font-size: .92rem;
+}
+
+.plan-features {
+    list-style: none;
+    margin: 0 0 24px;
+    padding: 0;
+    display: grid;
+    gap: 12px;
+    flex: 1 1 auto;
+}
+
+.plan-feature {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: var(--app-text);
+    font-size: .94rem;
+}
+
+.plan-feature-icon {
+    color: var(--app-accent);
+    margin-top: 1px;
+    flex: 0 0 auto;
+}
+
+.plan-actions {
+    margin-top: auto;
+}
+
+.plan-action-note {
+    margin: 10px 0 0;
+    font-size: .82rem;
+    line-height: 1.45;
+    color: var(--app-muted);
+}
+
+.neo-brutalism .plan-card {
+    border: 3px solid var(--neo-ink);
+    border-radius: 6px;
+    box-shadow: var(--neo-shadow);
+}
+
+.neo-brutalism .plan-card.is-current {
+    background: color-mix(in srgb, var(--app-accent) 10%, var(--app-surface));
+}
+
+@media (max-width: 900px) {
+    .plan-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Member dashboard — bento grid, driven by the active theme palette. */
+.bento-upgrade-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 22px;
+    margin-bottom: 18px;
+    border-radius: var(--radius);
+    background: linear-gradient(
+        105deg,
+        color-mix(in srgb, var(--app-accent) 18%, var(--app-surface)),
+        color-mix(in srgb, var(--app-secondary) 14%, var(--app-surface))
+    );
+    border: 1px solid color-mix(in srgb, var(--app-accent) 22%, var(--app-border));
+    box-shadow: var(--card-shadow);
+}
+
+.bento-upgrade-banner-copy {
+    min-width: 0;
+}
+
+.bento-upgrade-banner-copy h3 {
+    margin: 2px 0 4px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--app-text-strong);
+}
+
+.bento-upgrade-banner-copy p {
+    margin: 0;
+    color: var(--app-muted);
+    font-size: .9rem;
+}
+
+.neo-brutalism .bento-upgrade-banner {
+    border: 3px solid var(--neo-ink);
+    border-radius: 6px;
+    box-shadow: var(--neo-shadow);
+    background: color-mix(in srgb, var(--app-accent) 14%, var(--app-surface));
+}
+
+@media (max-width: 860px) {
+    .bento-upgrade-banner {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+.bento-dashboard {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-areas:
+        "greet greet greet greet greet greet calendar calendar calendar calendar calendar calendar"
+        "total total total total status status status status speed speed speed speed"
+        "tasks tasks tasks tasks tasks tasks tasks tasks tasks tasks tasks tasks";
+    gap: 16px;
+    align-items: stretch;
+}
+
+.bento-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 18px 20px;
+    background: var(--app-surface);
+    border: 1px solid color-mix(in srgb, var(--app-accent) 16%, transparent);
+    border-radius: 14px;
+}
+
+.bento-greeting {
+    grid-area: greet;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    background: linear-gradient(135deg,
+        color-mix(in srgb, var(--app-soft) 60%, var(--app-surface)),
+        var(--app-surface));
+}
+
+.bento-greeting-copy h1 {
+    margin: 6px 0 4px;
+    color: var(--app-text-strong);
+    font-size: 1.4rem;
+    line-height: 1.2;
+}
+
+.bento-greeting-copy p {
+    margin: 0;
+    color: var(--app-muted);
+    font-size: .84rem;
+}
+
+.bento-greeting-icon {
+    color: var(--app-accent);
+    font-size: 2.5rem !important;
+}
+
+.bento-calendar {
+    grid-area: calendar;
+}
+
+.bento-total {
+    grid-area: total;
+}
+
+.bento-status {
+    grid-area: status;
+}
+
+.bento-speed {
+    grid-area: speed;
+}
+
+.bento-tasks {
+    grid-area: tasks;
+}
+
+.bento-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.bento-head h3 {
+    margin: 2px 0 0;
+    color: var(--app-text-strong);
+    font-size: .98rem;
+}
+
+.bento-hint {
+    color: var(--app-muted);
+    font-size: .72rem;
+    white-space: nowrap;
+}
+
+.bento-calendar {
+    justify-content: space-between;
+}
+
+.bento-calendar .bento-head {
+    margin-bottom: 14px;
+}
+
+.bento-calendar-weekdays,
+.bento-calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.bento-calendar-weekdays span {
+    padding-bottom: 2px;
+    color: var(--app-muted);
+    font-size: .62rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.bento-calendar-cell {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 34px;
+    color: var(--app-text);
+    background: color-mix(in srgb, var(--app-soft) 32%, var(--app-surface));
+    border-radius: 8px;
+    font-size: .76rem;
+    font-variant-numeric: tabular-nums;
+    transition: transform 140ms ease, box-shadow 140ms ease;
+}
+
+.bento-calendar-cell:not(.is-outside):hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px color-mix(in srgb, var(--app-accent) 18%, transparent);
+}
+
+.bento-calendar-cell.is-outside {
+    color: var(--app-muted);
+    background: transparent;
+    opacity: .45;
+}
+
+.bento-calendar-cell.is-today {
+    box-shadow: inset 0 0 0 2px var(--app-accent);
+    font-weight: 700;
+}
+
+.bento-calendar-cell.has-task {
+    color: var(--app-accent-ink);
+    background: var(--app-accent);
+    font-weight: 700;
+}
+
+.bento-calendar-dot {
+    position: absolute;
+    right: 3px;
+    bottom: 3px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--app-accent-ink) 85%, transparent);
+}
+
+.bento-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    min-height: 110px;
+    color: var(--app-muted);
+    font-size: .82rem;
+    text-align: center;
+}
+
+.bento-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    margin-top: auto;
+    padding-top: 8px;
+}
+
+.bento-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--app-muted);
+    font-size: .72rem;
+}
+
+.bento-legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--app-accent);
+}
+
+.bento-speed-list {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+}
+
+.bento-speed-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed color-mix(in srgb, var(--app-accent) 20%, transparent);
+}
+
+.bento-speed-row:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.bento-speed-value {
+    color: var(--app-text-strong);
+    font-size: 1.05rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.bento-task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.bento-task {
+    padding: 10px 12px;
+    background: color-mix(in srgb, var(--app-soft) 30%, var(--app-surface));
+    border: 1px solid color-mix(in srgb, var(--app-accent) 14%, transparent);
+    border-left: 4px solid var(--app-accent);
+    border-radius: 8px;
+}
+
+.bento-task-title {
+    color: var(--app-text-strong);
+    font-size: .9rem;
+    font-weight: 600;
+}
+
+.bento-task-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-top: 5px;
+}
+
+.bento-task-due {
+    margin-left: auto;
+    color: var(--app-muted);
+    font-size: .72rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.bento-task-due.is-overdue {
+    color: var(--app-danger);
+    font-weight: 700;
+}
+
+.neo-brutalism .bento-card {
+    border: 3px solid var(--neo-ink);
+    border-radius: 6px;
+    box-shadow: var(--neo-shadow);
+}
+
+.neo-brutalism .bento-greeting {
+    background: color-mix(in srgb, var(--app-soft) 55%, var(--app-surface));
+}
+
+.neo-brutalism .bento-calendar-cell,
+.neo-brutalism .bento-task {
+    border: 2px solid var(--neo-ink);
+    border-radius: 4px;
+}
+
+.neo-brutalism .bento-calendar-cell.is-outside {
+    border-color: color-mix(in srgb, var(--neo-ink) 35%, transparent);
+}
+
+@media (max-width: 1100px) {
+    .bento-dashboard {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        grid-template-areas:
+            "greet greet greet calendar calendar calendar"
+            "total total total status status status"
+            "speed speed speed tasks tasks tasks";
+    }
+}
+
+@media (max-width: 860px) {
+    .bento-dashboard {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "greet"
+            "calendar"
+            "total"
+            "status"
+            "speed"
+            "tasks";
+    }
+}
+
+@media (max-width: 640px) {
+    .bento-dashboard {
+        gap: 12px;
+    }
+
+    .bento-card {
+        padding: 14px 16px;
+    }
+
+    .bento-greeting-copy h1 {
+        font-size: 1.2rem;
+    }
+
+    .bento-calendar-cell {
+        min-height: 24px;
+        font-size: .66rem;
+    }
+}
+
+/* Native pie chart — crisp SVG wedges, no legend. */
+.bento-pie {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    min-height: 170px;
+    padding: 4px 0 2px;
+}
+
+.bento-pie-svg {
+    width: min(190px, 100%);
+    height: auto;
+    overflow: visible;
+    filter: drop-shadow(0 6px 14px color-mix(in srgb, var(--app-secondary) 12%, transparent));
+    transition: transform 220ms ease;
+}
+
+.bento-pie:hover .bento-pie-svg {
+    transform: scale(1.03);
+}
+
+.bento-pie-track {
+    fill: color-mix(in srgb, var(--app-soft) 55%, var(--app-surface));
+}
+
+.bento-pie-slice {
+    stroke: var(--app-surface);
+    stroke-width: 1;
+    stroke-linejoin: round;
+    transition: opacity 160ms ease;
+}
+
+.bento-pie-slice:hover {
+    opacity: .82;
+}
+
+
+/* Native bar chart for the bento dashboard — thick bars, no legend, crisp at any zoom. */
+.bento-bars {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 150px;
+    margin-top: 4px;
+}
+
+.bento-bars-plot {
+    display: flex;
+    flex: 1;
+    align-items: flex-end;
+    gap: 2px;
+    height: 132px;
+    padding-top: 6px;
+    border-bottom: 1px solid color-mix(in srgb, var(--app-accent) 24%, transparent);
+}
+
+.bento-bar-slot {
+    display: flex;
+    flex: 1 1 0;
+    align-items: flex-end;
+    justify-content: center;
+    min-width: 0;
+    height: 100%;
+}
+
+.bento-bar {
+    width: 100%;
+    min-height: 0;
+    background: color-mix(in srgb, var(--app-accent) 12%, transparent);
+    border-radius: 3px 3px 0 0;
+    transition: height 220ms ease;
+}
+
+.bento-bar.has-value {
+    background: var(--app-accent);
+}
+
+.bento-bars-axis {
+    display: flex;
+    gap: 2px;
+    padding-top: 4px;
+}
+
+.bento-bar-label {
+    flex: 1 1 0;
+    min-width: 0;
+    color: var(--app-muted);
+    font-size: .6rem;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.bento-bar-label.is-hidden {
+    opacity: 0;
+}
+
+.neo-brutalism .bento-bars-plot {
+    border-bottom: 2px solid var(--neo-ink);
+}
+
+.neo-brutalism .bento-bar {
+    border-radius: 0;
+}
+
+@media (max-width: 640px) {
+    .bento-bar-label {
+        font-size: .55rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bento-bar {
+        transition: none;
+    }
+}
+/* Boot, login, route, tab, dashboard, and skeleton transitions */
+@keyframes ryz-login-in {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes ryz-login-visual {
+    from {
+        opacity: 0;
+        transform: scale(1.045);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes ryz-tab-in {
+    from {
+        opacity: .45;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes ryz-dashboard-in {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(.99);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes ryz-shimmer {
+    from {
+        background-position: 200% 0;
+    }
+
+    to {
+        background-position: -200% 0;
+    }
+}
+
+@keyframes ryz-boot-in {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes ryz-route-bar {
+    0% {
+        transform: translateX(-110%);
+    }
+
+    55% {
+        transform: translateX(120%);
+    }
+
+    100% {
+        transform: translateX(310%);
+    }
+}
+
+/* Login form entrance is CSS-first so it starts before the first paint. */
+.login-shell .login-brand-top,
+.login-shell .login-brand-copy > *,
+.login-shell .login-form-panel,
+.login-shell .login-form-header,
+.login-shell .login-form-fields > *:not(.mud-button-root),
+.login-shell .login-form-panel .mud-button-root {
+    animation: ryz-login-in 380ms var(--ryz-ease-out) both;
+}
+
+.login-shell .login-brand-visual img {
+    animation: ryz-login-visual 620ms var(--ryz-ease-out) 60ms both;
+}
+
+.login-shell .login-brand-top {
+    animation-duration: 360ms;
+}
+
+.login-shell .login-brand-copy > * {
+    animation-duration: 300ms;
+    animation-delay: 180ms;
+}
+
+.login-shell .login-brand-copy > *:nth-child(2) {
+    animation-delay: 230ms;
+}
+
+.login-shell .login-brand-copy > *:nth-child(3) {
+    animation-delay: 280ms;
+}
+
+.login-shell .login-form-panel {
+    animation-duration: 440ms;
+    animation-delay: 80ms;
+}
+
+.login-shell .login-form-header {
+    animation-duration: 280ms;
+    animation-delay: 220ms;
+}
+
+.login-shell .login-form-fields > *:not(.mud-button-root) {
+    animation-duration: 300ms;
+    animation-delay: 280ms;
+}
+
+.login-shell .login-form-fields > *:nth-child(2) {
+    animation-delay: 328ms;
+}
+
+.login-shell .login-form-fields > *:nth-child(3) {
+    animation-delay: 376ms;
+}
+
+.login-shell .login-form-fields > *:nth-child(4) {
+    animation-delay: 424ms;
+}
+
+.login-shell .login-form-fields > *:nth-child(5) {
+    animation-delay: 472ms;
+}
+
+.login-shell .login-form-panel .mud-button-root {
+    animation-duration: 260ms;
+    animation-delay: 420ms;
+}
+
+.maui-auth-shell .maui-auth-logo,
+.maui-auth-shell .maui-auth-heading,
+.maui-auth-shell .maui-auth-form-area,
+.maui-auth-shell .maui-auth-form-area .mud-input-control,
+.maui-auth-shell .maui-auth-submit {
+    animation: ryz-login-in 380ms var(--ryz-ease-out) both;
+}
+
+.maui-auth-shell .maui-auth-logo {
+    animation: ryz-login-visual 360ms var(--ryz-ease-out) both;
+}
+
+.maui-auth-shell .maui-auth-heading {
+    animation-delay: 100ms;
+}
+
+.maui-auth-shell .maui-auth-form-area {
+    animation-duration: 420ms;
+    animation-delay: 160ms;
+}
+
+.maui-auth-shell .maui-auth-form-area .mud-input-control {
+    animation-duration: 300ms;
+    animation-delay: 250ms;
+}
+
+.maui-auth-shell .maui-auth-submit {
+    animation-duration: 260ms;
+    animation-delay: 400ms;
+}
+
+.ryz-tab-panel {
+    min-width: 0;
+}
+
+.enterprise-tabs .mud-tab-panel.is-active,
+.ryz-tab-panel.is-active,
+.ryz-tab-content.is-active {
+    animation: ryz-tab-in 320ms var(--ryz-ease-snap) both;
+    transform-origin: top left;
+}
+
+.dashboard-page .dashboard-hero,
+.dashboard-page .dashboard-card,
+.bento-dashboard .bento-card {
+    animation: ryz-dashboard-in 420ms var(--ryz-ease-out) both;
+}
+
+.bento-dashboard .bento-card:nth-child(2) {
+    animation-delay: 45ms;
+}
+
+.bento-dashboard .bento-card:nth-child(3) {
+    animation-delay: 90ms;
+}
+
+.bento-dashboard .bento-card:nth-child(4) {
+    animation-delay: 135ms;
+}
+
+.bento-dashboard .bento-card:nth-child(5) {
+    animation-delay: 180ms;
+}
+
+.bento-dashboard .bento-card:nth-child(6) {
+    animation-delay: 225ms;
+}
+
+.ryz-skeleton-line,
+.ryz-sidebar-skeleton-row,
+.ryz-sidebar-rail-skeleton span,
+.ryz-bento-skeleton-line {
+    background: linear-gradient(90deg,
+        color-mix(in srgb, var(--app-soft) 55%, var(--mud-palette-surface)),
+        color-mix(in srgb, var(--app-soft) 22%, var(--mud-palette-surface)),
+        color-mix(in srgb, var(--app-soft) 55%, var(--mud-palette-surface)));
+    background-size: 200% 100%;
+    animation: ryz-shimmer 1.25s linear infinite;
+}
+
+.ryz-sidebar-skeleton {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 8px 2px;
+}
+
+.ryz-sidebar-skeleton-row {
+    height: 38px;
+    border-radius: 10px;
+}
+
+.ryz-sidebar-rail-skeleton {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+}
+
+.ryz-sidebar-rail-skeleton span {
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+}
+
+.bento-dashboard.ryz-bento-skeleton .bento-card {
+    animation: none;
+}
+
+.ryz-bento-skeleton-line {
+    height: 12px;
+    margin-top: 10px;
+    border-radius: 999px;
+}
+
+.ryz-bento-skeleton-line.is-title {
+    height: 22px;
+    width: 55%;
+    margin-top: 0;
+}
+
+.ryz-bento-skeleton-line.is-short {
+    width: 38%;
+}
+
+.ryz-boot {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background:
+        radial-gradient(circle at 50% 20%, color-mix(in srgb, var(--app-accent) 12%, transparent), transparent 42%),
+        var(--app-bg, #f9f9ff);
+    transition: opacity 420ms ease, visibility 420ms ease;
+}
+
+html.ryz-boot-ready .ryz-boot {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.ryz-boot-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: min(340px, 100%);
+    padding: 30px 28px 24px;
+    border: 1px solid color-mix(in srgb, var(--app-accent) 18%, transparent);
+    border-radius: 18px;
+    background: var(--mud-palette-surface, #ffffff);
+    box-shadow: 0 24px 70px color-mix(in srgb, var(--app-secondary) 22%, transparent);
+    text-align: center;
+    animation: ryz-boot-in 360ms var(--ryz-ease-out) both;
+}
+
+html.ryz-boot-repeat .ryz-boot-card {
+    animation: none;
+}
+
+.ryz-boot-card img {
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+}
+
+.ryz-boot-brand {
+    margin-top: 12px;
+    color: var(--mud-palette-text-primary, #111c2d);
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: -.02em;
+}
+
+.ryz-boot-kicker {
+    margin-top: 8px;
+    max-width: 100%;
+    color: var(--mud-palette-primary, #004481);
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: .08em;
+    line-height: 1.4;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+/* Teks loader ditulis di index.html sebelum Blazor hidup, jadi bahasa dipilih
+   lewat atribut data-language yang sudah diset skrip inline lebih awal. */
+.ryz-boot-i18n {
+    display: none;
+}
+
+html[data-language="id"] .ryz-boot-i18n[data-lang="id"],
+html:not([data-language="id"]) .ryz-boot-i18n[data-lang="en"] {
+    display: inline;
+}
+
+.ryz-boot-stage {
+    margin-top: 8px;
+    color: var(--mud-palette-text-secondary, #64748b);
+    font-size: .84rem;
+}
+
+.ryz-boot-track {
+    width: 100%;
+    height: 7px;
+    margin-top: 22px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--app-accent) 12%, var(--app-soft));
+}
+
+.ryz-boot-bar {
+    width: var(--blazor-load-percentage, 0%);
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--app-accent), var(--app-warning, #e8a87c));
+    transition: width 180ms ease;
+}
+
+.ryz-boot-text {
+    min-height: 1.1em;
+    margin-top: 8px;
+    color: var(--app-accent);
+    font-size: .76rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.ryz-boot-text::after {
+    content: var(--blazor-load-percentage-text, "Loading");
+}
+
+.ryz-route-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1900;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: color-mix(in srgb, var(--app-secondary) 28%, transparent);
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 180ms ease, visibility 180ms ease;
+}
+
+html.ryz-route-transition .ryz-route-overlay {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.ryz-route-overlay-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: min(300px, 100%);
+    padding: 26px 24px 22px;
+    border: 1px solid color-mix(in srgb, var(--app-accent) 18%, transparent);
+    border-radius: 16px;
+    background: var(--mud-palette-surface, #ffffff);
+    box-shadow: 0 20px 55px color-mix(in srgb, var(--app-secondary) 24%, transparent);
+}
+
+.ryz-route-overlay-card img {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+}
+
+.ryz-route-overlay-title {
+    margin-top: 10px;
+    color: var(--mud-palette-text-primary, #111c2d);
+    font-size: .96rem;
+    font-weight: 700;
+}
+
+.ryz-route-overlay-track {
+    width: 100%;
+    height: 5px;
+    margin-top: 18px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--app-accent) 12%, var(--app-soft));
+}
+
+.ryz-route-overlay-bar {
+    width: 36%;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--app-accent), var(--app-warning, #e8a87c));
+    animation: ryz-route-bar 1.15s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .login-shell .login-brand-top,
+    .login-shell .login-brand-copy > *,
+    .login-shell .login-brand-visual img,
+    .login-shell .login-form-panel,
+    .login-shell .login-form-header,
+    .login-shell .login-form-fields > *,
+    .login-shell .login-form-panel .mud-button-root,
+    .maui-auth-shell .maui-auth-logo,
+    .maui-auth-shell .maui-auth-heading,
+    .maui-auth-shell .maui-auth-form-area,
+    .maui-auth-shell .maui-auth-form-area .mud-input-control,
+    .maui-auth-shell .maui-auth-submit,
+    .enterprise-tabs .mud-tab-panel.is-active,
+    .ryz-tab-panel.is-active,
+    .ryz-tab-content.is-active,
+    .dashboard-page .dashboard-hero,
+    .dashboard-page .dashboard-card,
+    .bento-dashboard .bento-card,
+    .ryz-boot-card,
+    .ryz-route-overlay-bar {
+        animation: none;
+    }
+
+    .ryz-sidebar-skeleton-row,
+    .ryz-sidebar-rail-skeleton span,
+    .ryz-skeleton-line,
+    .ryz-bento-skeleton-line {
+        animation: none;
     }
 }

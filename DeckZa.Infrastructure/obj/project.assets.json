@@ -756,6 +756,15 @@
           }
         }
       },
+      "Microsoft.EntityFrameworkCore.Tools/11.0.0": {
+        "type": "package",
+        "compile": {
+          "lib/net10.0/_._": {}
+        },
+        "runtime": {
+          "lib/net10.0/EFCore.Tools.dll": {}
+        }
+      },
       "Microsoft.Extensions.DependencyModel/10.0.14": {
         "type": "package",
         "compile": {
@@ -2906,6 +2915,29 @@
         "microsoft.entityframeworkcore.sqlserver.nuspec"
       ]
     },
+    "Microsoft.EntityFrameworkCore.Tools/11.0.0": {
+      "sha512": "mhTDLNxH23ha4OqeoeUNcom0vMRLWGRtYrVN0HXiWmBnPs5tAIFrupabkidKDgesI8fPQbUiD01J51haSWONRA==",
+      "type": "package",
+      "path": "microsoft.entityframeworkcore.tools/11.0.0",
+      "hasTools": true,
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "Icon.png",
+        "README.md",
+        "lib/net10.0/EFCore.Tools.dll",
+        "microsoft.entityframeworkcore.tools.11.0.0.nupkg.sha512",
+        "microsoft.entityframeworkcore.tools.nuspec",
+        "tools/EntityFrameworkCore.PS2.psd1",
+        "tools/EntityFrameworkCore.PS2.psm1",
+        "tools/EntityFrameworkCore.psd1",
+        "tools/EntityFrameworkCore.psm1",
+        "tools/about_EntityFrameworkCore.help.txt",
+        "tools/init.ps1",
+        "tools/net/ef.dll",
+        "tools/net/ef.runtimeconfig.json"
+      ]
+    },
     "Microsoft.Extensions.DependencyModel/10.0.14": {
       "sha512": "N8OcqM0370wSXMJ3ZxO66rSElHrIgxvpfUn0vV7zRj7NvKo0nfwgEoTmC3Yz3860o60IaQ4KIPyeLIGX9EeNWA==",
       "type": "package",
@@ -3725,6 +3757,7 @@
       "Microsoft.EntityFrameworkCore >= 10.0.14",
       "Microsoft.EntityFrameworkCore.Design >= 10.0.14",
       "Microsoft.EntityFrameworkCore.SqlServer >= 10.0.14",
+      "Microsoft.EntityFrameworkCore.Tools >= 11.0.0",
       "Microsoft.IdentityModel.Tokens >= 8.23.0",
       "System.IdentityModel.Tokens.Jwt >= 8.23.0",
       "System.Security.Cryptography.Pkcs >= 10.0.14"
@@ -3810,6 +3843,12 @@
           "Microsoft.EntityFrameworkCore.SqlServer": {
             "target": "Package",
             "version": "[10.0.14, )"
+          },
+          "Microsoft.EntityFrameworkCore.Tools": {
+            "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+            "suppressParent": "All",
+            "target": "Package",
+            "version": "[11.0.0, )"
           },
           "Microsoft.IdentityModel.Tokens": {
             "target": "Package",

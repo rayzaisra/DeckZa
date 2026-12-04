@@ -1,10 +1,10 @@
-<api type="debug" assembly-name="DeckZa.App" mvid="0a6a7da6b8a841bcb0529b4038b4f539">
+<api type="debug" assembly-name="DeckZa.App" mvid="914308855ab14d118853c17f14eb38cd">
   <java-to-managed>
-    <entry java-name="crc64e5747aaadde08949/MainActivity" managed-name="DeckZa.App.MainActivity, DeckZa.App" managed-type-token-id="33554440" />
-    <entry java-name="crc64e5747aaadde08949/MainApplication" managed-name="DeckZa.App.MainApplication, DeckZa.App" managed-type-token-id="33554441" />
+    <entry java-name="crc64e5747aaadde08949/MainActivity" managed-name="DeckZa.App.MainActivity, DeckZa.App" managed-type-token-id="33554441" />
+    <entry java-name="crc64e5747aaadde08949/MainApplication" managed-name="DeckZa.App.MainApplication, DeckZa.App" managed-type-token-id="33554442" />
   </java-to-managed>
   <managed-to-java>
-    <entry java-name="crc64e5747aaadde08949/MainActivity" managed-name="DeckZa.App.MainActivity, DeckZa.App" managed-type-token-id="33554440" />
-    <entry java-name="crc64e5747aaadde08949/MainApplication" managed-name="DeckZa.App.MainApplication, DeckZa.App" managed-type-token-id="33554441" />
+    <entry java-name="crc64e5747aaadde08949/MainActivity" managed-name="DeckZa.App.MainActivity, DeckZa.App" managed-type-token-id="33554441" />
+    <entry java-name="crc64e5747aaadde08949/MainApplication" managed-name="DeckZa.App.MainApplication, DeckZa.App" managed-type-token-id="33554442" />
   </managed-to-java>
 </api>

@@ -65,10 +65,12 @@ wwwroot\lib\bootstrap\dist\css\bootstrap.min.css
 wwwroot\lib\bootstrap\dist\css\bootstrap.min.css.map
 wwwroot\_content\DeckZa.Shared\lib\animejs\anime.ryz.min.js.gz
 wwwroot\_content\DeckZa.Shared\lib\animejs\LICENSE.md.gz
+wwwroot\_content\DeckZa.Shared\js\ryzcore-session-idle.js.gz
 wwwroot\_content\DeckZa.Shared\css\app.css.gz
 wwwroot\_content\DeckZa.Shared\lib\animejs\README.md.gz
 wwwroot\_content\DeckZa.Shared\lib\animejs\anime.ryz.min.js.br
 wwwroot\_content\DeckZa.Shared\lib\animejs\LICENSE.md.br
+wwwroot\_content\DeckZa.Shared\js\ryzcore-session-idle.js.br
 wwwroot\_content\DeckZa.Shared\css\app.css.br
 wwwroot\_content\DeckZa.Shared\lib\animejs\README.md.br
 wwwroot\_content\DeckZa.Shared\js\ryzcore-motion.js.br
@@ -78,6 +80,7 @@ wwwroot\_content\DeckZa.Shared\css\app.css
 wwwroot\_content\DeckZa.Shared\fonts\PlusJakartaSans-Italic-VariableFont_wght.ttf
 wwwroot\_content\DeckZa.Shared\fonts\PlusJakartaSans-VariableFont_wght.ttf
 wwwroot\_content\DeckZa.Shared\js\ryzcore-motion.js
+wwwroot\_content\DeckZa.Shared\js\ryzcore-session-idle.js
 wwwroot\_content\DeckZa.Shared\lib\animejs\anime.ryz.min.js
 wwwroot\_content\DeckZa.Shared\lib\animejs\LICENSE.md
 wwwroot\_content\DeckZa.Shared\lib\animejs\README.md

@@ -20,6 +20,10 @@
           "Microsoft.Extensions.Logging.Debug": "10.0.14",
           "Microsoft.Maui.Controls": "10.0.20",
           "MudBlazor": "9.12.0",
+          "Microsoft.Maui.Controls.HotReload.Forms": "18.0.0.0",
+          "Microsoft.VisualStudio.DesignTools.MobileTapContracts": "18.0.0.0",
+          "Microsoft.VisualStudio.DesignTools.TapContract": "18.0.0.0",
+          "Microsoft.VisualStudio.DesignTools.XamlTapContract": "18.0.0.0",
           "Microsoft.Web.WebView2.Core.Projection": "1.0.3179.45",
           "runtimepack.Microsoft.Windows.SDK.NET.Ref": "10.0.19041.57"
         },
@@ -1038,6 +1042,38 @@
           }
         }
       },
+      "Microsoft.Maui.Controls.HotReload.Forms/18.0.0.0": {
+        "runtime": {
+          "Microsoft.Maui.Controls.HotReload.Forms.dll": {
+            "assemblyVersion": "18.0.0.0",
+            "fileVersion": "18.8.993.14177"
+          }
+        }
+      },
+      "Microsoft.VisualStudio.DesignTools.MobileTapContracts/18.0.0.0": {
+        "runtime": {
+          "Microsoft.VisualStudio.DesignTools.MobileTapContracts.dll": {
+            "assemblyVersion": "18.0.0.0",
+            "fileVersion": "18.8.993.14177"
+          }
+        }
+      },
+      "Microsoft.VisualStudio.DesignTools.TapContract/18.0.0.0": {
+        "runtime": {
+          "Microsoft.VisualStudio.DesignTools.TapContract.dll": {
+            "assemblyVersion": "18.0.0.0",
+            "fileVersion": "18.8.993.14177"
+          }
+        }
+      },
+      "Microsoft.VisualStudio.DesignTools.XamlTapContract/18.0.0.0": {
+        "runtime": {
+          "Microsoft.VisualStudio.DesignTools.XamlTapContract.dll": {
+            "assemblyVersion": "18.0.0.0",
+            "fileVersion": "18.8.993.14177"
+          }
+        }
+      },
       "Microsoft.Web.WebView2.Core.Projection/1.0.3179.45": {
         "runtime": {
           "Microsoft.Web.WebView2.Core.Projection.dll": {
@@ -1519,6 +1555,26 @@
     },
     "DeckZa.Shared/1.0.0": {
       "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Microsoft.Maui.Controls.HotReload.Forms/18.0.0.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Microsoft.VisualStudio.DesignTools.MobileTapContracts/18.0.0.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Microsoft.VisualStudio.DesignTools.TapContract/18.0.0.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Microsoft.VisualStudio.DesignTools.XamlTapContract/18.0.0.0": {
+      "type": "reference",
       "serviceable": false,
       "sha512": ""
     },

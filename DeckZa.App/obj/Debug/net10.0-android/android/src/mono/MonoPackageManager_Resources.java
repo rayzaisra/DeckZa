@@ -191,6 +191,10 @@ public class MonoPackageManager_Resources {
 		"DeckZa.Application.dll",
 		"DeckZa.Domain.dll",
 		"DeckZa.Shared.dll",
+		"Microsoft.Maui.Controls.HotReload.Forms.dll",
+		"Microsoft.VisualStudio.DesignTools.MobileTapContracts.dll",
+		"Microsoft.VisualStudio.DesignTools.TapContract.dll",
+		"Microsoft.VisualStudio.DesignTools.XamlTapContract.dll",
 		"_Microsoft.Android.Resource.Designer.dll",
 		"CommunityToolkit.Mvvm.dll",
 		"FluentValidation.dll",
@@ -380,6 +384,10 @@ public class MonoPackageManager_Resources {
 		"DeckZa.Application.dll",
 		"DeckZa.Domain.dll",
 		"DeckZa.Shared.dll",
+		"Microsoft.Maui.Controls.HotReload.Forms.dll",
+		"Microsoft.VisualStudio.DesignTools.MobileTapContracts.dll",
+		"Microsoft.VisualStudio.DesignTools.TapContract.dll",
+		"Microsoft.VisualStudio.DesignTools.XamlTapContract.dll",
 		"_Microsoft.Android.Resource.Designer.dll",
 	};
 	public static String[] Dependencies = new String[]{

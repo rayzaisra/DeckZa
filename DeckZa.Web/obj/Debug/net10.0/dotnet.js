@@ -5,7 +5,7 @@ var e=!1;const t=async()=>WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,
   "mainAssemblyName": "DeckZa.Web",
   "applicationEnvironment": "Development",
   "resources": {
-    "hash": "sha256-smwBDnaYajtiAQwKvIKvk6QxgoSv/D5v3m3ndV8nmvs=",
+    "hash": "sha256-IeIynJ5WpytR+MsQB1oINwxhVIDY5zNjgRBgj71Nr9U=",
     "jsModuleNative": [
       {
         "name": "dotnet.native.puryxhmhq9.js"
@@ -1368,20 +1368,20 @@ var e=!1;const t=async()=>WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,
       },
       {
         "virtualPath": "DeckZa.Application.wasm",
-        "name": "DeckZa.Application.rdiu3z6xyf.wasm",
-        "hash": "sha256-j6e1Y106y6pTATI6e2as5Qc9Vlwx0abHECtQ/dGiEvo=",
+        "name": "DeckZa.Application.9yb7pn9x9h.wasm",
+        "hash": "sha256-QX1FsLpZZDkqnIOi0DkZqfjdPO4Teai/Zm+DIAZITRQ=",
         "cache": "force-cache"
       },
       {
         "virtualPath": "DeckZa.Domain.wasm",
-        "name": "DeckZa.Domain.exodxwbadz.wasm",
-        "hash": "sha256-cjDJ51WK1dRBTIx44MYS3cjKO827VW+57Fh6dCzkI2I=",
+        "name": "DeckZa.Domain.wb6x7ujzxx.wasm",
+        "hash": "sha256-TC0Q5SdHYeJ8ExXze4lPZZamvi2j4cvprD9G6Sab6Hk=",
         "cache": "force-cache"
       },
       {
         "virtualPath": "DeckZa.Shared.wasm",
-        "name": "DeckZa.Shared.oq638wfi78.wasm",
-        "hash": "sha256-4DzNgjplZwJct5UXDge97eqKbcdBoyDxFrFZQY4UrHU=",
+        "name": "DeckZa.Shared.ynm0k8qpe7.wasm",
+        "hash": "sha256-vgZcjl9UFtIeOF0oC9AJjgIYfoGH23I+roNiUVtEfm0=",
         "cache": "force-cache"
       },
       {
@@ -1392,34 +1392,34 @@ var e=!1;const t=async()=>WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,
       },
       {
         "virtualPath": "DeckZa.Web.wasm",
-        "name": "DeckZa.Web.s6zcr11dyf.wasm",
-        "hash": "sha256-JCy+NawOb6QeweVlq8Lxor9S9bZfPUFTF+LC3LAlTCo=",
+        "name": "DeckZa.Web.vqwt2byg3j.wasm",
+        "hash": "sha256-B7lwDvSeT/wPTAyLo1yUcWsIOmVRAnCQmkKJ8xpcR/s=",
         "cache": "force-cache"
       }
     ],
     "pdb": [
       {
         "virtualPath": "DeckZa.Application.pdb",
-        "name": "DeckZa.Application.0lzi3nyf7u.pdb",
-        "hash": "sha256-pANE+Zd4cGIZPI8QezRVOK0nl6Z+B/EC04jIzIHkOxU=",
+        "name": "DeckZa.Application.9v6wvvcq6p.pdb",
+        "hash": "sha256-xYUMaRaKekl6zYvYFIlFIUE3pfl2a1rogGGHWzQ3FrU=",
         "cache": "force-cache"
       },
       {
         "virtualPath": "DeckZa.Shared.pdb",
-        "name": "DeckZa.Shared.ewj6p0e4sq.pdb",
-        "hash": "sha256-PkPFRC36SzkJsfzz7GeQ3RckivV3QYZY/q1pnDFGKPM=",
+        "name": "DeckZa.Shared.p4uadwkckt.pdb",
+        "hash": "sha256-CaRpr2G5ehZPROizkDAz1wKnLtna0AAiQcL0Z2jdtLQ=",
         "cache": "force-cache"
       },
       {
         "virtualPath": "DeckZa.Domain.pdb",
-        "name": "DeckZa.Domain.o99zabbxqo.pdb",
-        "hash": "sha256-VKCbYtTus+b3Dh4kE0X3sZMDYP/G98o/EXaZbYjwdQY=",
+        "name": "DeckZa.Domain.515nsr5y7a.pdb",
+        "hash": "sha256-x86z/hq6lAPf0ESvWdWJPTaSEHzCa82sNrywRasQ4do=",
         "cache": "force-cache"
       },
       {
         "virtualPath": "DeckZa.Web.pdb",
-        "name": "DeckZa.Web.oggajc6r86.pdb",
-        "hash": "sha256-KMtG2t3a+1a84KysLOTL0x2NVy3K9uLO1U7BOkw4Pjw=",
+        "name": "DeckZa.Web.61fpc3brbq.pdb",
+        "hash": "sha256-WgCPjZr9f0RrJGn8KRIQn7lX7ncW2SrNnB6PW+WeXUg=",
         "cache": "force-cache"
       }
     ],

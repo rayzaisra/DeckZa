@@ -82,6 +82,7 @@ D:\--NITIP\Projects\DeckZa\DeckZaApp\DeckZa.Shared\obj\Debug\net10.0\rjsmcshtml.
 D:\--NITIP\Projects\DeckZa\DeckZaApp\DeckZa.Shared\obj\Debug\net10.0\scopedcss\bundle\DeckZa.Shared.styles.css
 D:\--NITIP\Projects\DeckZa\DeckZaApp\DeckZa.Shared\obj\Debug\net10.0\compressed\i0o0xul5p5-{0}-llzl4muvy7-llzl4muvy7.gz
 D:\--NITIP\Projects\DeckZa\DeckZaApp\DeckZa.Shared\obj\Debug\net10.0\compressed\ydzum2s0ty-{0}-120pat107j-120pat107j.gz
+D:\--NITIP\Projects\DeckZa\DeckZaApp\DeckZa.Shared\obj\Debug\net10.0\compressed\gtw953ml2b-{0}-ux1ciadq7k-ux1ciadq7k.gz
 D:\--NITIP\Projects\DeckZa\DeckZaApp\DeckZa.Shared\obj\Debug\net10.0\compressed\1gwjxey749-{0}-nl9jy5c8eo-nl9jy5c8eo.gz
 D:\--NITIP\Projects\DeckZa\DeckZaApp\DeckZa.Shared\obj\Debug\net10.0\compressed\2cr5l3by4x-{0}-5rznx77sfn-5rznx77sfn.gz
 D:\--NITIP\Projects\DeckZa\DeckZaApp\DeckZa.Shared\obj\Debug\net10.0\compressed\kb95yjvl7c-{0}-871m4aqldf-871m4aqldf.gz
@@ -96,9 +97,9 @@ D:\--NITIP\Projects\DeckZa\DeckZaApp\DeckZa.Shared\obj\Debug\net10.0\staticwebas
 D:\--NITIP\Projects\DeckZa\DeckZaApp\DeckZa.Shared\obj\Debug\net10.0\staticwebassets\msbuild.buildMultiTargeting.DeckZa.Shared.props
 D:\--NITIP\Projects\DeckZa\DeckZaApp\DeckZa.Shared\obj\Debug\net10.0\staticwebassets\msbuild.buildTransitive.DeckZa.Shared.props
 D:\--NITIP\Projects\DeckZa\DeckZaApp\DeckZa.Shared\obj\Debug\net10.0\staticwebassets.pack.json
+D:\--NITIP\Projects\DeckZa\DeckZaApp\DeckZa.Shared\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt
 D:\--NITIP\Projects\DeckZa\DeckZaApp\DeckZa.Shared\obj\Debug\net10.0\DeckZa.S.7B460BDF.Up2Date
 D:\--NITIP\Projects\DeckZa\DeckZaApp\DeckZa.Shared\obj\Debug\net10.0\DeckZa.Shared.dll
 D:\--NITIP\Projects\DeckZa\DeckZaApp\DeckZa.Shared\obj\Debug\net10.0\refint\DeckZa.Shared.dll
 D:\--NITIP\Projects\DeckZa\DeckZaApp\DeckZa.Shared\obj\Debug\net10.0\DeckZa.Shared.pdb
 D:\--NITIP\Projects\DeckZa\DeckZaApp\DeckZa.Shared\obj\Debug\net10.0\ref\DeckZa.Shared.dll
-D:\--NITIP\Projects\DeckZa\DeckZaApp\DeckZa.Shared\obj\Debug\net10.0\compressed\gtw953ml2b-{0}-fkgtjqedip-fkgtjqedip.gz

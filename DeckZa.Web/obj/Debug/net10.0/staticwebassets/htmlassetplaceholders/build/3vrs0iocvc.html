@@ -4,21 +4,41 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="DeckZa keeps tasks, schedules, and reports in one focused workspace." />
+    <meta name="theme-color" content="#09090b" />
+    <meta property="og:title" content="DeckZa" />
+    <meta property="og:description" content="Tasks, schedules, and reports in one workspace." />
+    <meta property="og:type" content="website" />
     <title>DeckZa</title>
     <base href="/" />
     <script>
         (function () {
             var allowed = ["default", "fintech", "monochrome", "creative", "wellness"];
             var palette = "monochrome";
+            var style = "neo";
+            var mode = "light";
+            var repeat = false;
             try {
                 var saved = localStorage.getItem("enterprise-ui-palette");
                 if (saved) palette = saved;
+                var savedStyle = localStorage.getItem("enterprise-ui-style");
+                if (savedStyle) style = savedStyle;
+                var savedMode = localStorage.getItem("enterprise-ui-theme-mode");
+                if (savedMode) mode = savedMode;
+                var savedLang = localStorage.getItem("enterprise-ui-language");
+                if (savedLang) document.documentElement.setAttribute("data-language", savedLang);
+                repeat = sessionStorage.getItem("ryz-boot-seen") === "1";
+                sessionStorage.setItem("ryz-boot-seen", "1");
             } catch (e) { }
             if (allowed.indexOf(palette) < 0) palette = "default";
             document.documentElement.setAttribute("data-palette", palette);
+            document.documentElement.setAttribute("data-style", style);
+            document.documentElement.setAttribute("data-theme-mode", mode);
+            if (!document.documentElement.getAttribute("data-language")) document.documentElement.setAttribute("data-language", "en");
+            if (repeat) document.documentElement.classList.add("ryz-boot-repeat");
         })();
     </script>
-    <link href="_framework/dotnet.no9w9cjxx6.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-B8KaaVsyXvBFc9N/dBhWTaiFtDA9u57OZabUVDlACo4=" />
+    <link href="_framework/dotnet.7gwv8ewgqc.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-+UnXdpC7Usqk7OcLlld2JBVbHkshQeq8taUDRO9wM8A=" />
     <link rel="stylesheet" href="lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="_content/MudBlazor/MudBlazor.min.css" />
     <link rel="stylesheet" href="_content/DeckZa.Shared/css/app.css" />
@@ -26,13 +46,14 @@
     <link rel="icon" type="image/png" href="favicon.png" />
     <script type="importmap">{
   "imports": {
-    "./_content/DeckZa.Shared/js/ryzcore-motion.js": "./_content/DeckZa.Shared/js/ryzcore-motion.72ph4j0a0h.js",
+    "./_content/DeckZa.Shared/js/ryzcore-motion.js": "./_content/DeckZa.Shared/js/ryzcore-motion.120pat107j.js",
+    "./_content/DeckZa.Shared/js/ryzcore-session-idle.js": "./_content/DeckZa.Shared/js/ryzcore-session-idle.ux1ciadq7k.js",
     "./_content/DeckZa.Shared/lib/animejs/anime.ryz.min.js": "./_content/DeckZa.Shared/lib/animejs/anime.ryz.min.nl9jy5c8eo.js",
     "./_content/MudBlazor/MudBlazor.min.js": "./_content/MudBlazor/MudBlazor.min.l3r8y5kzi5.js",
     "./_framework/Microsoft.DotNet.HotReload.WebAssembly.Browser.lib.module.js": "./_framework/Microsoft.DotNet.HotReload.WebAssembly.Browser.99zm1jdh75.lib.module.js",
     "./_framework/blazor.webassembly.js": "./_framework/blazor.webassembly.w3qd1tpl0e.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.7gwv8ewgqc.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.puryxhmhq9.js",
-    "./_framework/dotnet.js": "./_framework/dotnet.no9w9cjxx6.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.web2r9gqbh.js",
     "./lib/bootstrap/dist/js/bootstrap.js": "./lib/bootstrap/dist/js/bootstrap.b19z0xddf3.js",
     "./lib/bootstrap/dist/js/bootstrap.bundle.js": "./lib/bootstrap/dist/js/bootstrap.bundle.f9hf6oyiq5.js",
@@ -43,8 +64,10 @@
   },
   "scopes": {},
   "integrity": {
-    "./_content/DeckZa.Shared/js/ryzcore-motion.72ph4j0a0h.js": "sha256-4TZQhBqOsY7VOHA7L6TFBlgD0j16zA0pB/pfNCjZQhg=",
-    "./_content/DeckZa.Shared/js/ryzcore-motion.js": "sha256-4TZQhBqOsY7VOHA7L6TFBlgD0j16zA0pB/pfNCjZQhg=",
+    "./_content/DeckZa.Shared/js/ryzcore-motion.120pat107j.js": "sha256-d0W3U8kFlajKZoHLOTvEhT7hCQ0FnLp4xa9J3WW2fHc=",
+    "./_content/DeckZa.Shared/js/ryzcore-motion.js": "sha256-d0W3U8kFlajKZoHLOTvEhT7hCQ0FnLp4xa9J3WW2fHc=",
+    "./_content/DeckZa.Shared/js/ryzcore-session-idle.js": "sha256-LmFywu/XCTPyPJDpq1r7ib3UhDSM0XusM2kT/wm82FA=",
+    "./_content/DeckZa.Shared/js/ryzcore-session-idle.ux1ciadq7k.js": "sha256-LmFywu/XCTPyPJDpq1r7ib3UhDSM0XusM2kT/wm82FA=",
     "./_content/DeckZa.Shared/lib/animejs/anime.ryz.min.js": "sha256-Ww3Pmd4pFYxcJ6TmYEp+HP7Sct31G4tAUljv2cc1e5U=",
     "./_content/DeckZa.Shared/lib/animejs/anime.ryz.min.nl9jy5c8eo.js": "sha256-Ww3Pmd4pFYxcJ6TmYEp+HP7Sct31G4tAUljv2cc1e5U=",
     "./_content/Microsoft.AspNetCore.Components.WebAssembly.Authentication/AuthenticationService.js": "sha256-itxgC9CUXgA0s57EK2bjpHhRABlrtO8ndt+ThYI7Lus=",
@@ -54,10 +77,10 @@
     "./_framework/Microsoft.DotNet.HotReload.WebAssembly.Browser.lib.module.js": "sha256-A8e6zZwhOqf7lDQqbbCYcAUv4wGE9aQxOo4WyYxR//0=",
     "./_framework/blazor.webassembly.js": "sha256-lDXsDYFgm62F+YUvxES7IOTCXYpiHpU3uR45YdC6mq4=",
     "./_framework/blazor.webassembly.w3qd1tpl0e.js": "sha256-lDXsDYFgm62F+YUvxES7IOTCXYpiHpU3uR45YdC6mq4=",
-    "./_framework/dotnet.js": "sha256-B8KaaVsyXvBFc9N/dBhWTaiFtDA9u57OZabUVDlACo4=",
+    "./_framework/dotnet.7gwv8ewgqc.js": "sha256-+UnXdpC7Usqk7OcLlld2JBVbHkshQeq8taUDRO9wM8A=",
+    "./_framework/dotnet.js": "sha256-+UnXdpC7Usqk7OcLlld2JBVbHkshQeq8taUDRO9wM8A=",
     "./_framework/dotnet.native.js": "sha256-gQbHHzCnWx8iDOC65EKbql7bEltJkfao7lmkAbIRajw=",
     "./_framework/dotnet.native.puryxhmhq9.js": "sha256-gQbHHzCnWx8iDOC65EKbql7bEltJkfao7lmkAbIRajw=",
-    "./_framework/dotnet.no9w9cjxx6.js": "sha256-B8KaaVsyXvBFc9N/dBhWTaiFtDA9u57OZabUVDlACo4=",
     "./_framework/dotnet.runtime.js": "sha256-SOUHEQ3FhDAibBSR2u90NWZpoBjPuWRmH0BAATUlhJU=",
     "./_framework/dotnet.runtime.web2r9gqbh.js": "sha256-SOUHEQ3FhDAibBSR2u90NWZpoBjPuWRmH0BAATUlhJU=",
     "./lib/bootstrap/dist/js/bootstrap.b19z0xddf3.js": "sha256-gbPfQvzsH5OD4VPevxQhzts2VE1WjjlZO921ULTJMOg=",
@@ -77,13 +100,26 @@
 </head>
 
 <body>
-    <div id="app">
-        <svg class="loading-progress">
-            <circle r="40%" cx="50%" cy="50%" />
-            <circle r="40%" cx="50%" cy="50%" />
-        </svg>
-        <div class="loading-progress-text"></div>
+    <div class="ryz-boot" data-ryz-boot role="status" aria-live="polite">
+        <div class="ryz-boot-card">
+            <img src="images/branding/app-logo.png" alt="" />
+            <div class="ryz-boot-brand">DeckZa</div>
+            <div class="ryz-boot-kicker">
+                <span class="ryz-boot-i18n" data-lang="en">Personal Task and Report Management</span>
+                <span class="ryz-boot-i18n" data-lang="id">Manajemen Tugas dan Laporan Pribadi</span>
+            </div>
+            <div class="ryz-boot-stage">
+                <span class="ryz-boot-i18n" data-lang="en">Loading workspace</span>
+                <span class="ryz-boot-i18n" data-lang="id">Memuat ruang kerja</span>
+            </div>
+            <div class="ryz-boot-track">
+                <div class="ryz-boot-bar" data-ryz-boot-bar></div>
+            </div>
+            <div class="ryz-boot-text"></div>
+        </div>
     </div>
+
+    <div id="app"></div>
 
     <div id="blazor-error-ui">
         An unhandled error has occurred.
@@ -94,13 +130,31 @@
     <script src="_content/MudBlazor/MudBlazor.min.js"></script>
     <script src="_framework/blazor.webassembly.w3qd1tpl0e.js"></script>
     <script>
+        window.ryzBootReady = function () {
+            var root = document.documentElement;
+            if (root.classList.contains("ryz-boot-ready")) {
+                return;
+            }
+            root.classList.add("ryz-boot-ready");
+            window.setTimeout(function () {
+                var boot = document.querySelector("[data-ryz-boot]");
+                if (boot) {
+                    boot.remove();
+                }
+            }, 650);
+        };
+        window.setTimeout(function () {
+            if (window.ryzBootReady) {
+                window.ryzBootReady();
+            }
+        }, 12000);
         window.ryzMotionModule = (window.ryzMotionModule
             || import("./_content/DeckZa.Shared/js/ryzcore-motion.js"))
             .catch(function () { return null; });
-        window.ryzMotionInvoke = function (method) {
+        window.ryzMotionInvoke = function (method, args) {
             return window.ryzMotionModule.then(function (module) {
                 if (module && typeof module[method] === "function") {
-                    module[method]();
+                    module[method].apply(null, args || []);
                     return true;
                 }
                 return false;
