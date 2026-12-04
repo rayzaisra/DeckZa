@@ -44,6 +44,10 @@ namespace DeckZa.Infrastructure.Migrations.Main
                     approved_by = modified_by,
                     approved_date = modified_date
                 WHERE status_approval IS NULL;
+
+                DELETE FROM tb_parameter_system_detail
+                WHERE table_name IN ('tb_payment_request', 'tb_payment_invoice')
+                  AND field_name = 'status';
                 """);
 
             // 3) Index unik pending: filter lama memakai kolom status yang akan dihapus.

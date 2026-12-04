@@ -264,8 +264,7 @@ public static class ParameterSeeder
             Field("proof_stored_path", "Proof Stored Path", "text", order: 9),
             Field("proof_content_type", "Proof Content Type", "text", order: 10),
             Field("proof_size_bytes", "Proof Size (Bytes)", "number", order: 11),
-            Field("status", "Status", "list", order: 12,
-                reff: "select N'PENDING' as value, N'PENDING' as text union all select N'APPROVED' as value, N'APPROVED' as text union all select N'REJECTED' as value, N'REJECTED' as text"),
+            // TASK3-013: Field("status") dihapus — status memakai status_approval.
             Field("reviewed_by", "Reviewed By", "text", order: 13),
             Field("reviewed_date", "Reviewed Date", "date", order: 14),
             Field("review_note", "Review Note", "textarea", order: 15),
@@ -286,7 +285,7 @@ public static class ParameterSeeder
             Field("invoice_date", "Invoice Date", "date", order: 9),
             Field("activated_from", "Activated From", "date", order: 10),
             Field("activated_to", "Activated To", "date", order: 11),
-            Field("status", "Status", "text", order: 12),
+            // TASK3-013: Field("status") dihapus — status memakai status_approval.
             Field("file_name", "File Name", "text", order: 13),
             Field("stored_path", "Stored Path", "text", order: 14),
             Field("content_type", "Content Type", "text", order: 15),
